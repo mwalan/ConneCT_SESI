@@ -1,0 +1,12 @@
+rodar o comando no terminal para instalar o servico:
+    pip install -q google-generativeai pillow
+
+no codigo usar o comando:
+    from google import genai
+com isso importa a classe genai do pacote google para usar como um objeto
+
+apos isso entrar no site aistudio.google.com e gerar a API key.
+
+possiveis modelos a serem utilizados:
+    gemini-2.0-flash
+    gemini-2.0-flash-lite

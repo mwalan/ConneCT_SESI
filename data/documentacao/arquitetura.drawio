@@ -1,0 +1,186 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36" version="26.2.8">
+  <diagram name="Page-1" id="CWGlE5TndQQZgyLWm1fL">
+    <mxGraphModel dx="2000" dy="748" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-7" value="ConneCT SESI + Ufes" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=20;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="250.00000000000045" y="20" width="800" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-3" value="POST to /validate" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-5" target="aF_qnztP4cyqOaBYrmOL-6">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-70.00000000000045" y="210" as="sourcePoint" />
+            <mxPoint x="189.99999999999955" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-25" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.98;entryY=0.67;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.023;exitY=0.647;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-6" target="aF_qnztP4cyqOaBYrmOL-5">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="149.99999999999955" y="290" as="sourcePoint" />
+            <mxPoint x="199.99999999999955" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-26" value="JSON Response" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="aF_qnztP4cyqOaBYrmOL-25">
+          <mxGeometry x="-0.104" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-8" value="Sistema do SESI" style="swimlane;startSize=20;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-7">
+          <mxGeometry y="20" width="220" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-8" source="aF_qnztP4cyqOaBYrmOL-11" target="aF_qnztP4cyqOaBYrmOL-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-11" value="" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_2;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-8">
+          <mxGeometry x="75" y="40" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-5" value="&lt;font&gt;Envia solicitação de análise de documento.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-8">
+          <mxGeometry x="25" y="110" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-32" value="Envia solicitação de resultado da análise" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-8">
+          <mxGeometry x="35" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-9" value="Sistema Ufes" style="swimlane;startSize=20;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-7">
+          <mxGeometry x="220" y="20" width="300" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.378;exitY=1.007;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-9" source="aF_qnztP4cyqOaBYrmOL-6" target="aF_qnztP4cyqOaBYrmOL-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-6" value="Realiza verificações básicas (baratas computacionalmente), adiciona a requisição na pilha de processamento e envia o identificador do job." style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-9">
+          <mxGeometry x="50" y="100" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-30" value="fila de&amp;nbsp;&lt;div&gt;jobs&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-9">
+          <mxGeometry x="80" y="250" width="100" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-33" value="Verifica se job foi finalizado e envia a resposta ou com o resultado ou informando que ainda não está pronto." style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-9">
+          <mxGeometry x="69.99999999999955" y="730" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-9" target="aF_qnztP4cyqOaBYrmOL-30">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="129.99999999999955" y="730" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="130" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-34" value="Processing Workers" style="swimlane;startSize=20;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-7">
+          <mxGeometry x="520" y="20" width="280" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-36" value="Busca novas validações a&amp;nbsp;&lt;div&gt;serem feitas&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-34">
+          <mxGeometry x="40" y="260" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-70" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-34" source="aF_qnztP4cyqOaBYrmOL-64" target="aF_qnztP4cyqOaBYrmOL-71">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="199.99999999999955" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-64" value="Extrai informações" style="whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-34">
+          <mxGeometry x="140" y="560" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-66" value="Encerra análise informando que o documento não é legível e o porquê." style="whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-34">
+          <mxGeometry x="10" y="560" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-58" value="documento é legível?" style="rhombus;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-34">
+          <mxGeometry x="34.999999999999545" y="440" width="110" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-65" value="Sim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-34" source="aF_qnztP4cyqOaBYrmOL-58" target="aF_qnztP4cyqOaBYrmOL-64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-67" value="Não&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-34" source="aF_qnztP4cyqOaBYrmOL-58" target="aF_qnztP4cyqOaBYrmOL-66">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="480" />
+              <mxPoint x="30" y="540" />
+              <mxPoint x="70" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-71" value="Verifica se informações são aquelas esperadas para o documento e se elas batem com o que foi escrito. Envia resultado." style="whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-34">
+          <mxGeometry x="140" y="660" width="120" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.549;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-66" target="aF_qnztP4cyqOaBYrmOL-30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="610" />
+              <mxPoint x="500" y="352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0;entryDx=0;entryDy=105;entryPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-71" target="aF_qnztP4cyqOaBYrmOL-30">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="449.99999999999955" y="400" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="470" y="735" />
+              <mxPoint x="470" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-44" value="POST to /result" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-32" target="aF_qnztP4cyqOaBYrmOL-33">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="169.99999999999955" y="650" as="sourcePoint" />
+            <mxPoint x="219.99999999999955" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-45" value="" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=-0.012;exitY=0.67;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-33" target="aF_qnztP4cyqOaBYrmOL-32">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="169.99999999999955" y="650" as="sourcePoint" />
+            <mxPoint x="219.99999999999955" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-46" value="JSON Response" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="aF_qnztP4cyqOaBYrmOL-45">
+          <mxGeometry x="-0.1352" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-75" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=1.016;exitY=0.192;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="aF_qnztP4cyqOaBYrmOL-7" source="aF_qnztP4cyqOaBYrmOL-30" target="aF_qnztP4cyqOaBYrmOL-36">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="289.99999999999955" y="380" as="sourcePoint" />
+            <mxPoint x="339.99999999999955" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-21" value="/validate" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="205" height="420" as="geometry">
+            <mxRectangle x="20" y="20" width="90" height="30" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-27" value="Entrada" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-21">
+          <mxGeometry x="2.5000000000004547" y="30" width="200" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-2" value="&lt;b&gt;document_data: JSON&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;type&quot;: [&quot;RG&quot;, &quot;CNH&quot;, etc.],&amp;nbsp;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;form_data&quot;: {&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&quot;nome&quot;: &quot;Jose da Silva&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&quot;rg&quot;: &quot;123.123-12&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; ...&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp;}&lt;/div&gt;&lt;div&gt;}&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;image: form-data/multipart (bytes)&lt;/b&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-27">
+          <mxGeometry x="5" y="30" width="190" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-28" value="Saída" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-21">
+          <mxGeometry x="2.5" y="240" width="200" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-29" value="&lt;b&gt;response: JSON&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;uuid&quot;: &quot;123123213&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;ou&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;response: JSON&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;error&quot;: &quot;error message&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-28">
+          <mxGeometry x="5" y="30" width="190" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-47" value="/result" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="450" width="205" height="490" as="geometry">
+            <mxRectangle x="20" y="20" width="90" height="30" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-48" value="Entrada" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-47">
+          <mxGeometry x="2.5" y="30" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-49" value="&lt;b&gt;job_data: JSON&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;uuid&quot;: &quot;1123-1233-1231..&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-48">
+          <mxGeometry x="5" y="30" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-50" value="Saída" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-47">
+          <mxGeometry x="2.5" y="120" width="200" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-51" value="&lt;b&gt;response: JSON&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;status&quot;: &quot;done&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;result&quot;: [&quot;ilegible&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;valid&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;wrong document&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;minor mismatches&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;invalid&quot;],&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;details&quot;: {&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;name&quot;: {&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;expected&quot;: &quot;Jose Souza&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;read&quot;: &quot;José de Souza&quot;,&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &quot;status&quot;: &quot;mismatch&quot;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; },&amp;nbsp;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;....&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; }&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;ou&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;response: JSON&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{&lt;/span&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &quot;status&quot;: &quot;not ready.&quot;,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="aF_qnztP4cyqOaBYrmOL-50">
+          <mxGeometry x="5" y="30" width="190" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-55" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="aF_qnztP4cyqOaBYrmOL-36" target="aF_qnztP4cyqOaBYrmOL-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-59" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="aF_qnztP4cyqOaBYrmOL-38" target="aF_qnztP4cyqOaBYrmOL-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aF_qnztP4cyqOaBYrmOL-38" value="Verifica se documento é legível." style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="830.0000000000005" y="390" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

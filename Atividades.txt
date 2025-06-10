@@ -1,0 +1,23 @@
+Feito:
+07/05/2025 - criado repositorio no github e todos colaboradores foram convidos.
+13/05/2025 - teste de diferentes modelos do Google Gemini.
+13/05/2025 - pesquisa sobre a biblioteca Google Generative ai e seus custos.
+13/05/2025 - Fazer ata da reunião de sexta-feira, 09/05
+16/05/2025 - Combinar data de início, fim e duração dos sprints (inicio: terca, fim: segunda, duracao: 15dias)
+19/05/2025 - fazer ata de reuniao de sexta-feira, 16/05
+
+Em Andamento:
+13/05/2025 - Enviar cronograma para empresa e validar 
+13/05/2025 - Preparar documento de requisitos 
+07/05/2025 - procurar alguma outra alternativa as ideias open source ja apresentadas.
+
+Para Fazer:
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Verificar se um documento está legível (está embaçado, etc.)
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Verificar se a orientação está correta.
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Verificar se documento segue um template.
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Detectar textos.
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Transformar em strings.
+19/05/2025 - Pesquisar ferramentas usando GenAI, ML e OpenCV para: Transformar o contrato em string.
+19/05/2025 - Adicionar extracao dos demais documentos no github. *Sugestão*: outros alunos fazerem para assimilarem o conhecimento de como usar o gemini.
+
+ 

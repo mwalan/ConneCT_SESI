@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+requests
+aiofiles
+google-generativeai
+Pillow

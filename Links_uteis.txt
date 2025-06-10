@@ -1,0 +1,12 @@
+https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br&lang=python
+aistudio.google.com
+
+Cronograma: https://docs.google.com/spreadsheets/d/1_Y4Cz9BAqjRnCJkE1tiwfxKyNXVmHH0DEU52U16bVPE/edit?gid=0#gid=0
+Requisitos: https://docs.google.com/document/d/1ddAB_Fn1f3H0JUO3CenY9NA4dxQ9hR-yf_l77zHyY3I/edit?tab=t.0
+
+ata da reuniao do dia 09/05/2025: https://docs.google.com/document/d/1Hlq6EYdVZ9WnZwVddG7oDNNxjpb0ZU49/edit
+ata da reuniao do dia 16/05/2025: https://docs.google.com/document/d/1W0Ff_h6vyduNtdskGVw0pBFRZ17SNznfhfRT5vvSPCc/edit?usp=sharing
+ata da reuniao do dia 23/05/2025: https://docs.google.com/document/d/17o8wO1mUkRqSds2YxnAbCXilsOpdoFgSaOn7lNNz9n0/edit?usp=sharing
+ata da reuniao do dia 30/05/2025: https://docs.google.com/document/d/1eEqiHEf-RW26O6fOvNU2D5RysjP6Nt_ev8BlmAXTPMU/edit?usp=sharing
+anotações informais sobre pesquisa de ferramentas no mercado(semana3): https://docs.google.com/document/d/1O3g7o0IL6dL6HrI6m_C6320EnQRnLMOkcMjiGm44vfg/edit?tab=t.0
+relatório formal sobre atividades da semana 3: https://docs.google.com/document/d/1FjpT0roQzyeycn5rq0vPG5AXUu9AhmgvZthVg0AyqPo/edit?tab=t.0
