@@ -10,3 +10,7 @@ ata da reuniao do dia 23/05/2025: https://docs.google.com/document/d/17o8wO1mUkR
 ata da reuniao do dia 30/05/2025: https://docs.google.com/document/d/1eEqiHEf-RW26O6fOvNU2D5RysjP6Nt_ev8BlmAXTPMU/edit?usp=sharing
 anotações informais sobre pesquisa de ferramentas no mercado(semana3): https://docs.google.com/document/d/1O3g7o0IL6dL6HrI6m_C6320EnQRnLMOkcMjiGm44vfg/edit?tab=t.0
 relatório formal sobre atividades da semana 3: https://docs.google.com/document/d/1FjpT0roQzyeycn5rq0vPG5AXUu9AhmgvZthVg0AyqPo/edit?tab=t.0
+
+
+ferramentas de OCR:
+1 - https://github.com/PaddlePaddle/PaddleOCR/blob/main/README_en.md
