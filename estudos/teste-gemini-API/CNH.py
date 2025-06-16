@@ -153,7 +153,7 @@ def extrair_dados_cnh(caminho_imagem_cnh: str):
 if __name__ == "__main__":
     # Substitua pelo caminho da sua imagem de CNH
     # Por exemplo: "minha_cnh.jpg" ou "/caminho/completo/para/minha_cnh.png"
-    caminho_da_imagem = "data/docs-web/cnh/cnh_exemplo.jpg" # CRIE UM ARQUIVO DE IMAGEM COM ESSE NOME OU MUDE AQUI
+    caminho_da_imagem = "../../data/docs-web/cnh/cnh_exemplo.jpg" # CRIE UM ARQUIVO DE IMAGEM COM ESSE NOME OU MUDE AQUI
 
     # Crie um arquivo de imagem chamado "cnh_exemplo.jpg" no mesmo diretório
     # ou aponte para uma imagem de CNH válida que você tenha.

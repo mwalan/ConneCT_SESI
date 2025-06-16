@@ -33,8 +33,8 @@ sigma_param = 1.7    # Raio/tamanho do detalhe a ser aguçado (sugestão: 1.0 a 
 threshold_param = 5  # Limiar para controle de ruído (sugestão: 0 a 10)
 
 # 2. CAMINHOS E NOMES DE ARQUIVO
-img_path = "../../data/docs-web/cnh_tremida.jpg"
-output_filename = "cnh_desembacada_salva.png"
+img_path = "../../data/docs-web/rg/rg_embacado.jpg"
+output_filename = "rg_desembacada.png"
 
 # 3. PROCESSAMENTO
 print(f"Carregando imagem de: {img_path}")
