@@ -20,7 +20,7 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
     prompt = """Analise a imagem deste cartão de cpf brasileiro e extraia as seguintes informações em formato JSON. 
 
-    Se uma informação não estiver claramente visível, não existir no modelo da certidão ou estiver ilegível, use "N/A" para o valor correspondente.
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
 
     Os campos desejados são:
 
@@ -42,7 +42,7 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
     response = model.generate_content([img, prompt])
 
-    if response.text.strip() == "CPF Invalido!":
+    if response.text.strip() == "Cartão de CPF Invalido!":
         return {"result": "invalid", "details": "Documento não legível ou não é um documento de CPF."}
     else:
 

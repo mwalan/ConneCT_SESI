@@ -1,5 +1,3 @@
-
-
 import os
 import json
 import io
@@ -67,6 +65,411 @@ def gemini_cnh_validator(img_bytes, document_data):
 
     if response.text.strip() == "CNH Invalida!":
         return {"result": "invalid", "details": "Documento não legível ou não é uma CNH."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
+def gemini_rg_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+
+    prompt = """Analise a imagem deste documento de Registro Geral (RG) brasileiro e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo da certidão ou estiver ilegível, use "N/A" para o valor correspondente.
+
+    Os campos desejados são:
+
+    - NOME_COMPLETO
+    - CPF (Se presente)
+    - REGISTRO_GERAL (Número de Registro Geral)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+    - DATA_EXPEDICAO_RG (formato DD/MM/AAAA)
+    - NATURALIDADE (Cidade e Estado de Nascimento da Pessoa)
+    - NOME_COMPLETO_PAI (se disponível, primeiro nome no setor "Filiação")
+    - NOME_COMPLETO_MAE (se tiver nome do pai, segundo nome no setor "Filiação")
+    - DOC_ORIGEM_RG (Documento de Origem das informações do RG e onde foi expedido)
+
+    Se uma informação não estiver claramente visível ou não existir, use "N/A" para o valor.
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "123.456.789-10"
+      "REGISTRO_GERAL": "0.123.456",
+      "DATA_NASCIMENTO": "01/01/1980",
+      "DATA_EXPEDICAO_RG": "15/03/2001",
+      "NATURALIDADE": "VITÓRIA/ES",
+      "NOME_COMPLETO_PAI": "LUCAS DA SILVA",
+      "NOME_COMPLETO_MAE": "MARIA DA SILVA",
+      "DOC_ORIGEM_RG": "CERT. NASC. 49545 FL 65 LV 103 J.AMORIM JUNIOR VITORIA - ES - 02.01.1980",
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um RG brasileiro.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "RG Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não é uma CNH."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
+
+def gemini_cpf_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+
+    prompt = """Analise a imagem deste cartão de CPF brasileiro e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
+
+    Os campos desejados são:
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - CPF(Número presente no cartão)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "123.456.789-00",
+      "DATA_NASCIMENTO": "01/01/1980",
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um cartão de CPF brasileiro.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Cartão de CPF Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não é um cartão de CPF."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
+def gemini_certidao_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+
+    prompt = """
+        Analise a imagem desta certidão de nascimento brasileira e extraia as seguintes informações em formato JSON.
+
+        Se uma informação não estiver claramente visível, não existir no modelo da certidão ou estiver ilegível, use "N/A" para o valor correspondente.
+
+        Os campos desejados são:
+
+        NOME_COMPLETO_REGISTRADO: O nome completo da pessoa registrada.
+        CPF: O número do CPF do registrado (presente em certidões mais recentes).
+        MATRICULA: O número da matrícula da certidão (padrão de 16 dígitos).
+        DATA_NASCIMENTO_POR_EXTENSO: A data de nascimento escrita por extenso.
+        HORA_NASCIMENTO: A hora do nascimento (formato HH:MM).
+        DATA_NASCIMENTO: A data de nascimento no formato DD/MM/AAAA.
+        MUNICIPIO_NASCIMENTO_UF: O município e a unidade da federação onde o nascimento ocorreu (Ex: Rio de Janeiro/RJ).
+        LOCAL_NASCIMENTO: O local específico do nascimento (hospital, casa, etc.).
+        SEXO: O sexo do registrado (Masculino ou Feminino).
+        FILIACAO_PAI: O nome completo do pai.
+        FILIACAO_MAE: O nome completo da mãe.
+        AVOS_PATERNOS: Os nomes completos dos avós paternos.
+        AVOS_MATERNOS: Os nomes completos dos avós maternos.
+        MUNICIPIO_REGISTRO_UF: O município e a unidade da federação onde o registro foi feito (Ex: São Paulo/SP).
+        DATA_REGISTRO_POR_EXTENSO: A data em que o registro foi lavrado, por extenso.
+        DATA_REGISTRO: A data do registro no formato DD/MM/AAAA.
+        DATA_EMISSAO_CERTIDAO: A data em que a certidão foi emitida, no formato DD/MM/AAAA.
+        NOME_DECLARANTE: O nome da pessoa que declarou o nascimento.
+        OBSERVACOES_AVVERBACOES: Qualquer texto contido nos campos "Observações" ou "Averbações".
+
+        Exemplo de JSON esperado (preencha com os dados da imagem):
+
+        {
+        "NOME_COMPLETO_REGISTRADO": "MARIA GONÇALVES PEREIRA",
+        "CPF": "123.456.789-00",
+        "MATRICULA": "123456 01 55 2023 1 00123 123 1234567-89",
+        "DATA_NASCIMENTO_POR_EXTENSO": "Vinte e cinco de janeiro de dois mil e vinte e três",
+        "HORA_NASCIMENTO": "14:30",
+        "DATA_NASCIMENTO": "25/01/2023",
+        "MUNICIPIO_NASCIMENTO_UF": "VITÓRIA/ES",
+        "LOCAL_NASCIMENTO": "Hospital Santa Casa de Misericórdia de Vitória",
+        "SEXO": "Feminino",
+        "FILIACAO_PAI": "JOÃO PEREIRA",
+        "FILIACAO_MAE": "ANA GONÇALVES PEREIRA",
+        "AVOS_PATERNOS": "CARLOS PEREIRA e SOFIA PEREIRA",
+        "AVOS_MATERNOS": "LUIZ GONÇALVES e HELENA GONÇALVES",
+        "MUNICIPIO_REGISTRO_UF": "VILA VELHA/ES",
+        "DATA_REGISTRO_POR_EXTENSO": "Vinte e sete de janeiro de dois mil e vinte e três",
+        "DATA_REGISTRO": "27/01/2023",
+        "DATA_EMISSAO_CERTIDAO": "28/01/2023",
+        "NOME_DECLARANTE": "JOÃO PEREIRA",
+        "OBSERVACOES_AVVERBACOES": "À margem do assento de nascimento de Maria Gonçalves Pereira, foi averbado o seu casamento com José de Almeida, realizado em 10/05/2045."
+        }
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Certidão de Nascimento Invalida!":
+        return {"result": "invalid", "details": "Documento não legível ou não é uma certidão de nascimento."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
+def gemini_id_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+
+    prompt = """
+    Analise a imagem desta identidade brasileira e extraia as seguintes informações em formato JSON.
+    Se uma informação não estiver claramente visível ou não existir, use "N/A" para o valor.
+    Os campos desejados são:
+        - NOME_COMPLETO
+        - CPF
+        - NOME_SOCIAL
+        - DATA_NASCIMENTO (formato DD/MM/AAAA)
+        - DATA_EMISSAO (formato DD/MM/AAAA)
+        - DATA_VALIDADE (formato DD/MM/AAAA)
+        - SEXO (F ou M)
+        - NACIONALIDADE (Ex: BRA)
+        - NOME_PAI (se disponível)
+        - NOME_MAE
+        - NATURALIDADE(Cidade/UF)
+        - LOCAL_EMISSAO (Cidade)
+        - ORGAO_EXPEDITOR (Ex:SSP-SP)
+
+
+    Se uma informação não estiver claramente visível ou não existir, use "N/A" para o valor.
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "123.456.789-00",
+      "NOME_SOCIAL": "JOANA",
+      "DATA_NASCIMENTO": "01/01/1980",
+      "DATA_EMISSAO": "15/03/2022",
+      "DATA_VALIDADE": "15/03/2032",
+      "SEXO": "M",
+      "NACIONALIDADE": "BRA"
+      "NOME_PAI": "N/A",
+      "NOME_MAE": "MARIA DA SILVA",
+      "NATURALIDADE": "SÃO PAULO/SP"
+      "LOCAL_EMISSAO": "SÃO PAULO",
+      "ORGAO_EXPEDITOR": "SSP/SP 12.345.678-9",
+
+    }
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Identidade Invalida!":
+        return {"result": "invalid", "details": "Documento não legível ou não é uma identidade."}
     else:
 
         try:
