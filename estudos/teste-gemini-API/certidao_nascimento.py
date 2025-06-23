@@ -130,16 +130,16 @@ def extrair_dados_cnh(caminho_imagem_cnh: str):
     """
 
     print("Enviando requisição para a API Gemini...")
-    #print("entrada: ",model.count_tokens([prompt, img]))
-    #print("texto: ", model.count_tokens(prompt))
-    #print("imagem: ",model.count_tokens(img))
+    print("entrada: ",model.count_tokens([prompt, img]))
+    print("texto: ", model.count_tokens(prompt))
+    print("imagem: ",model.count_tokens(img))
 
     try:
         response = model.generate_content([prompt, img])
 
         # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
         # Vamos tentar limpar isso.
-        #print("saida: ",model.count_tokens(response.text))
+        print("saida: ",model.count_tokens(response.text))
         raw_text = response.text
 
         # Tentativa de extrair o JSON do texto
@@ -171,7 +171,7 @@ def extrair_dados_cnh(caminho_imagem_cnh: str):
 if __name__ == "__main__":
     # Substitua pelo caminho da sua imagem de CNH
     # Por exemplo: "minha_cnh.jpg" ou "/caminho/completo/para/minha_cnh.png"
-    caminho_da_imagem = "../../data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg" # CRIE UM ARQUIVO DE IMAGEM COM ESSE NOME OU MUDE AQUI
+    caminho_da_imagem = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg" # CRIE UM ARQUIVO DE IMAGEM COM ESSE NOME OU MUDE AQUI
 
     # Crie um arquivo de imagem chamado "cnh_exemplo.jpg" no mesmo diretório
     # ou aponte para uma imagem de CNH válida que você tenha.
