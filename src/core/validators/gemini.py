@@ -10,6 +10,7 @@ genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
 
 # ------------------------------------------------------------------------------------------------
 
+#--------------------------CNH----------------------------------
 def gemini_cnh_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
     model = genai.GenerativeModel('gemini-2.0-flash-lite')
@@ -121,6 +122,7 @@ def gemini_cnh_validator(img_bytes, document_data):
                 }
             }
         
+#----------------------------RG---------------------------------
 def gemini_rg_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
     model = genai.GenerativeModel('gemini-2.0-flash-lite')
@@ -219,7 +221,7 @@ def gemini_rg_validator(img_bytes, document_data):
                 }
             }
         
-
+#-------------------------CPF---------------------------------------
 def gemini_cpf_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
     model = genai.GenerativeModel('gemini-2.0-flash-lite')
@@ -306,6 +308,7 @@ def gemini_cpf_validator(img_bytes, document_data):
                 }
             }
         
+#-------------------------CERTIDAO DE NASCIMENTO------------------------------------
 def gemini_certidao_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
     model = genai.GenerativeModel('gemini-2.0-flash-lite')
@@ -421,7 +424,8 @@ def gemini_certidao_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
-        
+
+#---------------------IDENTIDADE-------------------------------- 
 def gemini_id_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
     model = genai.GenerativeModel('gemini-2.0-flash-lite')
