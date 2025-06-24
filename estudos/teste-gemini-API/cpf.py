@@ -39,8 +39,13 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
     Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um RG brasileiro.
     """
+    print("entrada: ",model.count_tokens([prompt, img]))
+    print("texto: ", model.count_tokens(prompt))
+    print("imagem: ",model.count_tokens(img))
 
     response = model.generate_content([img, prompt])
+
+    print("saida: ",model.count_tokens(response.text))
 
     if response.text.strip() == "Cartão de CPF Invalido!":
         return {"result": "invalid", "details": "Documento não legível ou não é um documento de CPF."}
@@ -104,7 +109,7 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "../../data/docs-web/cpf/cartao_digital_cpf.png"
+    caminho_da_imagem = "data/docs-web/cpf/cartao_digital_cpf.png"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")

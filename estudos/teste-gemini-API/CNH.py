@@ -1,20 +1,7 @@
-# from google import genai
-
-# client = genai.Client(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
-
-# response = client.models.generate_content(
-#     model="gemini-2.0-flash",
-#     contents="o gemini 2.0 flash eh capaz de processar imagens de documentos e extrair informacoes em formato de texto?",
-# )
-
-# print(response.text)
-
 import google.generativeai as genai
 from PIL import Image
 import os
 import json
-
-
 
 genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
 
@@ -57,7 +44,7 @@ def validar_cnh(caminho_imagem_cnh: str):
 
 
 # --- Função para processar a CNH ---
-def extrair_dados_cnh(caminho_imagem_cnh: str):
+def gemini_CNH_validator(caminho_imagem_cnh: str):
     """
     Envia uma imagem de CNH para a API Gemini e tenta extrair os dados.
     Retorna um dicionário com os dados extraídos ou o texto bruto se o parsing falhar.
@@ -78,9 +65,12 @@ def extrair_dados_cnh(caminho_imagem_cnh: str):
     # Prompt detalhado para guiar o modelo
     # Adaptar os campos conforme a necessidade e o que for mais comum na CNH
     prompt = """
-    Analise a imagem desta CNH brasileira e extraia as seguintes informações em formato JSON.
-    Se uma informação não estiver claramente visível ou não existir, use "N/A" para o valor.
+    Analise a imagem deste documento de CNH brasileira e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo ou estiver ilegível, use "N/A" para o valor correspondente.
+
     Os campos desejados são:
+
     - NOME_COMPLETO
     - CPF
     - NUMERO_REGISTRO_CNH
@@ -109,71 +99,95 @@ def extrair_dados_cnh(caminho_imagem_cnh: str):
       "LOCAL_EMISSAO_CNH": "SÃO PAULO/SP",
       "OBSERVACOES": "EXERCE ATIVIDADE REMUNERADA"
     }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um RG brasileiro.
     """
 
     print("Enviando requisição para a API Gemini...")
     print("entrada: ",model.count_tokens([prompt, img]))
     print("texto: ", model.count_tokens(prompt))
     print("imagem: ",model.count_tokens(img))
+    response = model.generate_content([img, prompt])
 
-    try:
-        response = model.generate_content([prompt, img])
+    print("saida: ",model.count_tokens(response.text))
 
-        # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
-        # Vamos tentar limpar isso.
-        print("saida: ",model.count_tokens(response.text))
-        raw_text = response.text
+    if response.text.strip() == "CNH Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não é um documento de CNH."}
+    else:
 
-        # Tentativa de extrair o JSON do texto
-        json_start_index = raw_text.find('{')
-        json_end_index = raw_text.rfind('}') + 1
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
 
-        if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
-            json_str = raw_text[json_start_index:json_end_index]
-            try:
-                dados_extraidos = json.loads(json_str)
-                print("Dados extraídos com sucesso (JSON):")
-                return dados_extraidos
-            except json.JSONDecodeError as e:
-                print(f"Erro ao decodificar JSON: {e}")
-                print("Retornando texto bruto da API:")
-                return raw_text
-        else:
-            print("Não foi possível encontrar um objeto JSON na resposta. Retornando texto bruto:")
-            return raw_text
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
 
-    except Exception as e:
-        print(f"Erro ao chamar a API Gemini: {e}")
-        if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
-             print(f"Prompt Feedback: {e.response.prompt_feedback}")
-        return f"Erro na API: {str(e)}"
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
 
 
-# --- Exemplo de Uso ---
+#------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    # Substitua pelo caminho da sua imagem de CNH
-    # Por exemplo: "minha_cnh.jpg" ou "/caminho/completo/para/minha_cnh.png"
-    caminho_da_imagem = "data/docs-web/cnh/cnh_exemplo.jpg" # CRIE UM ARQUIVO DE IMAGEM COM ESSE NOME OU MUDE AQUI
-
-    # Crie um arquivo de imagem chamado "cnh_exemplo.jpg" no mesmo diretório
-    # ou aponte para uma imagem de CNH válida que você tenha.
-    # Para teste, você pode procurar por "exemplo cnh brasileira" no Google Imagens.
-    # Lembre-se de usar imagens com boa qualidade e iluminação.
+    caminho_da_imagem = "data/docs-web/cnh/cnh_exemplo.jpg"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")
-        print("Por favor, adicione uma imagem de CNH com este nome no diretório do script,")
+        print("Por favor, adicione uma imagem de CPF com este nome no diretório do script,")
         print("ou altere a variável 'caminho_da_imagem' para o caminho correto.")
     else:
-        if validar_cnh(caminho_da_imagem):
-            resultado = extrair_dados_cnh(caminho_da_imagem)
-            if resultado:
-                if isinstance(resultado, dict):
+        resultado = gemini_CNH_validator(caminho_da_imagem)
+        if resultado:
+            if isinstance(resultado, dict):
                     print("\n--- DADOS ESTRUTURADOS ---")
                     for chave, valor in resultado.items():
                         print(f"{chave}: {valor}")
-                else:
-                    print("\n--- TEXTO BRUTO RETORNADO ---")
-                    print(resultado)
+            else:
+                print("\n--- TEXTO BRUTO RETORNADO ---")
+                print(resultado)
         else:
-            print("O documento enviado nao eh uma CNH, tente novamente com um documento valido!")
+            print("O documento enviado nao eh um RG, tente novamente com um documento valido!")
