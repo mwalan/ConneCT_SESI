@@ -15,8 +15,12 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
     except Exception as e:
         print(f"Erro ao abrir imagem: {e}")
         return False
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
 
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """Analise a imagem deste documento de Registro Geral (RG) brasileiro e extraia as seguintes informações em formato JSON. 
 
@@ -121,7 +125,7 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "data/docs-web/rg/rg2.png"
+    caminho_da_imagem = "data/docs-web/rg/rg5.png"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")

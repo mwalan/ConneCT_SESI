@@ -72,8 +72,12 @@ def extrair_dados_certidao(caminho_imagem_cnh: str):
         print(f"Erro ao abrir a imagem: {e}")
         return None
 
-    # Modelo Vision
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+     #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     # Prompt detalhado para guiar o modelo
     # Adaptar os campos conforme a necessidade e o que for mais comum na CNH
@@ -200,7 +204,7 @@ def extrair_dados_certidao(caminho_imagem_cnh: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "CAMINHO DA IMAGEM"
+    caminho_da_imagem = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")
