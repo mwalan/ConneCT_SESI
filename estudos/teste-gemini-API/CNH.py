@@ -77,6 +77,7 @@ def gemini_CNH_validator(caminho_imagem_cnh: str):
 
     - NOME_COMPLETO
     - CPF
+    - RG
     - NUMERO_REGISTRO_CNH
     - DATA_NASCIMENTO (formato DD/MM/AAAA)
     - DATA_EMISSAO_CNH (formato DD/MM/AAAA)
@@ -92,6 +93,7 @@ def gemini_CNH_validator(caminho_imagem_cnh: str):
     {
       "NOME_COMPLETO": "JOÃO DA SILVA",
       "CPF": "123.456.789-00",
+      "RG": 1.234.567"
       "NUMERO_REGISTRO_CNH": "01234567890",
       "DATA_NASCIMENTO": "01/01/1980",
       "DATA_EMISSAO_CNH": "15/03/2022",

@@ -14,8 +14,11 @@ _validators = {
 }
 
 _fields_to_check = {
-    "cnh": ["nome", "cpf"],
-    #"certidao de nascimento": certidao_checker,
+    "cnh": ["nome", "cpf","rg","data_nascimento"],
+    "rg":["nome","rg","data_nascimento"],
+    "cpf": ["nome", "cpf", "data_nascimento" ],
+    "certidao de nascimento": ["nome","data_nascimento","numero_certidao"],
+    "identidade":["nome", "cpf", "data_nascimento"],
 }
 
 _nome_do_campo = {
@@ -26,6 +29,18 @@ _nome_do_campo = {
     "cpf": {
         "form": "CPF",
         "gemini": "CPF",
+    },
+    "rg": {
+        "form": "RG",
+        "gemini": "REGISTRO_GERAL"
+    },
+    "data_nascimento" :{
+        "form": "Data de Nascimento",
+        "gemini": "DATA_NASCIMENTO",
+    },
+    "numero_certidao" : {
+        "form": "Numero da Certidao de Nascimento",
+        "gemini": "MATRICULA",
     }
 }
 

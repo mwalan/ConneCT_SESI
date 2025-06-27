@@ -30,6 +30,7 @@ def gemini_cnh_validator(img_bytes, document_data):
     Caso contrário, analise a imagem e extraia as seguintes informações em formato JSON:
     - NOME_COMPLETO
     - CPF
+    - REGISTRO_GERAL
     - NUMERO_REGISTRO_CNH
     - DATA_NASCIMENTO (formato DD/MM/AAAA)
     - DATA_EMISSAO_CNH (formato DD/MM/AAAA)
@@ -47,6 +48,7 @@ def gemini_cnh_validator(img_bytes, document_data):
     {
       "NOME_COMPLETO": "JOÃO DA SILVA",
       "CPF": "123.456.789-00",
+      "REGISTRO_GERAL": "1.234.567"
       "NUMERO_REGISTRO_CNH": "01234567890",
       "DATA_NASCIMENTO": "01/01/1980",
       "DATA_EMISSAO_CNH": "15/03/2022",
@@ -183,7 +185,7 @@ def gemini_rg_validator(img_bytes, document_data):
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
                     return {
-                        "result": "invalid",
+                        "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
@@ -270,7 +272,7 @@ def gemini_cpf_validator(img_bytes, document_data):
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
                     return {
-                        "result": "invalid",
+                        "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
@@ -320,13 +322,14 @@ def gemini_certidao_validator(img_bytes, document_data):
 
         Os campos desejados são:
 
-        NOME_COMPLETO_REGISTRADO: O nome completo da pessoa registrada.
+        NOME_COMPLETO: O nome completo da pessoa registrada.
         CPF: O número do CPF do registrado (presente em certidões mais recentes).
         MATRICULA: O número da matrícula da certidão (padrão de 16 dígitos).
         DATA_NASCIMENTO_POR_EXTENSO: A data de nascimento escrita por extenso.
         HORA_NASCIMENTO: A hora do nascimento (formato HH:MM).
         DATA_NASCIMENTO: A data de nascimento no formato DD/MM/AAAA.
-        MUNICIPIO_NASCIMENTO_UF: O município e a unidade da federação onde o nascimento ocorreu (Ex: Rio de Janeiro/RJ).
+        MUNICIPIO_NASCIMENTO: O município  o nascimento ocorreu (Ex: Rio de Janeiro).
+        ESTADO_NASCIMENTO: O estado aonde o nascimento ocorreu(Ex: Rio de Janeiro).
         LOCAL_NASCIMENTO: O local específico do nascimento (hospital, casa, etc.).
         SEXO: O sexo do registrado (Masculino ou Feminino).
         FILIACAO_PAI: O nome completo do pai.
@@ -343,13 +346,14 @@ def gemini_certidao_validator(img_bytes, document_data):
         Exemplo de JSON esperado (preencha com os dados da imagem):
 
         {
-        "NOME_COMPLETO_REGISTRADO": "MARIA GONÇALVES PEREIRA",
+        "NOME_COMPLETO": "MARIA GONÇALVES PEREIRA",
         "CPF": "123.456.789-00",
         "MATRICULA": "123456 01 55 2023 1 00123 123 1234567-89",
         "DATA_NASCIMENTO_POR_EXTENSO": "Vinte e cinco de janeiro de dois mil e vinte e três",
         "HORA_NASCIMENTO": "14:30",
         "DATA_NASCIMENTO": "25/01/2023",
-        "MUNICIPIO_NASCIMENTO_UF": "VITÓRIA/ES",
+        "MUNICIPIO_NASCIMENTO": "VITÓRIA",
+        "ESTADO_NASCIMENTO: "ESPÍRITO SANTO",
         "LOCAL_NASCIMENTO": "Hospital Santa Casa de Misericórdia de Vitória",
         "SEXO": "Feminino",
         "FILIACAO_PAI": "JOÃO PEREIRA",
@@ -387,7 +391,7 @@ def gemini_certidao_validator(img_bytes, document_data):
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
                     return {
-                        "result": "invalid",
+                        "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
@@ -492,7 +496,7 @@ def gemini_id_validator(img_bytes, document_data):
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
                     return {
-                        "result": "invalid",
+                        "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
