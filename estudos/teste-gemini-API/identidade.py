@@ -56,7 +56,7 @@ def validar_identidade(caminho_imagem_cnh: str):
         return True
 
 
-# --- Função para processar a CNH ---
+# --- Função para processar a identidade ---
 def extrair_dados_identidade(caminho_imagem_cnh: str):
     """
     Envia uma imagem de CNH para a API Gemini e tenta extrair os dados.
@@ -186,11 +186,11 @@ def extrair_dados_identidade(caminho_imagem_cnh: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "CAMINHO DA IMAGEM"
+    caminho_da_imagem = "data/docs-web/identidade/identidade.png"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")
-        print("Por favor, adicione uma imagem de CPF com este nome no diretório do script,")
+        print("Por favor, adicione uma imagem de uma identidade com este nome no diretório do script,")
         print("ou altere a variável 'caminho_da_imagem' para o caminho correto.")
     else:
         resultado = extrair_dados_identidade(caminho_da_imagem)
@@ -203,4 +203,4 @@ if __name__ == "__main__":
                 print("\n--- TEXTO BRUTO RETORNADO ---")
                 print(resultado)
         else:
-            print("O documento enviado nao eh um RG, tente novamente com um documento valido!")
+            print("O documento enviado nao eh uma identidade, tente novamente com um documento valido!")

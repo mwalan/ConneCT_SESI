@@ -8,7 +8,7 @@ URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 # IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "data/docs-web/cnh_falsa.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/cnh/cnh_exemplo.jpg"  # assumes you're running from the project root
 
 
 def send_new_analysis(img_name: str,
@@ -56,8 +56,8 @@ def main():
     document_data = {
         "type": "cnh",
         "form_data": {
-                "nome": "Jose da Silva",
-                "numero": "123123123"
+                "Nome Completo": "JOSE JONATAS DE LIRA SILVA",
+                "CPF": "098.352.184-04"
         }
     }
 

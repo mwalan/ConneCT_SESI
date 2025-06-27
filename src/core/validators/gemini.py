@@ -84,7 +84,7 @@ def gemini_cnh_validator(img_bytes, document_data):
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
                     return {
-                        "result": "invalid",
+                        "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos

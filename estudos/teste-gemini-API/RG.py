@@ -6,11 +6,11 @@ import json
 genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
 
 
-def gemini_cpf_validator(caminho_imagem_cpf: str):
+def gemini_rg_validator(caminho_imagem_rg: str):
     try:
-        img = Image.open(caminho_imagem_cpf)
+        img = Image.open(caminho_imagem_rg)
     except FileNotFoundError:
-        print(f"Erro: Imagem nao encontrada em {caminho_imagem_cpf}")
+        print(f"Erro: Imagem nao encontrada em {caminho_imagem_rg}")
         return False
     except Exception as e:
         print(f"Erro ao abrir imagem: {e}")
@@ -125,14 +125,14 @@ def gemini_cpf_validator(caminho_imagem_cpf: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "data/docs-web/rg/rg5.png"
+    caminho_da_imagem = "../../data/docs-web/rg/rg3.png"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")
         print("Por favor, adicione uma imagem de CPF com este nome no diretório do script,")
         print("ou altere a variável 'caminho_da_imagem' para o caminho correto.")
     else:
-        resultado = gemini_cpf_validator(caminho_da_imagem)
+        resultado = gemini_rg_validator(caminho_da_imagem)
         if resultado:
             if isinstance(resultado, dict):
                     print("\n--- DADOS ESTRUTURADOS ---")
