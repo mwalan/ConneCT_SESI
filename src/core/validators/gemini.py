@@ -13,7 +13,12 @@ genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
 #--------------------------CNH----------------------------------
 def gemini_cnh_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """Analise a imagem anexada deste documento e compare sua estrutura visual e os campos presentes com o layout padrão de uma Carteira Nacional de Habilitação (CNH) brasileira.
 
@@ -127,7 +132,12 @@ def gemini_cnh_validator(img_bytes, document_data):
 #----------------------------RG---------------------------------
 def gemini_rg_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """Analise a imagem deste documento de Registro Geral (RG) brasileiro e extraia as seguintes informações em formato JSON. 
 
@@ -226,7 +236,12 @@ def gemini_rg_validator(img_bytes, document_data):
 #-------------------------CPF---------------------------------------
 def gemini_cpf_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """Analise a imagem deste cartão de CPF brasileiro e extraia as seguintes informações em formato JSON. 
 
@@ -313,7 +328,12 @@ def gemini_cpf_validator(img_bytes, document_data):
 #-------------------------CERTIDAO DE NASCIMENTO------------------------------------
 def gemini_certidao_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """
         Analise a imagem desta certidão de nascimento brasileira e extraia as seguintes informações em formato JSON.
@@ -432,7 +452,12 @@ def gemini_certidao_validator(img_bytes, document_data):
 #---------------------IDENTIDADE-------------------------------- 
 def gemini_id_validator(img_bytes, document_data):
     img = Image.open(io.BytesIO(img_bytes))
-    model = genai.GenerativeModel('gemini-2.0-flash-lite')
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = """
     Analise a imagem desta identidade brasileira e extraia as seguintes informações em formato JSON.
