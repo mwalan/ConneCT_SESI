@@ -17,7 +17,7 @@ _fields_to_check = {
     "cnh": ["nome", "cpf","rg","data_nascimento"],
     "rg":["nome","rg","data_nascimento"],
     "cpf": ["nome", "cpf", "data_nascimento" ],
-    "certidao de nascimento": ["nome","data_nascimento","numero_certidao"],
+    "certidao de nascimento": ["nome","data_nascimento","numero_certidao","data_emissao"],
     "identidade":["nome", "cpf", "data_nascimento"],
 }
 
@@ -41,7 +41,11 @@ _nome_do_campo = {
     "numero_certidao" : {
         "form": "Numero da Certidao de Nascimento",
         "gemini": "MATRICULA",
-    }
+    },
+    "data_emissao":{
+        "form": "Data de Emissao",
+        "gemini": "DATA_EMISSAO",
+    },
 }
 
 

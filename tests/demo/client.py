@@ -59,6 +59,7 @@ def main():
                 "Nome Completo": "MAX WOLF FILHO",
                 "Numero da Certidao de Nascimento": "085407 01 55 1911 1 00010 044 0000107 84",
                 "Data de Nascimento": "29/07/1911",
+                "Data de Emissao": "28/02/2011",
         }
     }
 

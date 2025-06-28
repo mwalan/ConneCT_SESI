@@ -339,7 +339,7 @@ def gemini_certidao_validator(img_bytes, document_data):
         MUNICIPIO_REGISTRO_UF: O município e a unidade da federação onde o registro foi feito (Ex: São Paulo/SP).
         DATA_REGISTRO_POR_EXTENSO: A data em que o registro foi lavrado, por extenso.
         DATA_REGISTRO: A data do registro no formato DD/MM/AAAA.
-        DATA_EMISSAO_CERTIDAO: A data em que a certidão foi emitida, no formato DD/MM/AAAA.
+        DATA_EMISSAO: A data em que a certidão foi emitida, no formato DD/MM/AAAA.
         NOME_DECLARANTE: O nome da pessoa que declarou o nascimento.
         OBSERVACOES_AVVERBACOES: Qualquer texto contido nos campos "Observações" ou "Averbações".
 
@@ -363,7 +363,7 @@ def gemini_certidao_validator(img_bytes, document_data):
         "MUNICIPIO_REGISTRO_UF": "VILA VELHA/ES",
         "DATA_REGISTRO_POR_EXTENSO": "Vinte e sete de janeiro de dois mil e vinte e três",
         "DATA_REGISTRO": "27/01/2023",
-        "DATA_EMISSAO_CERTIDAO": "28/01/2023",
+        "DATA_EMISSAO": "28/01/2023",
         "NOME_DECLARANTE": "JOÃO PEREIRA",
         "OBSERVACOES_AVVERBACOES": "À margem do assento de nascimento de Maria Gonçalves Pereira, foi averbado o seu casamento com José de Almeida, realizado em 10/05/2045."
         }
