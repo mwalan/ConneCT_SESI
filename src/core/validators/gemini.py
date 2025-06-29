@@ -9,25 +9,9 @@ import google.generativeai as genai
 genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
 
 # ----------------------is_readable-----------------------------------------------
-def is_readable(caminho_imagem: str):
-    """
-    Analisa a legibilidade do texto em uma imagem usando a API Gemini.
-
-    Args:
-        caminho_imagem: O caminho para o arquivo de imagem.
-
-    Returns:
-        Um dicionário com o resultado da legibilidade ou None em caso de erro.
-    """
-    try:
-        img = Image.open(caminho_imagem)
-    except FileNotFoundError:
-        print(f"Erro: Imagem nao encontrada em {caminho_imagem}")
-        return None
-    except Exception as e:
-        print(f"Erro ao abrir imagem: {e}")
-        return None
-
+def is_readable(img_bytes):
+    img = Image.open(io.BytesIO(img_bytes))
+    
     # Define a criatividade da IA para 0
     generation_config = {
         "temperature": 0
