@@ -45,41 +45,96 @@ def is_readable(caminho_imagem: str):
         Qualidade da imagem: A resolução é alta o suficiente para ler o texto? Existem artefatos de compressão ou ruído?
         Integridade do documento: O documento está completamente visível na imagem? Faltam bordas ou partes do texto?
 
-    Formato de Saída Desejado:
-    Gere uma resposta em formato JSON com a seguinte chave:
-        "legibilidade": Uma string que pode ser "legível", "parcialmente_legível" ou "ilegível".
+   Os campos desejados são:
+
+    - Legibilidade:
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "Legibilidade": "legivel"
+    }
+
+    Outro Exemplo:
+    {
+      "Legibilidade": "ilegivel"
+    }
+
+    Outro Exemplo:
+    {
+      "Legibilidade": "parcialmente_legivel"
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um RG brasileiro.
+    
     """
 
     print("Enviando requisição para a API Gemini...")
+    # print("entrada: ",model.count_tokens([prompt, img]))
+    # print("texto: ", model.count_tokens(prompt))
+    # print("imagem: ",model.count_tokens(img))
+    response = model.generate_content([img, prompt])
+
+    # print("saida: ",model.count_tokens(response.text))
+
+   
+    
+
     try:
-        response = model.generate_content([img, prompt])
-        response_text = response.text.strip()
-        print(f"Resposta bruta da API: {response_text}")
+        # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+        # Vamos tentar limpar isso.
+        # print("saida: ",model.count_tokens(response.text))
+        raw_text = response.text
 
-        # --- CORREÇÃO AQUI ---
-        # Remove os delimitadores do bloco de código Markdown
-        cleaned_response = response_text.replace("```json", "").replace("```", "").strip()
-        print(f"Resposta limpa para parsing: {cleaned_response}")
+        # Tentativa de extrair o JSON do texto
+        json_start_index = raw_text.find('{')
+        json_end_index = raw_text.rfind('}') + 1
 
-        # Tenta carregar a string JSON limpa em um dicionário Python
-        response_json = json.loads(cleaned_response)
-        
-        # Verifica se a chave 'legibilidade' existe no dicionário
-        if "legibilidade" in response_json:
-            legibilidade_resultado = response_json["legibilidade"]
-            print(f"Resultado de legibilidade extraído do JSON: {legibilidade_resultado}")
-            # Retorna o resultado no formato esperado
-            return {"result": legibilidade_resultado}
+        if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+            json_str = raw_text[json_start_index:json_end_index]
+            try:
+                dados_extraidos = json.loads(json_str)
+                print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                return {
+                    "result": "valid",
+                    "details": {
+                        "status": "json extraido com sucesso",
+                        "dados": dados_extraidos
+                    }
+                }
+
+            except json.JSONDecodeError:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Erro ao decodificar o JSON.",
+                        "dados": raw_text
+                    }
+                }
         else:
-            print("Erro: A chave 'legibilidade' não foi encontrada na resposta JSON.")
-            return {"result": "ilegível - erro na resposta da API"}
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Resultado não é um JSON.",
+                    "dados": raw_text
+                }
+            }
 
-    except json.JSONDecodeError:
-        print(f"Erro: Resposta da API não é um JSON válido. Resposta: {response.text.strip()}")
-        return {"result": "ilegível - erro de formatação"}
     except Exception as e:
-        print(f"Ocorreu um erro ao gerar o conteúdo ou processar a resposta: {e}")
-        return {"result": "ilegível - erro desconhecido"}
+
+        print(f"Erro ao chamar a API Gemini: {e}")
+        if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+            print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+        return {
+            "result": "invalid",
+            "details": {
+                "status": "Erro ao chamar a API do Gemini.",
+                "dados": str(e)
+            }
+        }
+        
+
 
 if __name__ == "__main__":
     caminho_da_imagem = "data/docs-web/cnh/cnh_tremida.jpg"
