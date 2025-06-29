@@ -48,7 +48,7 @@ if __name__ == "__main__":
     # --- CONFIGURAÇÃO ---
     # Coloque o caminho da sua imagem aqui
     # caminho_da_minha_imagem = "data/docs-web/cnh_tremida.jpg"  
-    caminho_da_minha_imagem = "estudos/opencv/gui1.jpeg"
+    caminho_da_minha_imagem = "data/docs-web/cnh/cnh_tremida.jpg"
     # Defina o limiar de desfoque. Valores menores indicam mais desfoque.
     # Experimente com diferentes valores para suas imagens (50, 100, 150, etc.)
     meu_limiar_de_desfoque = 100.0 #AJUSTAR O VALOR E VERIFICAR SE UMA IMAGEM PNG POSSUI UM LIMIAR LAPLACIANO DIFERENTE DE UMA JPG

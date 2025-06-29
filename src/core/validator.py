@@ -11,6 +11,7 @@ _validators = {
     "cpf": gemini_cpf_validator,
     "certidao de nascimento": gemini_certidao_validator,
     "identidade": gemini_certidao_validator,
+    
 }
 
 _fields_to_check = {

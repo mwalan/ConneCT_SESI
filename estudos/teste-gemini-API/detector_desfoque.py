@@ -45,27 +45,10 @@ def is_readable(caminho_imagem: str):
         Qualidade da imagem: A resolução é alta o suficiente para ler o texto? Existem artefatos de compressão ou ruído?
         Integridade do documento: O documento está completamente visível na imagem? Faltam bordas ou partes do texto?
 
-   Os campos desejados são:
-
-    - Legibilidade:
-
-
-    Exemplo de JSON esperado (preencha com os dados da imagem):
-    {
-      "Legibilidade": "legivel"
-    }
-
-    Outro Exemplo:
-    {
-      "Legibilidade": "ilegivel"
-    }
-
-    Outro Exemplo:
-    {
-      "Legibilidade": "parcialmente_legivel"
-    }
-
-    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um RG brasileiro.
+    A sua resposta deve ser:
+    legivel
+    ou
+    ilegivel
     
     """
 
@@ -74,66 +57,25 @@ def is_readable(caminho_imagem: str):
     # print("texto: ", model.count_tokens(prompt))
     # print("imagem: ",model.count_tokens(img))
     response = model.generate_content([img, prompt])
-
+    # print(response.text)
     # print("saida: ",model.count_tokens(response.text))
 
-   
-    
-
-    try:
-        # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
-        # Vamos tentar limpar isso.
-        # print("saida: ",model.count_tokens(response.text))
-        raw_text = response.text
-
-        # Tentativa de extrair o JSON do texto
-        json_start_index = raw_text.find('{')
-        json_end_index = raw_text.rfind('}') + 1
-
-        if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
-            json_str = raw_text[json_start_index:json_end_index]
-            try:
-                dados_extraidos = json.loads(json_str)
-                print("Dados extraídos com sucesso (JSON):", dados_extraidos)
-                return {
-                    "result": "valid",
-                    "details": {
-                        "status": "json extraido com sucesso",
-                        "dados": dados_extraidos
-                    }
-                }
-
-            except json.JSONDecodeError:
-                return {
-                    "result": "invalid",
-                    "details": {
-                        "status": "Erro ao decodificar o JSON.",
-                        "dados": raw_text
-                    }
-                }
-        else:
-            return {
-                "result": "invalid",
-                "details": {
-                    "status": "Resultado não é um JSON.",
-                    "dados": raw_text
-                }
-            }
-
-    except Exception as e:
-
-        print(f"Erro ao chamar a API Gemini: {e}")
-        if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
-            print(f"Prompt Feedback: {e.response.prompt_feedback}")
-
-        return {
-            "result": "invalid",
+    if response.text.strip() == "legivel":
+        return{
+            "result": "valid",
             "details": {
-                "status": "Erro ao chamar a API do Gemini.",
-                "dados": str(e)
+                "status": "legivel"
             }
         }
         
+    else:
+        return{
+            "result": "invalid",
+            "details": {
+                "status": "ilegivel"
+            }
+        }
+       
 
 
 if __name__ == "__main__":
