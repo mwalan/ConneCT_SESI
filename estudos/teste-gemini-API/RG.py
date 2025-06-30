@@ -125,7 +125,7 @@ def gemini_rg_validator(caminho_imagem_rg: str):
 
 #------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    caminho_da_imagem = "../../data/docs-web/rg/rg3.png"
+    caminho_da_imagem = "data/docs-web/rg/rg3.png"
 
     if not os.path.exists(caminho_da_imagem):
         print(f"Arquivo de imagem de exemplo '{caminho_da_imagem}' não encontrado.")
