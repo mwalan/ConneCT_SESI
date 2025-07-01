@@ -1,8 +1,12 @@
 
 from huey.api import Result
+from huey import RedisHuey
 
-from src.core.huey_conn import huey_conn
 from src.core.validator import Validator
+
+
+huey_conn = RedisHuey("ValidatorQueue", url="redis://localhost")
+
 
 @huey_conn.task()
 def huey_add_validation_task(image_content, document_data):

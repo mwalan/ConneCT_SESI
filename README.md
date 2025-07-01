@@ -37,7 +37,15 @@ Você pode se conectar ao Redis para inspecionar o banco usando o comando abaixo
 redis-cli
 ```
 
-### Sistema de Validação
+### Workers
+
+Para executar 4 workers para realizar a validação em background:
+
+```bash
+python ./src/app/huey_workers.py src.core.queue.huey_conn -w 4
+```
+
+### Sistema de Validação (API Server)
 
 Execute o comando abaixo a partir da raíz do projeto para subir o sistema de validação:
 
@@ -48,7 +56,7 @@ python src/app/server.py
 O sistema estará disponível em `http://localhost:8000`.
 
 
-### Usando o Sistema
+### Exeplo de Uso do Sistema
 
 Para entender como usar o sistema via requisições web, é provido um script de teste em `tests/demo/client.py`. Ele pode ser executado fazendo:
 
@@ -70,19 +78,17 @@ O script `server.py` utiliza a biblioteca [fastapi](https://fastapi.tiangolo.com
 
 #### Fila
 
-A fila gerencia validações de documentos a serem feitas por workers rodando em background. O plano é que a fila seja implementada usando, por exemplo, Redis, mas por enquanto ela é armazenada apenas em memória.
+A fila gerencia validações de documentos a serem feitas por workers rodando em background. A fila foi implementada usando a biblioteca `huey` por ser compatível com ambientes windows e linux (diferente do Celery que é mais robusto, mas é executável no Windows). No arquivo `src\core\queue.py`, existem as funções:
 
-- Ao invocar o método `add`, o job é adicionado em uma lista.
+- `huey_add_validation_task` que adiciona uma tarefa de executar uma validação em background e retorna o identificador da tarefa.
+- `huey_get_result` que retorna o status de uma tarefa a partir de seu identificador.
 
-- Ao invocar o método `get_result`, o job é removido da lista e enviado para o `Validator` para validação do documento. Ao resultado é adicionado um campos de status informando que a requisição foi concluída.
-
-- ⚠️ Como a fila está em memória, **o server vai ficar indisponível enquanto o `Validator` estiver processando**. A única alternativa neste momento é executar o `server.py` com mais workers.
 
 #### Validator
 
 O `Validator` é uma abstração para tornar fácil trocar as funções de validação de documentos. As demais partes do sistema conversam com o `Validator` e este interage com as diferentes implementações das funções de validação. Só ele saberá se a validação está sendo feita com Gemini ou OpenCV, por exemplo.
 
-### Como Funciona
+### Fluxo de Dados no Sistema
 
 O cliente envia o tipo de documento a ser analisado e a imagem que será utilizada para extrair os dados (até o momento o programa não funciona com documentos PDF).
 
