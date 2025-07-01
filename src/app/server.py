@@ -14,11 +14,13 @@ import uvicorn
 # add the project root to PYTHONPATH
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from src.core.queue import ValidationQueue
+from src.core.queue import HueyValidationQueue
 
 
 
 app = FastAPI()
+queue = HueyValidationQueue()
+
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -27,7 +29,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 @app.post("/validate/")
 async def validate(
     document_data: str = Form(...),
-    image: UploadFile = File(...)
+    image: UploadFile = File(...),
+
 ):
     """Add a new document in the analysis queue .
 
@@ -79,11 +82,12 @@ async def validate(
         await out_file.write(image_content)
 
     # Add job to queue
-    ValidationQueue.add(request_uuid, image_content, document_data)
+    # ValidationQueue.add(request_uuid, image_content, document_data)
+    task_info = queue.add(image_content, document_data)
 
     # answer with the request id
     return JSONResponse({
-        "uuid": request_uuid
+        "uuid": task_info.id
     })
 
 
@@ -129,7 +133,8 @@ async def result(
         return {"error": "Invalid JSON"}
 
     # Get the job status
-    response = ValidationQueue.get_result(request_uuid)
+    # response = ValidationQueue.get_result(request_uuid)
+    response = queue.get_result(request_uuid)
 
     # Return the result
     return JSONResponse(response)

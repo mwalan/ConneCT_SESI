@@ -1,7 +1,9 @@
-fastapi
-uvicorn
-python-multipart
-requests
 aiofiles
+fastapi
 google-generativeai
+huey
 Pillow
+python-multipart
+redis
+requests
+uvicorn
