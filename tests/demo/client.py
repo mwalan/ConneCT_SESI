@@ -32,13 +32,19 @@ def get_analysis_result(request_uuid: str):
     data = json.dumps({"uuid": request_uuid})
 
     while True:
+        print("Asking for result")
         response = requests.post(RESULT_ENDPOINT, data={"json_data": data}, timeout=5)
-        response = response.json()
+
+        try:
+            response = response.json()
+        except requests.exceptions.JSONDecodeError:
+            print("Error: Failed to decode json from response: ", response.__dict__)
+            sys.exit(0)
 
         if response['status'] == 'done':
             break
-        elif response['status'] == 'not ready':
-            print("Job is not ready. Waiting for a second.")
+        else:
+            print("Job is not ready:", response)
             time.sleep(1)
 
     return response

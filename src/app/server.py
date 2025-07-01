@@ -14,13 +14,9 @@ import uvicorn
 # add the project root to PYTHONPATH
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from src.core.queue import HueyValidationQueue
-
-
+from src.core.queue import huey_add_validation_task, huey_get_result
 
 app = FastAPI()
-queue = HueyValidationQueue()
-
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -83,7 +79,7 @@ async def validate(
 
     # Add job to queue
     # ValidationQueue.add(request_uuid, image_content, document_data)
-    task_info = queue.add(image_content, document_data)
+    task_info = huey_add_validation_task(image_content, document_data)
 
     # answer with the request id
     return JSONResponse({
@@ -134,7 +130,7 @@ async def result(
 
     # Get the job status
     # response = ValidationQueue.get_result(request_uuid)
-    response = queue.get_result(request_uuid)
+    response = huey_get_result(request_uuid)
 
     # Return the result
     return JSONResponse(response)

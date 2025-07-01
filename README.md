@@ -5,6 +5,16 @@ O projeto tem como objetivos realizar a validação automática de um conjunto d
 
 ## ⚙️ Setup
 
+Instale o Redis usando os comandos abaixo no Ubuntu ou usando WSL no Windows:
+
+```bash
+curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis.list
+
+sudo apt update && sudo apt install redis redis-server -y
+```
+
 Instale as bibliotecas necessárias para executar o projeto com o comando abaixo:
 
 ```bash
@@ -12,6 +22,20 @@ python -m pip install -r requirements.txt
 ```
 
 ## ✅ Execução
+
+### Redis
+
+O Redis é um banco de dados em memória usado para manter a fila de execução de tarefas. Para executá-lo, use o comando abaixo (Ubuntu ou Windows/WSL rodando Ubuntu):
+
+```bash
+sudo service redis-server start
+```
+
+Você pode se conectar ao Redis para inspecionar o banco usando o comando abaixo:
+
+```bash
+redis-cli
+```
 
 ### Sistema de Validação
 
