@@ -62,16 +62,16 @@ O `Validator` é uma abstração para tornar fácil trocar as funções de valid
 
 O cliente envia o tipo de documento a ser analisado e a imagem que será utilizada para extrair os dados (até o momento o programa não funciona com documentos PDF).
 
-Antes de validar um documento a partir dos dados extraídos, o programa verifica se as informações estão legíveis e, caso não estejam, retornam o resultado como 'invalid' seguido por uma flag de 'status' que informa que o documento está ilegível.
+Antes de validar um documento a partir dos dados extraídos, o programa verifica se as informações estão legíveis e, caso não estejam, retornam o resultado como `invalid` seguido por uma flag de `status` que informa que o motivo da invalidez é o documento estar ilegível.
 
-Estando o documento legível, o processo segue para a validação dos dados.Até o momento, o programa recebe um tipo de documento e valida esse documento baseado em alguns campos, que estão definidos no código, que devem coincidir com as informações passadas no forms, sendo esses:
+Estando o documento legível, o processo segue para a validação dos dados. Até o momento, o programa recebe um tipo de documento e valida esse documento baseado em alguns campos, que estão definidos no código, que devem coincidir com as informações passadas no forms, sendo esses:
 - Para uma CNH, devem coincidir Nome, CPF, RG e Data de Nascimento
 - Para um RG, devem coincidir Nome, RG, e Data de Nascimento
 - Para um cartão de CPF, devem coincidir Nome, CPF  e Data de Nascimento
 - Para uma certidão de nascimento, devem coincidir Nome, Data de Nascimento, Número da Certidão e Data de Emissão
 - Para um documento de identidade (versão nova), devem coincidir Nome, CPF e Data de Nascimento
 
-No fim, o programa retorna um JSON 'result' indicando se o documento é válido ou não e informações sobre a possível invalidez, bem como os dados extraídos do documento caso este seja legível.
+No fim, o programa retorna um JSON `result` indicando se o documento é válido ou não e informações sobre a possível invalidez, bem como os dados extraídos do documento caso este seja legível.
 
 
 ### Roadmap
