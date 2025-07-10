@@ -1,17 +1,13 @@
 
-from src.core.validators.gemini import gemini_cnh_validator
-from src.core.validators.gemini import gemini_rg_validator
-from src.core.validators.gemini import gemini_cpf_validator
+from src.core.validators.gemini import gemini_generic_rg_validator
+from src.core.validators.gemini import gemini_generic_cpf_validator
 from src.core.validators.gemini import gemini_certidao_validator
-from src.core.validators.gemini import gemini_id_validator
 from src.core.validators.gemini import is_readable
 
 _validators = {
-    "cnh": gemini_cnh_validator,
-    "rg" : gemini_rg_validator,
-    "cpf": gemini_cpf_validator,
+    "rg" : gemini_generic_rg_validator,
+    "cpf": gemini_generic_cpf_validator,
     "certidao de nascimento": gemini_certidao_validator,
-    "identidade": gemini_id_validator,
 }
 
 _fields_to_check = {
@@ -19,7 +15,6 @@ _fields_to_check = {
     "rg":["nome","rg","data_nascimento"],
     "cpf": ["nome", "cpf", "data_nascimento" ],
     "certidao de nascimento": ["nome","data_nascimento","numero_certidao","data_emissao"],
-    "identidade":["nome", "cpf", "data_nascimento"],
 }
 
 _nome_do_campo = {

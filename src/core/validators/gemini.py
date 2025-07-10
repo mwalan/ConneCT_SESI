@@ -612,3 +612,188 @@ def gemini_id_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
+        
+#---------------------DOCUMENTO GENERICO PARA CPF-------------------------------- 
+def gemini_generic_cpf_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento brasileiro e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
+
+    Os campos desejados são:
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - CPF(Número pde CPF presente no documento)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "123.456.789-00",
+      "DATA_NASCIMENTO": "01/01/1980",
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou identifica o CPF."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+        
+#---------------------DOCUMENTO GENERICO PARA RG-------------------------------- 
+def gemini_generic_rg_validator(img_bytes, document_data):
+    img = Image.open(io.BytesIO(img_bytes))
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento brasileiro que contém o Registro Geral de uma pessoa e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+    Leve em consideração que, se o documento for uma Carteira de Habilitação Nacional (CNH) o Registro Geral é mostrado no campo chamado "Doc. Identidade", enquanto o campo "Nº Registro" define o número de registro da CNH.
+
+    Os campos desejados são:
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - REGISTRO_GERAL(Número pde CPF presente no documento)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "REGISTRO_GERAL": "0.123.456",
+      "DATA_NASCIMENTO": "01/01/1980",
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou identifica o CPF."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    return {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+
+                except json.JSONDecodeError:
+                    return {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+            else:
+                return {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            return {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
