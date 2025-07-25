@@ -1,0 +1,5 @@
+TipoArquivo;Path;NomeAluno;CPFAluno;NomeResponsavel;CPFResponsavel;Processo
+CPF;C:\docs\joao.pdf;João da Silva;111.222.333-44;Maria da Silva;999.888.777-66;PROC001
+RG;C:\docs\ana.pdf;Ana Souza;1234567;Carlos Souza;87654321;PROC002
+Historico;C:\docs\pedro.pdf;Pedro Martins;222.333.444-55;Julia Martins;777.666.555-44;PROC003
+CPF;C:\docs\mariana.pdf;Mariana Lima;333.444.555-66;Roberto Lima;666.555.444-33;PROC004
