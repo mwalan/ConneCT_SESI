@@ -1,0 +1,3 @@
+TipoArquivo;Path;NomeAluno;CPFAluno;NomeResponsavel;CPFResponsavel;Processo
+CPF;data/docs-web/cpf/cartao_azul_cpf.png;Cremilson Martins Da Silva;048.409.556-03;Guilherme Dayrelli;123.456.789-01;Rematricula
+CPF;data/docs-web/cpf/cartao_digital_cpf.png;Fulano De Tal E Sobrenome;000.000.000-11;Eduardo Perim;987.654.321-09;Matricula

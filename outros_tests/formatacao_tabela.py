@@ -51,7 +51,7 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
 # CPF;C:\docs\mariana.pdf;Mariana Lima;333.444.555-66;Roberto Lima;666.555.444-33;PROC004
 
 # 2. Defina os nomes dos arquivos de entrada e saída.
-arquivo_de_entrada = 'tests/demo/teste.csv'
+arquivo_de_entrada = 'outros_tests/teste.csv'
 arquivo_de_saida = 'dados_filtrados.csv'
 
 # 3. Chame a função para executar a filtragem.

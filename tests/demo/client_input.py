@@ -99,8 +99,6 @@ def main(csv_input_path: str):
                         "form_data": {
                             "Nome Completo": linha[mapa_colunas['NomeAluno']],
                             "CPF": linha[mapa_colunas['CPFAluno']],
-                            "NomeResponsavel": linha[mapa_colunas['NomeResponsavel']],
-                            "CPFResponsavel": linha[mapa_colunas['CPFResponsavel']],
                             # Adicione outros campos do CSV se a sua API os utilizar
                         }
                     }
@@ -160,7 +158,7 @@ if __name__ == "__main__":
     else:
         # Se nenhum argumento for passado, solicita ao usuário que insira o caminho
         print("Uso: python seu_script.py <caminho_para_o_arquivo.csv>")
-        caminho_do_csv_input = input("Por favor, arraste ou cole o caminho para o arquivo CSV aqui e pressione Enter: ")
+        caminho_do_csv_input = 'dados_filtrados.csv'
         if caminho_do_csv_input:
             main(caminho_do_csv_input.strip())
         else:
