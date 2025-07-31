@@ -183,3 +183,5 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+dicionario_copia_replace.csv
+dicionario_modificado.csv
