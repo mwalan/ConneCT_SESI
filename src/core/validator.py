@@ -4,11 +4,22 @@ from src.core.validators.gemini import gemini_generic_cpf_validator
 from src.core.validators.gemini import gemini_certidao_validator
 from src.core.validators.gemini import is_readable
 
-_validators = {
-    "rg" : gemini_generic_rg_validator,
-    "cpf": gemini_generic_cpf_validator,
-    "certidao de nascimento": gemini_certidao_validator,
-}
+USE_GEMINI = False
+
+if USE_GEMINI:
+    _validators = {
+        "rg" : gemini_generic_rg_validator,
+        "cpf": gemini_generic_cpf_validator,
+        "certidao de nascimento": gemini_certidao_validator,
+    }
+else:
+    _validators = {
+        "rg" : validator_eduardo,
+        "cpf": validator_eduardo,
+        "certidao de nascimento": validator_eduardo,
+    }
+
+
 
 _fields_to_check = {
     "cnh": ["nome", "cpf","rg","data_nascimento"],
@@ -65,8 +76,13 @@ class Validator:
 
 
         fn = _validators[doc_type]  # gemini_cnh_validator
-        result = fn(image, document_data)
+        # TODO: passar também o fields to check como argumento. A chamada deve ficar como indicado abaixo
+        # result = fn(image, document_data, _fields_to_check[doc_type], _nome_do_campo)  
+        result = fn(image, document_data)  
 
+        #########################
+        # TODO: MOVER CÓDIGO ABAIXO PARA UMA FUNÇÃO E CHAMAR A FUNÇÃO NOS VALIDATORS DO GEMINI
+        #########################
         print("result gemini:")
         print(result)
 
@@ -101,6 +117,10 @@ class Validator:
             
             result["result"] = valid
             result["details"]['status'] = status
+
+        #########################
+        # FIM DO CÓDIGO A SER MOVIDO 
+        #########################
 
         return result
 
