@@ -63,6 +63,7 @@ def main():
 
     count = len(lines)
     count_valids = 0
+    count_invalids = 0
 
     for l in lines:
         image_path = l[1]
@@ -88,11 +89,21 @@ def main():
         print("\n> Result of the analysis:\n", result)
         print("-------------------\n\n")
 
-        if result['result']:
-            count_valids += 1            
+        #if result['result']:
+        #    count_valids += 1    
+
+        if result['result'] == 'invalid':
+            count_invalids += 1   
+        
+        elif result['result']:
+            count_valids += 1  
+
 
     percent_valid = 100 * (count_valids / count) 
-    print(f"percentual_validado: {percent_valid:.2f}\n")
+    print(f"Total de documentos processados: {count}\n")
+    print(f"Total de documentos validados: {count_valids}\n")
+    print(f"Total de documentos não legíveis: {count_invalids}\n")
+    print(f"Percentual validado: {percent_valid:.2f}\n")
 
 
 if __name__ == "__main__":
