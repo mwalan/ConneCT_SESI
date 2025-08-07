@@ -117,6 +117,8 @@ class Validator:
         #########################
         print("result gemini:")
         print(result)
+        print("data forms:")
+        print(document_data)
 
         # 1. Isolar e normalizar a seção 'dados' do primeiro dicionário
         dados_para_normalizar_gemini = result['details']['dados']
@@ -139,7 +141,7 @@ class Validator:
                 nome_form = _nome_do_campo[field]["form"]
                 nome_gemini = _nome_do_campo[field]["gemini"]
 
-                print("testando campo:", field, "nome form:", nome_form, "nome_gemini:", nome_gemini)
+                print("testando campo:", field, ",nome form:", nome_form, ",nome_gemini:", nome_gemini)
                 
                 # se o campo nao foi identificado pelo OCR, doc nao eh valido
                 if nome_gemini not in  result['details']['dados']:
