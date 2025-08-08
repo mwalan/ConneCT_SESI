@@ -62,6 +62,7 @@ def main():
     lines = lines[1:]
 
     count = len(lines)
+    count_partial = 0
     count_valids = 0
     count_invalids = 0
 
@@ -97,6 +98,11 @@ def main():
         
         elif result['result']:
             count_valids += 1  
+
+        count_partial +=1
+        
+        partial_percent_valid = 100 * (count_valids / count_partial) 
+        print(f"Percentual parcial validado: {partial_percent_valid:.2f}\n")
 
 
     percent_valid = 100 * (count_valids / count) 

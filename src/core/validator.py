@@ -3,6 +3,7 @@ from src.core.validators.gemini import gemini_generic_rg_validator
 from src.core.validators.gemini import gemini_generic_cpf_validator
 from src.core.validators.gemini import gemini_certidao_validator
 from src.core.validators.gemini import is_readable
+from src.core.validators.opensource import validator_opensource
 
 import unicodedata
 import re
@@ -17,9 +18,9 @@ if USE_GEMINI:
     }
 else:
     _validators = {
-        #"rg" : validator_eduardo,
-        #"cpf": validator_eduardo,
-        #"certidao de nascimento": validator_eduardo,
+        "rg" : validator_opensource,
+        "cpf": validator_opensource,
+        "certidao de nascimento": validator_opensource,
     }
 
 
@@ -102,16 +103,16 @@ class Validator:
 
         if readability["result"] == "invalid":
             return readability
-
+        
 
         fn = _validators[doc_type]  # gemini_cnh_validator
         # TODO: passar também o fields to check como argumento. A chamada deve ficar como indicado abaixo
-        # result = fn(image, document_data, _fields_to_check[doc_type], _nome_do_campo)  
+        #result = fn(image, document_data, _fields_to_check, _nome_do_campo)  
         result = fn(image, document_data)  
 
 
 
-
+        
         #########################
         # TODO: MOVER CÓDIGO ABAIXO PARA UMA FUNÇÃO E CHAMAR A FUNÇÃO NOS VALIDATORS DO GEMINI
         #########################
@@ -159,10 +160,9 @@ class Validator:
             
             result["result"] = valid
             result["details"]['status'] = status
-
+        
         #########################
         # FIM DO CÓDIGO A SER MOVIDO 
         #########################
 
         return result
-

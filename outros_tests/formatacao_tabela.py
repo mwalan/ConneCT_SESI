@@ -30,8 +30,11 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
             # Itera sobre cada linha do arquivo de entrada.
             for linha in leitor_csv:
                 # Verifica se o valor da primeira coluna ('TipoArquivo') é 'CPF' ou 'RG'. [6, 8]
-                if linha and linha[0] in ('CPF', 'RG'):
-                    # Se a condição for verdadeira, escreve a linha no arquivo de saída.
+                if (
+                    linha and
+                    linha[0].strip().upper() == 'CPF' and
+                    not linha[1].strip().lower().endswith('.pdf')  # Verifica se o Path NÃO termina com .pdf
+                ):
                     escritor_csv.writerow(linha)
         
         print(f"Arquivo '{arquivo_saida}' foi criado com sucesso contendo os dados filtrados.")
@@ -51,8 +54,8 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
 # CPF;C:\docs\mariana.pdf;Mariana Lima;333.444.555-66;Roberto Lima;666.555.444-33;PROC004
 
 # 2. Defina os nomes dos arquivos de entrada e saída.
-arquivo_de_entrada = 'outros_tests/teste.csv'
-arquivo_de_saida = 'dados_filtrados.csv'
+arquivo_de_entrada = '../copia_dicionario.csv'
+arquivo_de_saida = '../dados_filtrados.csv'
 
 # 3. Chame a função para executar a filtragem.
 filtrar_csv(arquivo_de_entrada, arquivo_de_saida)

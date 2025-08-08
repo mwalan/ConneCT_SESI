@@ -6,7 +6,7 @@ from PIL import Image
 import google.generativeai as genai
 
 
-genai.configure(api_key="AIzaSyDJdeCB1Sop1WFRT2oLdyjHJ3omWX7306M")
+genai.configure(api_key="AIzaSyAQmcfT-WRo28KVGRQDu_YzmRBQkPBK8JE")
 
 # ----------------------is_readable-----------------------------------------------
 def is_readable(img_bytes):
