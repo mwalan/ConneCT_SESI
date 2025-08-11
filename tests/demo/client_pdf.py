@@ -10,7 +10,7 @@ URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 # IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "data/docs-web/cnh/cnh2.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/cnh/cnh3.jpg"  # assumes you're running from the project root
 
 
 def send_new_analysis(img_name: str,
@@ -102,7 +102,7 @@ def main():
     img_ext = img_ext.lstrip('.')  # remove the '.' in the extension
     # with open(IMAGE_PATH, "rb") as f:
     #     image_bytes = f.read()
-    image_bytes = abrir_arquivo()
+    image_bytes = abrir_arquivo(img_path)
     # create a document data
     document_data = {
         "type": "rg",

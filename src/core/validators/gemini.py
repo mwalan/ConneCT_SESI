@@ -1,6 +1,8 @@
 import os
 import json
 import io
+import unicodedata
+import re
 
 from PIL import Image
 import google.generativeai as genai
@@ -380,7 +382,7 @@ def gemini_cpf_validator(img_bytes, document_data):
             }
         
 #-------------------------CERTIDAO DE NASCIMENTO------------------------------------
-def gemini_certidao_validator(img_bytes, document_data):
+def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
     img = Image.open(io.BytesIO(img_bytes))
     #set da criatividade da IA para 0
     generation_config = {
@@ -464,30 +466,33 @@ def gemini_certidao_validator(img_bytes, document_data):
                 try:
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
-                    return {
+                    result = {
                         "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
 
                 except json.JSONDecodeError:
-                    return {
+                    result = {
                         "result": "invalid",
                         "details": {
                             "status": "Erro ao decodificar o JSON.",
                             "dados": raw_text
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
             else:
-                return {
+                result = {
                     "result": "invalid",
                     "details": {
                         "status": "Resultado não é um JSON.",
                         "dados": raw_text
                     }
                 }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
 
         except Exception as e:
 
@@ -495,13 +500,14 @@ def gemini_certidao_validator(img_bytes, document_data):
             if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
                 print(f"Prompt Feedback: {e.response.prompt_feedback}")
 
-            return {
+            result = {
                 "result": "invalid",
                 "details": {
                     "status": "Erro ao chamar a API do Gemini.",
                     "dados": str(e)
                 }
             }
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
 
 #---------------------IDENTIDADE-------------------------------- 
 def gemini_id_validator(img_bytes, document_data):
@@ -614,7 +620,7 @@ def gemini_id_validator(img_bytes, document_data):
             }
         
 #---------------------DOCUMENTO GENERICO PARA CPF-------------------------------- 
-def gemini_generic_cpf_validator(img_bytes, document_data):
+def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
     img = Image.open(io.BytesIO(img_bytes))
     #set da criatividade da IA para 0
     generation_config = {
@@ -666,30 +672,34 @@ def gemini_generic_cpf_validator(img_bytes, document_data):
                 try:
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
-                    return {
+                    result = {
                         "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
+                
 
                 except json.JSONDecodeError:
-                    return {
+                    result = {
                         "result": "invalid",
                         "details": {
                             "status": "Erro ao decodificar o JSON.",
                             "dados": raw_text
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
             else:
-                return {
+                result = {
                     "result": "invalid",
                     "details": {
                         "status": "Resultado não é um JSON.",
                         "dados": raw_text
                     }
                 }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
 
         except Exception as e:
 
@@ -697,16 +707,17 @@ def gemini_generic_cpf_validator(img_bytes, document_data):
             if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
                 print(f"Prompt Feedback: {e.response.prompt_feedback}")
 
-            return {
+            result = {
                 "result": "invalid",
                 "details": {
                     "status": "Erro ao chamar a API do Gemini.",
                     "dados": str(e)
                 }
             }
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
         
 #---------------------DOCUMENTO GENERICO PARA RG-------------------------------- 
-def gemini_generic_rg_validator(img_bytes, document_data):
+def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
     img = Image.open(io.BytesIO(img_bytes))
     #set da criatividade da IA para 0
     generation_config = {
@@ -759,30 +770,33 @@ def gemini_generic_rg_validator(img_bytes, document_data):
                 try:
                     dados_extraidos = json.loads(json_str)
                     print("Dados extraídos com sucesso (JSON):", dados_extraidos)
-                    return {
+                    result = {
                         "result": "valid",
                         "details": {
                             "status": "json extraido com sucesso",
                             "dados": dados_extraidos
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
 
                 except json.JSONDecodeError:
-                    return {
+                    result = {
                         "result": "invalid",
                         "details": {
                             "status": "Erro ao decodificar o JSON.",
                             "dados": raw_text
                         }
                     }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
             else:
-                return {
+                result = {
                     "result": "invalid",
                     "details": {
                         "status": "Resultado não é um JSON.",
                         "dados": raw_text
                     }
                 }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
 
         except Exception as e:
 
@@ -790,10 +804,88 @@ def gemini_generic_rg_validator(img_bytes, document_data):
             if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
                 print(f"Prompt Feedback: {e.response.prompt_feedback}")
 
-            return {
+            result = {
                 "result": "invalid",
                 "details": {
                     "status": "Erro ao chamar a API do Gemini.",
                     "dados": str(e)
                 }
             }
+
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
+        
+def gemini_fields_check(result,document_data, _fields_to_check, _nome_do_campo,doc_type):
+    print("result gemini:")
+    print(result)
+    print("data forms:")
+    print(document_data)
+
+        # 1. Isolar e normalizar a seção 'dados' do primeiro dicionário
+    dados_para_normalizar_gemini = result['details']['dados']
+    dados_normalizados_gemini = normalize_recursively(dados_para_normalizar_gemini)
+
+        # 2. Isolar e normalizar a seção 'form_data' do segundo dicionário
+    dados_para_normalizar_form = document_data['form_data']
+    dados_normalizados_form = normalize_recursively(dados_para_normalizar_form)
+
+        # gemini conseguiu extrair os dados
+    if result["result"] == "valid":
+
+            # vamos verificar se os campos batem com o que 
+            # foi digitado no formulario
+        valid = True
+        status = ''
+            
+        fields = _fields_to_check[doc_type]  # "cnh": ["nome", "cpf"]
+        for field in fields:
+            nome_form = _nome_do_campo[field]["form"]
+            nome_gemini = _nome_do_campo[field]["gemini"]
+
+            print("testando campo:", field, ",nome form:", nome_form, ",nome_gemini:", nome_gemini)
+                
+                # se o campo nao foi identificado pelo OCR, doc nao eh valido
+            if nome_gemini not in  result['details']['dados']:
+                valid = False 
+                status = f'Campo {nome_form} não identificado pelo OCR.'
+                break
+                    
+                # se o campo foi identificado, mas nao bate com o digitado, tambem nao eh valido
+            elif dados_normalizados_form[nome_form] != dados_normalizados_gemini[nome_gemini]:
+                valid = False 
+                status = f'Campo {nome_form} do documento não bate com o formulário.'
+                break
+
+        print("resultado verificacao de consistencia:", valid, "status:", status)
+            
+        result["result"] = valid
+        result["details"]['status'] = status
+
+        return result
+
+
+
+def normalize_text(text: str) -> str:
+    """Remove acentos, converte para minúsculas e mantém apenas letras e números"""
+    text = text.lower()
+    text = unicodedata.normalize('NFD', text)
+    text = ''.join(c for c in text if unicodedata.category(c) != 'Mn')  # remove acentos
+    text = re.sub(r'[^a-z0-9]', '', text)  # remove tudo que não for letra ou número
+    return text
+
+def normalize_recursively(data):
+    """
+    Aplica recursivamente a função normalize_text a todos os valores de string
+    em uma estrutura de dados (dicionário ou lista).
+    """
+    if isinstance(data, dict):
+        # Se for um dicionário, cria um novo dicionário aplicando a função em cada valor.
+        return {key: normalize_recursively(value) for key, value in data.items()}
+    elif isinstance(data, list):
+        # Se for uma lista, cria uma nova lista aplicando a função em cada elemento.
+        return [normalize_recursively(element) for element in data]
+    elif isinstance(data, str):
+        # Se for uma string, aplica a normalização. Este é o nosso caso base.
+        return normalize_text(data)
+    else:
+        # Para outros tipos de dados (int, float, bool, etc.), retorna o valor original.
+        return data

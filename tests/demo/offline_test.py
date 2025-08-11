@@ -12,7 +12,7 @@ URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 # IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "../rematricula/371cd95b-d6b9-455c-8ed7-da14f6eaf877_17246761935326549358830563441376.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "dados_filtrados.csv"  # assumes you're running from the project root
 
 
 
@@ -67,6 +67,7 @@ def main():
     count_invalids = 0
 
     for l in lines:
+        doc_type = l[0]
         image_path = l[1]
         nome = l[2]
         cpf = l[3]
@@ -76,7 +77,7 @@ def main():
 
         # create a document data
         document_data = {
-            "type": "cpf",
+            "type": doc_type,
             "form_data": {
                     "Nome Completo": nome,
                     "CPF": cpf,
