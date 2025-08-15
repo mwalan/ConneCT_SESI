@@ -28,7 +28,7 @@ else:
 _fields_to_check = {
     "RG":["nome","RG","data_nascimento"],
     "CPF": ["nome", "CPF" ],
-    "certidao de nascimento": ["nome","data_nascimento","numero_certidao","data_emissao"],
+    "certidao de nascimento": ["nome","data_nascimento","numero_certidao"],
 }
 
 _nome_do_campo = {
