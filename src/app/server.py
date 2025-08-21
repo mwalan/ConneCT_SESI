@@ -11,6 +11,8 @@ from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.responses import JSONResponse
 import uvicorn
 
+import fitz # PyMuPDF
+
 # add the project root to PYTHONPATH
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
@@ -71,11 +73,32 @@ async def validate(
     except OSError:  # FileExistsError and PermissionError are subclasses of OSError
         return {"error": "Failed when storing the request data."}
 
+
+    
     # Async save image
     file_path = os.path.join(request_dir, image.filename)
-    async with aiofiles.open(file_path, "wb") as out_file:
-        image_content = await image.read()
-        await out_file.write(image_content)
+    # async with aiofiles.open(file_path, "wb") as out_file:
+    #     image_content = await image.read()
+    #     await out_file.write(image_content)
+
+    extensao = file_path.split('.')[-1].lower()
+    if extensao in ['jpg', 'jpeg', 'png', 'gif', 'bmp']:
+        print(f"Detectado arquivo de imagem: {file_path}")
+        try:
+            async with aiofiles.open(file_path, "wb") as out_file:
+                image_content = await image.read()
+                await out_file.write(image_content)
+        except Exception as e:
+            print(f"Ocorreu um erro ao processar a imagem: {e}")
+
+    elif extensao == 'pdf':
+        print(f"Detectado arquivo PDF: {file_path}")
+        try:
+        # Abre o documento PDF com PyMuPDF
+            image_content = fitz.open(file_path)
+            print(f"PDF aberto com sucesso. Número de páginas: {len(image_content)}")
+        except Exception as e:
+            print(f"Ocorreu um erro ao processar o PDF: {e}")
 
     # Add job to queue
     # ValidationQueue.add(request_uuid, image_content, document_data)
