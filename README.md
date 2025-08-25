@@ -105,3 +105,8 @@ No fim, o programa retorna um JSON `result` indicando se o documento é válido 
 ### Roadmap
 
 Veja a [lista de atividades](Atividades.txt).
+
+
+### Known Issues
+
+- Em caso de arquivo PDF, apenas a imagem da primeira página é extraída (ver queue.py:huey_add_validation_task)
