@@ -7,8 +7,8 @@ import requests
 URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
-# IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/cnh/cnh2.pdf"  # assumes you're running from the project root
+# IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
 
 
 def send_new_analysis(img_name: str,
@@ -24,6 +24,7 @@ def send_new_analysis(img_name: str,
     }
 
     response = requests.post(VALIDATION_ENDPOINT, files=files, data=data, timeout=5)
+    print("response:", response)
     response = response.json()
     return response['uuid']
 
@@ -59,13 +60,21 @@ def main():
         image_bytes = f.read()
 
     # create a document data
+    # document_data = {
+    #     "type": "certidao de nascimento",
+    #     "form_data": {
+    #             "Nome Completo": "max wolf filho",
+    #             "Data de Nascimento": "29/07/1911",
+    #             "Numero da Certidao de Nascimento": "08540701551911100010044000010784",
+    #             "Data de Emissao": "28/02/2011",
+    #     }
+    # }
     document_data = {
-        "type": "certidao de nascimento",
+        "type": "RG",
         "form_data": {
-                "Nome Completo": "max wolf filho",
-                "Data de Nascimento": "29/07/1911",
-                "Numero da Certidao de Nascimento": "08540701551911100010044000010784",
-                "Data de Emissao": "28/02/2011",
+                "Nome Completo": "ANA PAULA DE MATOS MOTA",
+                "Data de Nascimento": "13/09/1977",
+                "RG": "360823750",
         }
     }
 

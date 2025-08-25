@@ -11,16 +11,17 @@ import google.generativeai as genai
 genai.configure(api_key="AIzaSyAQmcfT-WRo28KVGRQDu_YzmRBQkPBK8JE")
 
 # ----------------------is_readable-----------------------------------------------
-def is_readable(img_bytes):
-    img = Image.open(io.BytesIO(img_bytes))
-    
+
+
+def is_readable(img):
     # Define a criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
     # Define o modelo Gemini-2.0-flash-lite
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config=generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
     prompt = """
     1 - Analise a imagem anexada, que contém um documento.
@@ -39,7 +40,7 @@ def is_readable(img_bytes):
     legivel
     ou
     ilegivel
-    
+
     """
 
     print("Enviando requisição para a API Gemini...")
@@ -51,30 +52,33 @@ def is_readable(img_bytes):
     # print("saida: ",model.count_tokens(response.text))
 
     if response.text.strip() == "legivel":
-        return{
+        return {
             "result": "valid",
             "details": {
                 "status": "legivel"
             }
         }
-        
+
     else:
-        return{
+        return {
             "result": "invalid",
             "details": {
                 "status": "ilegivel"
             }
         }
 
-#--------------------------CNH----------------------------------
-def gemini_cnh_validator(img_bytes, document_data):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+# --------------------------CNH----------------------------------
+
+
+def gemini_cnh_validator(img, document_data):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
     prompt = """Analise a imagem anexada deste documento e compare sua estrutura visual e os campos presentes com o layout padrão de uma Carteira Nacional de Habilitação (CNH) brasileira.
 
@@ -184,18 +188,21 @@ def gemini_cnh_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
-        
-#----------------------------RG---------------------------------
-def gemini_rg_validator(img_bytes, document_data):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+
+# ----------------------------RG---------------------------------
+
+
+def gemini_rg_validator(img, document_data):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
-    prompt = """Analise a imagem deste documento de Registro Geral (RG) brasileiro e extraia as seguintes informações em formato JSON. 
+    prompt = """Analise a imagem deste documento de Registro Geral (RG) brasileiro e extraia as seguintes informações em formato JSON.
 
     Se uma informação não estiver claramente visível, não existir no modelo da certidão ou estiver ilegível, use "N/A" para o valor correspondente.
 
@@ -288,18 +295,21 @@ def gemini_rg_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
-        
-#-------------------------CPF---------------------------------------
-def gemini_cpf_validator(img_bytes, document_data):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+
+# -------------------------CPF---------------------------------------
+
+
+def gemini_cpf_validator(img, document_data):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
-    prompt = """Analise a imagem deste cartão de CPF brasileiro e extraia as seguintes informações em formato JSON. 
+    prompt = """Analise a imagem deste cartão de CPF brasileiro e extraia as seguintes informações em formato JSON.
 
     Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
 
@@ -315,7 +325,7 @@ def gemini_cpf_validator(img_bytes, document_data):
       "NOME_COMPLETO": "JOÃO DA SILVA",
       "CPF": "123.456.789-00",
       "DATA_NASCIMENTO": "01/01/1980",
- 
+
     }
 
     Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando ou se a imagem não for um cartão de CPF brasileiro.
@@ -380,16 +390,19 @@ def gemini_cpf_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
-        
-#-------------------------CERTIDAO DE NASCIMENTO------------------------------------
-def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+
+# -------------------------CERTIDAO DE NASCIMENTO------------------------------------
+
+
+def gemini_certidao_validator(img, document_data, _fields_to_check, _nome_do_campo):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
     prompt = """
         Analise a imagem desta certidão de nascimento brasileira e extraia as seguintes informações em formato JSON.
@@ -473,7 +486,7 @@ def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
 
                 except json.JSONDecodeError:
                     result = {
@@ -483,7 +496,7 @@ def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
             else:
                 result = {
                     "result": "invalid",
@@ -492,7 +505,7 @@ def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
+                return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
 
         except Exception as e:
 
@@ -507,17 +520,20 @@ def gemini_certidao_validator(img_bytes, document_data, _fields_to_check, _nome_
                     "dados": str(e)
                 }
             }
-            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'certidao de nascimento')
+            return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
 
-#---------------------IDENTIDADE-------------------------------- 
-def gemini_id_validator(img_bytes, document_data):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+# ---------------------IDENTIDADE--------------------------------
+
+
+def gemini_id_validator(img, document_data):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
     prompt = """
     Analise a imagem desta identidade brasileira e extraia as seguintes informações em formato JSON.
@@ -618,18 +634,21 @@ def gemini_id_validator(img_bytes, document_data):
                     "dados": str(e)
                 }
             }
-        
-#---------------------DOCUMENTO GENERICO PARA CPF-------------------------------- 
-def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+
+# ---------------------DOCUMENTO GENERICO PARA CPF--------------------------------
+
+
+def gemini_generic_cpf_validator(img, document_data, _fields_to_check, _nome_do_campo):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
-    prompt = """Analise a imagem deste documento brasileiro e extraia as seguintes informações em formato JSON. 
+    prompt = """Analise a imagem deste documento brasileiro e extraia as seguintes informações em formato JSON.
 
     Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
 
@@ -645,7 +664,7 @@ def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _no
       "NOME_COMPLETO": "JOÃO DA SILVA",
       "CPF": "123.456.789-00",
       "DATA_NASCIMENTO": "01/01/1980",
- 
+
     }
 
     Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
@@ -679,8 +698,7 @@ def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _no
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
-                
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CPF')
 
                 except json.JSONDecodeError:
                     result = {
@@ -690,7 +708,7 @@ def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _no
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CPF')
             else:
                 result = {
                     "result": "invalid",
@@ -699,7 +717,7 @@ def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _no
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
+                return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CPF')
 
         except Exception as e:
 
@@ -714,21 +732,24 @@ def gemini_generic_cpf_validator(img_bytes, document_data, _fields_to_check, _no
                     "dados": str(e)
                 }
             }
-            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CPF')
-        
-#---------------------DOCUMENTO GENERICO PARA RG-------------------------------- 
-def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nome_do_campo):
-    img = Image.open(io.BytesIO(img_bytes))
-    #set da criatividade da IA para 0
+            return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CPF')
+
+# ---------------------DOCUMENTO GENERICO PARA RG--------------------------------
+
+
+def gemini_generic_rg_validator(img, document_data, _fields_to_check, _nome_do_campo):
+
+    # set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+    model = genai.GenerativeModel(
+        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
 
-    prompt = """Analise a imagem deste documento brasileiro que contém o Registro Geral de uma pessoa e extraia as seguintes informações em formato JSON. 
+    prompt = """Analise a imagem deste documento brasileiro que contém o Registro Geral de uma pessoa e extraia as seguintes informações em formato JSON.
 
-    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente.
     Leve em consideração que, se o documento for uma Carteira de Habilitação Nacional (CNH) o Registro Geral é mostrado no campo chamado "Doc. Identidade", enquanto o campo "Nº Registro" define o número de registro da CNH.
 
     Os campos desejados são:
@@ -743,7 +764,7 @@ def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nom
       "NOME_COMPLETO": "JOÃO DA SILVA",
       "REGISTRO_GERAL": "0.123.456",
       "DATA_NASCIMENTO": "01/01/1980",
- 
+
     }
 
     Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
@@ -777,7 +798,7 @@ def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nom
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'RG')
 
                 except json.JSONDecodeError:
                     result = {
@@ -787,7 +808,7 @@ def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nom
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'RG')
             else:
                 result = {
                     "result": "invalid",
@@ -796,7 +817,7 @@ def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nom
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
+                return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'RG')
 
         except Exception as e:
 
@@ -812,65 +833,70 @@ def gemini_generic_rg_validator(img_bytes, document_data, _fields_to_check, _nom
                 }
             }
 
-            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'RG')
-        
-def gemini_fields_check(result,document_data, _fields_to_check, _nome_do_campo,doc_type):
+            return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'RG')
+
+
+def gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, doc_type):
     print("result gemini:")
     print(result)
     print("data forms:")
     print(document_data)
 
-        # 1. Isolar e normalizar a seção 'dados' do primeiro dicionário
+    # 1. Isolar e normalizar a seção 'dados' do primeiro dicionário
     dados_para_normalizar_gemini = result['details']['dados']
-    dados_normalizados_gemini = normalize_recursively(dados_para_normalizar_gemini)
+    dados_normalizados_gemini = normalize_recursively(
+        dados_para_normalizar_gemini)
 
-        # 2. Isolar e normalizar a seção 'form_data' do segundo dicionário
+    # 2. Isolar e normalizar a seção 'form_data' do segundo dicionário
     dados_para_normalizar_form = document_data['form_data']
     dados_normalizados_form = normalize_recursively(dados_para_normalizar_form)
 
-        # gemini conseguiu extrair os dados
+    # gemini conseguiu extrair os dados
     if result["result"] == "valid":
 
-            # vamos verificar se os campos batem com o que 
-            # foi digitado no formulario
+        # vamos verificar se os campos batem com o que
+        # foi digitado no formulario
         valid = True
         status = ''
-            
+
         fields = _fields_to_check[doc_type]  # "cnh": ["nome", "cpf"]
         for field in fields:
             nome_form = _nome_do_campo[field]["form"]
             nome_gemini = _nome_do_campo[field]["gemini"]
 
-            print("testando campo:", field, ",nome form:", nome_form, ",nome_gemini:", nome_gemini)
-                
-                # se o campo nao foi identificado pelo OCR, doc nao eh valido
-            if nome_gemini not in  result['details']['dados']:
-                valid = False 
+            print("testando campo:", field, ",nome form:",
+                  nome_form, ",nome_gemini:", nome_gemini)
+
+            # se o campo nao foi identificado pelo OCR, doc nao eh valido
+            if nome_gemini not in result['details']['dados']:
+                valid = False
                 status = f'Campo {nome_form} não identificado pelo OCR.'
                 break
-                    
+
                 # se o campo foi identificado, mas nao bate com o digitado, tambem nao eh valido
             elif dados_normalizados_form[nome_form] != dados_normalizados_gemini[nome_gemini]:
-                valid = False 
+                valid = False
                 status = f'Campo {nome_form} do documento não bate com o formulário.'
                 break
 
         print("resultado verificacao de consistencia:", valid, "status:", status)
-            
+
         result["result"] = valid
         result["details"]['status'] = status
 
         return result
 
 
-
 def normalize_text(text: str) -> str:
     """Remove acentos, converte para minúsculas e mantém apenas letras e números"""
     text = text.lower()
     text = unicodedata.normalize('NFD', text)
-    text = ''.join(c for c in text if unicodedata.category(c) != 'Mn')  # remove acentos
-    text = re.sub(r'[^a-z0-9]', '', text)  # remove tudo que não for letra ou número
+    text = ''.join(c for c in text if unicodedata.category(c)
+                   != 'Mn')  # remove acentos
+    # remove tudo que não for letra ou número
+    text = re.sub(r'[^a-z0-9]', '', text)
     return text
+
 
 def normalize_recursively(data):
     """
