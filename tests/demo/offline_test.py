@@ -5,6 +5,9 @@ import time
 import requests
 import unicodedata
 import re
+import io
+from PIL import Image
+import fitz  # PyMuPDF
 
 from src.core.validator import Validator 
 
@@ -12,51 +15,12 @@ URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 # IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "../dados_filtrados_v2_10.csv"  # assumes you're running from the project root
+IMAGE_PATH = "dados_filtrados.csv"  # assumes you're running from the project root
 
-
-
-def send_new_analysis(img_name: str,
-                      img_ext: str,
-                      img_bytes,
-                      document_data: dict):
-    files = {
-        "image": (img_name, img_bytes, f"image/{img_ext}")
-    }
-
-    data = {
-        "document_data": json.dumps(document_data)
-    }
-
-    response = requests.post(VALIDATION_ENDPOINT, files=files, data=data, timeout=5)
-    response = response.json()
-    return response['uuid']
-
-
-def get_analysis_result(request_uuid: str):
-    data = json.dumps({"uuid": request_uuid})
-
-    while True:
-        print("Asking for result")
-        response = requests.post(RESULT_ENDPOINT, data={"json_data": data}, timeout=5)
-
-        try:
-            response = response.json()
-        except requests.exceptions.JSONDecodeError:
-            print("Error: Failed to decode json from response: ", response.__dict__)
-            sys.exit(0)
-
-        if response['status'] == 'done':
-            break
-        else:
-            print("Job is not ready:", response)
-            time.sleep(1)
-
-    return response
 
 
 def main():
-    with open("../dados_filtrados_v2_10.csv", "r", encoding="utf-8", errors="replace") as f:
+    with open("dados_filtrados.csv", "r", encoding="utf-8", errors="replace") as f:
         lines = [l.strip().split(';') for l in f.readlines()]
 
     
@@ -86,6 +50,44 @@ def main():
         with open(image_path, "rb") as f:
             image_bytes = f.read()
 
+        extensao = image_path.split('.')[-1].lower()
+        if extensao in ['jpg', 'jpeg', 'png', 'gif', 'bmp']:
+            print(f"Detectado arquivo de imagem: {image_path}")
+            img = Image.open(io.BytesIO(image_bytes))
+
+        # try:
+        # async with aiofiles.open(file_path, "wb") as out_file:
+        #     image_content = await image.read()
+        #     await out_file.write(image_content)
+        # except Exception as e:
+        #    print(f"Ocorreu um erro ao processar a imagem: {e}")
+
+        elif extensao == 'pdf':
+        # print(f"Detectado arquivo PDF: {file_path}")
+            pdf = fitz.open(stream=io.BytesIO(img_bytes))
+        # Get the first page
+            page = pdf[0]
+        # Extract the image list from the page
+            images = page.get_images(full=True)
+        # Take the first image (if there's at least one)
+            xref = images[0][0]  # xref of the image
+        # Extract the image bytes
+            base_image = pdf.extract_image(xref)
+            image_bytes = base_image["image"]
+        # Open with PIL
+            img = Image.open(io.BytesIO(image_bytes))
+        # Optional: convert to RGB to avoid issues with transparency/CMYK
+            img = img.convert("RGB")
+        # try:
+        # Abre o documento PDF com PyMuPDF
+        #    print(
+        #        f"PDF aberto com sucesso. Número de páginas: {len(image_content)}")
+        # except Exception as e:
+        #    print(f"Ocorreu um erro ao processar o PDF: {e}")
+        else:
+            raise Exception(
+            f"Arquivo não parece ser uma imagem. Extensão: {extensao}.")
+
         # create a document data
         if (l[0] == 'CPF'):
             document_data = {
@@ -93,9 +95,10 @@ def main():
                 "form_data": {
                         "Nome Completo": nome_aluno,
                         "CPF": cpf_aluno,
+                        "Data de Nascimento": data_nasc_aluno,
                 }
             }
-            result = Validator.validate(image_bytes, document_data)
+            result = Validator.validate(img, document_data)
             result['status'] = 'done'    
             print("\n> Result of the analysis:\n", result)
             print("-------------------\n\n")

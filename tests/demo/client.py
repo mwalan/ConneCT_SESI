@@ -7,7 +7,7 @@ import requests
 URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
-IMAGE_PATH = "data/docs-web/cnh/cnh2.pdf"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/contracheque/contracheque.jpg"  # assumes you're running from the project root
 # IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
 
 
@@ -70,12 +70,11 @@ def main():
     #     }
     # }
     document_data = {
-        "type": "RG",
+        "type": "Contracheque",
         "form_data": {
-                "Nome Completo": "ANA PAULA DE MATOS MOTA",
-                "Data de Nascimento": "13/09/1977",
-                "RG": "360823750",
-        }
+                "Nome Completo": "FABRIZIO OLIVEIRA",
+                "CPF": "608.834.132-72",
+       }
     }
 
     # send a request

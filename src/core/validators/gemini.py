@@ -755,7 +755,7 @@ def gemini_generic_rg_validator(img, document_data, _fields_to_check, _nome_do_c
     Os campos desejados são:
 
     - NOME_COMPLETO(Nome completo da pessoa)
-    - REGISTRO_GERAL(Número pde CPF presente no documento)
+    - REGISTRO_GERAL(Número dde RG presente no documento)
     - DATA_NASCIMENTO (formato DD/MM/AAAA)
 
 
@@ -773,7 +773,7 @@ def gemini_generic_rg_validator(img, document_data, _fields_to_check, _nome_do_c
     response = model.generate_content([img, prompt])
 
     if response.text.strip() == "Documento Invalido!":
-        return {"result": "invalid", "details": "Documento não legível ou identifica o CPF."}
+        return {"result": "invalid", "details": "Documento não legível ou identifica o RG."}
     else:
 
         try:
@@ -834,6 +834,386 @@ def gemini_generic_rg_validator(img, document_data, _fields_to_check, _nome_do_c
             }
 
             return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'RG')
+        
+# ---------------------DOCUMENTO DE CARTEIRA DE TRABALHO--------------------------------
+        
+
+def gemini_CTPS_validator(img, document_data, _fields_to_check, _nome_do_campo):
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento de Carteira de Trabalho de uma pessoa e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - CPF(Número de CPF presente no documento)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "012.345.678-91",
+      "DATA_NASCIMENTO": "01/01/1980",
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não identifica as informações."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    result = {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CTPS')
+
+                except json.JSONDecodeError:
+                    result = {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CTPS')
+            else:
+                result = {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CTPS')
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            result = {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CTPS')
+        
+# ---------------------CARTEIRA DE VACINA--------------------------------
+
+def gemini_vacina_validator(img, document_data, _fields_to_check, _nome_do_campo):
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento de Carteira de Vacina de uma pessoa e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - DATA_NASCIMENTO (formato DD/MM/AAAA)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "DATA_NASCIMENTO": "01/01/1980",
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não identifica as informações."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    result = {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+
+                except json.JSONDecodeError:
+                    result = {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+            else:
+                result = {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            result = {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+        
+# ---------------------DOCUMENTO PARA COMPROVANTE DE RESIDêNCIA--------------------------------
+        
+def gemini_comprovante_validator(img, document_data, _fields_to_check, _nome_do_campo):
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento de um comprovante de residência de uma pessoa e extraia as seguintes informações em formato JSON.
+    Leve em consideração que esse pode ser um documento oficial de vários tipos: conta de energia, conta de água, conta de internet, entre outros.
+    O importante é que seja um documento oficial que contenha o endereço e informações da pessoa. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - RUA DO ENDEREÇO (Nome da Rua do endereço do morador)
+    - NUMERO DA RESIDENCIA (Número do prédio/ condomínio/ casa do morador)
+    - CEP (Número do CEP do morador)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "RUA_ENDEREÇO": "RUA CONDE DOS PRADOS",
+      "NUMERO_ENDEREÇO": "160",
+      "CEP_ENDEREÇO": 30.720-150"
+ 
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não identifica as informações."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    result = {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+
+                except json.JSONDecodeError:
+                    result = {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+            else:
+                result = {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            result = {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+        
+# ---------------------DOCUMENTO DE CONTRACHEQUE--------------------------------
+        
+def gemini_contracheque_validator(img, document_data, _fields_to_check, _nome_do_campo):
+    #set da criatividade da IA para 0
+    generation_config = {
+        "temperature": 0
+    }
+
+    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
+
+    prompt = """Analise a imagem deste documento de um contracheque de uma pessoa e extraia as seguintes informações em formato JSON. 
+
+    Se uma informação não estiver claramente visível, não existir no modelo do cartão ou estiver ilegível, use "N/A" para o valor correspondente. 
+
+    - NOME_COMPLETO(Nome completo da pessoa)
+    - CPF(Número de CPF presente no documento)
+
+
+    Exemplo de JSON esperado (preencha com os dados da imagem):
+    {
+      "NOME_COMPLETO": "JOÃO DA SILVA",
+      "CPF": "012.345.678-9",
+    }
+
+    Lembre-se que o JSON não deve ser produzido se os campos estiverem faltando.
+    """
+
+    response = model.generate_content([img, prompt])
+
+    if response.text.strip() == "Documento Invalido!":
+        return {"result": "invalid", "details": "Documento não legível ou não identifica as informações."}
+    else:
+
+        try:
+            # A resposta pode vir com ```json ... ``` ou apenas o JSON direto.
+            # Vamos tentar limpar isso.
+            # print("saida: ",model.count_tokens(response.text))
+            raw_text = response.text
+
+            # Tentativa de extrair o JSON do texto
+            json_start_index = raw_text.find('{')
+            json_end_index = raw_text.rfind('}') + 1
+
+            if json_start_index != -1 and json_end_index != -1 and json_start_index < json_end_index:
+                json_str = raw_text[json_start_index:json_end_index]
+                try:
+                    dados_extraidos = json.loads(json_str)
+                    print("Dados extraídos com sucesso (JSON):", dados_extraidos)
+                    result = {
+                        "result": "valid",
+                        "details": {
+                            "status": "json extraido com sucesso",
+                            "dados": dados_extraidos
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Contracheque')
+
+                except json.JSONDecodeError:
+                    result = {
+                        "result": "invalid",
+                        "details": {
+                            "status": "Erro ao decodificar o JSON.",
+                            "dados": raw_text
+                        }
+                    }
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Contracheque')
+            else:
+                result = {
+                    "result": "invalid",
+                    "details": {
+                        "status": "Resultado não é um JSON.",
+                        "dados": raw_text
+                    }
+                }
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Contracheque')
+
+        except Exception as e:
+
+            print(f"Erro ao chamar a API Gemini: {e}")
+            if hasattr(e, 'response') and hasattr(e.response, 'prompt_feedback'):
+                print(f"Prompt Feedback: {e.response.prompt_feedback}")
+
+            result = {
+                "result": "invalid",
+                "details": {
+                    "status": "Erro ao chamar a API do Gemini.",
+                    "dados": str(e)
+                }
+            }
+
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Contracheque')
 
 
 def gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, doc_type):
