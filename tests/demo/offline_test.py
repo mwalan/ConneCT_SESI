@@ -64,7 +64,7 @@ def main():
 
         elif extensao == 'pdf':
         # print(f"Detectado arquivo PDF: {file_path}")
-            pdf = fitz.open(stream=io.BytesIO(img_bytes))
+            pdf = fitz.open(stream=io.BytesIO(image_bytes))
         # Get the first page
             page = pdf[0]
         # Extract the image list from the page
