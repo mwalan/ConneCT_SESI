@@ -97,7 +97,11 @@ Antes de validar um documento a partir dos dados extraídos, o programa verifica
 Estando o documento legível, o processo segue para a validação dos dados. Até o momento, o programa recebe um tipo de documento e valida esse documento baseado em alguns campos. No caso da validação de CPF e RG, o documento enviado pode ser de vários tipos (CNH, RG, Cartão de CPF, etc.) e portanto a extração e validação é feita de forma genérica, para que possa ser aplicada a qualquer documento possível. Os campos usados para validação estão definidos no código e devem coincidir com as informações passadas no forms, sendo esses:
 - Para um documento que verifica o RG, devem coincidir Nome, RG, e Data de Nascimento
 - Para um documento que verifica o CPF, devem coincidir Nome, CPF  e Data de Nascimento
-- Para uma certidão de nascimento, devem coincidir Nome, Data de Nascimento, Número da Certidão e Data de Emissão
+- Para uma certidão de nascimento, devem coincidir Nome, Data de Nascimento e Número da Certidão
+- Para uma carteira de trabalho (CTPS), devem coincidir Nome, Data de Nascimento e CPF;
+- Para um comprovante de residência, devem coincidir Nome, Rua do endereço, Número do endereço e CEP do endereço;
+- Para uma carteira de vacinação, devem coincidir Nome e Data de Nascimento;
+- Para um contracheque, devem coincidir Nome e CPF;
 
 No fim, o programa retorna um JSON `result` indicando se o documento é válido ou não e informações sobre a possível invalidez, bem como os dados extraídos do documento caso este seja legível.
 
