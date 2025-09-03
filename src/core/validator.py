@@ -18,20 +18,20 @@ if USE_GEMINI:
     _validators = {
         "RG" : gemini_generic_rg_validator,
         "CPF": gemini_generic_cpf_validator,
-        "certidao de nascimento": gemini_certidao_validator,
+        "CertidaoDeNascimento": gemini_certidao_validator,
         "CTPS" : gemini_CTPS_validator,
-        "Comprovante de Residencia" : gemini_comprovante_validator,
-        "Carteira de Vacina" : gemini_vacina_validator,
+        "ComprovanteDeResidencia" : gemini_comprovante_validator,
+        "CarteiraDeVacina" : gemini_vacina_validator,
         "Contracheque" : gemini_contracheque_validator,
     }
 else:
     _validators = {
         "RG" : validator_opensource,
         "CPF": validator_opensource,
-        "certidao de nascimento": validator_opensource,
+        "CertidaoDeNascimento": validator_opensource,
         "CTPS" : validator_opensource,
-        "Comprovante de Residencia" : validator_opensource,
-        "Carteira de Vacina" : validator_opensource,
+        "ComprovanteDeResidencia" : validator_opensource,
+        "CarteiraDeVacina" : validator_opensource,
         "Contracheque" : validator_opensource,
     }
 
@@ -39,10 +39,10 @@ else:
 _fields_to_check = {
     "RG":["nome","RG","data_nascimento"],
     "CPF": ["nome","data_nascimento","CPF" ],
-    "certidao de nascimento": ["nome","data_nascimento","numero_certidao"],
+    "CertidaodeNascimento": ["nome","data_nascimento","numero_certidao"],
     "CTPS": ["nome","data_nascimento","CPF"],
-    "Comprovante de Residencia": ["nome","rua_endereço","numero_endereço","cep_endereço"],
-    "Carteira de Vacina" : ["nome","data_nascimento"],
+    "ComprovanteDeResidencia": ["nome","rua_endereço","numero_endereço","cep_endereço"],
+    "CarteiraDeVacina" : ["nome","data_nascimento"],
     "Contracheque": ["nome","CPF"]
 }
 

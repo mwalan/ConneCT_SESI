@@ -486,7 +486,7 @@ def gemini_certidao_validator(img, document_data, _fields_to_check, _nome_do_cam
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CertidaodeNascimento')
 
                 except json.JSONDecodeError:
                     result = {
@@ -496,7 +496,7 @@ def gemini_certidao_validator(img, document_data, _fields_to_check, _nome_do_cam
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
+                    return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CertidaodeNascimento')
             else:
                 result = {
                     "result": "invalid",
@@ -505,7 +505,7 @@ def gemini_certidao_validator(img, document_data, _fields_to_check, _nome_do_cam
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
+                return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CertidaodeNascimento')
 
         except Exception as e:
 
@@ -520,7 +520,7 @@ def gemini_certidao_validator(img, document_data, _fields_to_check, _nome_do_cam
                     "dados": str(e)
                 }
             }
-            return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'certidao de nascimento')
+            return gemini_fields_check(result, document_data, _fields_to_check, _nome_do_campo, 'CertidaodeNascimento')
 
 # ---------------------IDENTIDADE--------------------------------
 
@@ -987,7 +987,7 @@ def gemini_vacina_validator(img, document_data, _fields_to_check, _nome_do_campo
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CarteiraDeVacina')
 
                 except json.JSONDecodeError:
                     result = {
@@ -997,7 +997,7 @@ def gemini_vacina_validator(img, document_data, _fields_to_check, _nome_do_campo
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CarteiraDeVacina')
             else:
                 result = {
                     "result": "invalid",
@@ -1006,7 +1006,7 @@ def gemini_vacina_validator(img, document_data, _fields_to_check, _nome_do_campo
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CarteiraDeVacina')
 
         except Exception as e:
 
@@ -1022,7 +1022,7 @@ def gemini_vacina_validator(img, document_data, _fields_to_check, _nome_do_campo
                 }
             }
 
-            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Carteira de Vacina')
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'CarteiraDeVacina')
         
 # ---------------------DOCUMENTO PARA COMPROVANTE DE RESIDêNCIA--------------------------------
         
@@ -1086,7 +1086,7 @@ def gemini_comprovante_validator(img, document_data, _fields_to_check, _nome_do_
                             "dados": dados_extraidos
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'ComprovanteDeResidencia')
 
                 except json.JSONDecodeError:
                     result = {
@@ -1096,7 +1096,7 @@ def gemini_comprovante_validator(img, document_data, _fields_to_check, _nome_do_
                             "dados": raw_text
                         }
                     }
-                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+                    return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'ComprovanteDeResidencia')
             else:
                 result = {
                     "result": "invalid",
@@ -1105,7 +1105,7 @@ def gemini_comprovante_validator(img, document_data, _fields_to_check, _nome_do_
                         "dados": raw_text
                     }
                 }
-                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+                return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'ComprovanteDeResidencia')
 
         except Exception as e:
 
@@ -1121,7 +1121,7 @@ def gemini_comprovante_validator(img, document_data, _fields_to_check, _nome_do_
                 }
             }
 
-            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'Comprovante de Residência')
+            return gemini_fields_check(result,document_data,_fields_to_check,_nome_do_campo,'ComprovanteDeResidencia')
         
 # ---------------------DOCUMENTO DE CONTRACHEQUE--------------------------------
         
