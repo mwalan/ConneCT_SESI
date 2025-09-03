@@ -1,4 +1,3 @@
-
 # 🚀 ConneCT - SESI
 
 O projeto tem como objetivos realizar a validação automática de um conjunto de documentos enviados como arquivos de imagem e  automatizar a lógica de atribuição de descontos.
