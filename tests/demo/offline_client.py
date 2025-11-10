@@ -10,7 +10,7 @@ from PIL import Image
 from src.core.validator import Validator 
 import fitz  # PyMuPDF
 
-image_path = 'data/docs-web/comprovante_res/comprovante_residencia.jpg'
+image_path = "data/docs-web/contracheque/contracheque.jpg"
 
 def main():
     with open(image_path, "rb") as f:
@@ -56,12 +56,13 @@ def main():
 
         # create a document data
     document_data = {
-        "type": "ComprovanteDeResidencia",
+        "type": "Contracheque",
         "form_data": {
-                "Nome Completo": "FLAVIA CRISTINA PEREIRA BEZERRA",
-                "Rua do Endereço": "R GREGORIO DE SOUZA",
-                "Número do Endereço": "356",
-                "CEP do Endereço": "03531020"
+                "Nome Completo": "FABRIZIO OLIVEIRA",
+                "CNPJ": "608.834.132-72",
+                "Razão Social": "globaltec",
+                "Mês da Competência": "10",
+                "Ano da Competência": "12",
        }
     }
 

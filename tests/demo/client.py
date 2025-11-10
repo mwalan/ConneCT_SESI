@@ -73,7 +73,10 @@ def main():
         "type": "Contracheque",
         "form_data": {
                 "Nome Completo": "FABRIZIO OLIVEIRA",
-                "CPF": "608.834.132-72",
+                "CNPJ": "608.834.132-72",
+                "Razão Social": "globaltec",
+                "Mês da Competência": "10",
+                "Ano da Competência": "12",
        }
     }
 

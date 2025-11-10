@@ -6,13 +6,13 @@ import os
 genai.configure(api_key="AIzaSyCRq2QYDKGTPrby7yZDjWxCN0TRiGD7bSg")
 
 # Faz o upload do arquivo
-pdf_file = genai.upload_file(path=r"data/docs-web/teste-pdf/3.pdf", display_name="novo-rg.pdf")
+pdf_file = genai.upload_file(path=r"data/docs-web/cpf/cpf.pdf", display_name="novo-rg.pdf")
 
 # Cria o modelo generativo
 model = genai.GenerativeModel(model_name="gemini-2.0-flash-lite")
 
 # Gera o conteúdo a partir do prompt com o arquivo
-response = model.generate_content([pdf_file, "O que há no arquivo?"])
+response = model.generate_content([pdf_file, "O que há no arquivo? Extraia os campos presentes no documento e as informações correspondetes. Exemplo: Nome: José da Silva Santos"])
 
 # Imprime a resposta
 print(response.text)

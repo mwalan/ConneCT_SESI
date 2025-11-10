@@ -1,12 +1,13 @@
 
-from src.core.validators.gemini import gemini_generic_rg_validator
-from src.core.validators.gemini import gemini_generic_cpf_validator
-from src.core.validators.gemini import gemini_certidao_validator
-from src.core.validators.gemini import gemini_CTPS_validator
-from src.core.validators.gemini import gemini_vacina_validator
-from src.core.validators.gemini import gemini_comprovante_validator
-from src.core.validators.gemini import gemini_contracheque_validator
+from src.core.validators.gemini import rg_validator
+from src.core.validators.gemini import cpf_validator
+from src.core.validators.gemini import certidao_validator
+from src.core.validators.gemini import CTPS_validator
+from src.core.validators.gemini import vacina_validator
+from src.core.validators.gemini import comprovante_validator
+from src.core.validators.gemini import contracheque_validator
 from src.core.validators.gemini import is_readable
+from src.core.validators.gemini import extract_fields
 from src.core.validators.opensource import validator_opensource
 
 import unicodedata
@@ -16,13 +17,13 @@ USE_GEMINI = True
 
 if USE_GEMINI:
     _validators = {
-        "RG" : gemini_generic_rg_validator,
-        "CPF": gemini_generic_cpf_validator,
-        "CertidaoDeNascimento": gemini_certidao_validator,
-        "CTPS" : gemini_CTPS_validator,
-        "ComprovanteDeResidencia" : gemini_comprovante_validator,
-        "CarteiraDeVacina" : gemini_vacina_validator,
-        "Contracheque" : gemini_contracheque_validator,
+        "RG" : rg_validator,
+        "CPF": cpf_validator,
+        "CertidaoDeNascimento": certidao_validator,
+        "CTPS" : CTPS_validator,
+        "ComprovanteDeResidencia" : comprovante_validator,
+        "CarteiraDeVacina" : vacina_validator,
+        "Contracheque" : contracheque_validator,
     }
 else:
     _validators = {
@@ -37,52 +38,107 @@ else:
 
 
 _fields_to_check = {
-    "RG":["nome","RG","data_nascimento"],
-    "CPF": ["nome","data_nascimento","CPF" ],
-    "CertidaodeNascimento": ["nome","data_nascimento","numero_certidao"],
+    "RG":["nome","RG","data_emissao","orgao_emissor","UF"],
+    "CPF": ["nome","CPF" ],
+    "CertidaoDeNascimento": ["nome","nome_pai","nome_mae","data_nascimento","numero_certidao","municipio","UF"],
     "CTPS": ["nome","data_nascimento","CPF"],
-    "ComprovanteDeResidencia": ["nome","rua_endereço","numero_endereço","cep_endereço"],
+    "ComprovanteDeResidencia": ["nome","logradouro_endereço","numero_endereço","cep_endereço", "bairro_endereço", "cidade_endereço","data_emissao"],
     "CarteiraDeVacina" : ["nome","data_nascimento"],
-    "Contracheque": ["nome","CPF"]
+    "Contracheque": ["nome","CNPJ","razao_social","mes_competencia","ano_competencia"]
+}
+
+_constraints_to_follow = {
+    "RG":["Deve ser legível", "Deve possuir foto", "Deve possuir uma digital de dedo"],
+    "CPF": ["Deve ser legível"],
+    "CertidaoDeNascimento": ["Deve ser legível"],
+    "CTPS": ["Deve ser legível", "Deve possuir foto", "Deve possuir uma digital de dedo"],
+    "ComprovanteDeResidencia": ["Deve ser legível"],
+    "CarteiraDeVacina" : ["Deve ser legível"],
+    "Contracheque": ["Deve ser legível"]
 }
 
 _nome_do_campo = {
     "nome": {
         "form": "Nome Completo", 
-        "gemini": "NOME_COMPLETO",
+        "gemini": "nome",
     },
     "CPF": {
         "form": "CPF",
         "gemini": "CPF",
     },
+    "orgao_emissor": {
+        "form": "Orgâo Emissor", 
+        "gemini": "orgao_emissor",
+    },
+    "UF": {
+        "form": "UF", 
+        "gemini": "UF",
+    },
     "RG": {
         "form": "RG",
-        "gemini": "REGISTRO_GERAL"
+        "gemini": "RG"
+    },
+    "CNPJ": {
+        "form": "CNPJ", 
+        "gemini": "CNPJ",
+    },
+    "razao_social": {
+        "form": "Razão Social", 
+        "gemini": "razao_social",
+    },
+    "mes_competencia": {
+        "form": "Mês da Competência", 
+        "gemini": "mes_competencia",
+    },
+    "ano_competencia": {
+        "form": "Ano da Competência", 
+        "gemini": "ano_competencia",
+    },
+    "nome_pai": {
+        "form": "Nome do Pai", 
+        "gemini": "nome_pai",
+    },
+    "nome_mae": {
+        "form": "Nome da Mãe", 
+        "gemini": "nome_mae",
+    },
+    "municipio": {
+        "form": "Município", 
+        "gemini": "municipio",
     },
     "data_nascimento" :{
         "form": "Data de Nascimento",
-        "gemini": "DATA_NASCIMENTO",
+        "gemini": "data_nascimento",
     },
     "numero_certidao" : {
-        "form": "Numero da Certidao de Nascimento",
-        "gemini": "MATRICULA",
+        "form": "Número da Certidâo de Nascimento",
+        "gemini": "numero_certidao",
     },
     "data_emissao":{
-        "form": "Data de Emissao",
-        "gemini": "DATA_EMISSAO",
+        "form": "Data de Emissâo",
+        "gemini": "data_emissao",
     },
-    "rua_endereço":{
-        "form": "Rua do Endereço",
-        "gemini": "RUA_ENDEREÇO",
+    "logradouro_endereço":{
+        "form": "Logradouro do Endereço",
+        "gemini": "logradouro_endereço",
     },
     "numero_endereço":{
         "form": "Número do Endereço",
-        "gemini": "NUMERO_ENDEREÇO",
+        "gemini": "numero_endereço",
+    },
+    "bairro_endereço": {
+        "form": "Bairro do Endereço", 
+        "gemini": "bairro_endereço",
+    },
+    "cidade_endereço": {
+        "form": "Cidade do Endereço", 
+        "gemini": "cidade_endereço",
     },
     "cep_endereço":{
         "form": "CEP do Endereço",
-        "gemini": "CEP_ENDEREÇO",
+        "gemini": "cep_endereço",
     },
+
 }
 
 class Validator:
@@ -97,14 +153,15 @@ class Validator:
         if doc_type not in _validators:
             return {"error": f"validator for document type '{doc_type}' not implemented."}
         
-        readability = is_readable(image)
-        print(readability)
+        fields = extract_fields(image, _fields_to_check[doc_type],_constraints_to_follow[doc_type])
 
-        if readability["result"] == "invalid":
-            return readability
-        
+        fn = _validators[doc_type]  # cnh_validator
 
-        fn = _validators[doc_type]  # gemini_cnh_validator
-        result = fn(image, document_data, _fields_to_check, _nome_do_campo)  
+        result = fn(fields, document_data, _fields_to_check, _nome_do_campo)   
+
+        print(result)
 
         return result
+        
+        
+
