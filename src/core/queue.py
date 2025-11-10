@@ -32,25 +32,28 @@ def huey_add_validation_task(img_bytes, file_path, document_data):
     elif extensao == 'pdf':
         # print(f"Detectado arquivo PDF: {file_path}")
         pdf = fitz.open(stream=io.BytesIO(img_bytes))
-        # Get the first page
-        page = pdf[0]
-        # Extract the image list from the page
-        images = page.get_images(full=True)
-        # Take the first image (if there's at least one)
-        xref = images[0][0]  # xref of the image
-        # Extract the image bytes
-        base_image = pdf.extract_image(xref)
-        image_bytes = base_image["image"]
-        # Open with PIL
-        img = Image.open(io.BytesIO(image_bytes))
-        # Optional: convert to RGB to avoid issues with transparency/CMYK
-        img = img.convert("RGB")
-        # try:
-        # Abre o documento PDF com PyMuPDF
-        #    print(
-        #        f"PDF aberto com sucesso. Número de páginas: {len(image_content)}")
-        # except Exception as e:
-        #    print(f"Ocorreu um erro ao processar o PDF: {e}")
+        page_images = []
+        for page in pdf:
+            # Render page to an image at 300 DPI
+            pix = page.get_pixmap(dpi=300)
+            # Convert to a PIL image
+            page_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+            page_images.append(page_img)
+
+        if not page_images:
+            raise Exception("PDF file has no pages or content to process.")
+
+        # Combine all page images into a single vertical image
+        total_height = sum(img.height for img in page_images)
+        max_width = max(img.width for img in page_images)
+
+        img = Image.new("RGB", (max_width, total_height))
+
+        y_offset = 0
+        for page_img in page_images:
+            img.paste(page_img, (0, y_offset))
+            y_offset += page_img.height
+
     else:
         raise Exception(
             f"Arquivo não parece ser uma imagem. Extensão: {extensao}.")
