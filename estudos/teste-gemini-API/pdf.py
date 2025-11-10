@@ -6,7 +6,7 @@ import os
 genai.configure(api_key="AIzaSyCRq2QYDKGTPrby7yZDjWxCN0TRiGD7bSg")
 
 # Faz o upload do arquivo
-pdf_file = genai.upload_file(path=r"data/docs-web/cpf/cpf.pdf", display_name="novo-rg.pdf")
+pdf_file = genai.upload_file(path=r"../../data/docs-web/cpf/cartao_azul_cpf.png", display_name="cartao_azul_cpf.png")
 
 # Cria o modelo generativo
 model = genai.GenerativeModel(model_name="gemini-2.0-flash-lite")

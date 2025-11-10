@@ -7,9 +7,9 @@ import requests
 URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
-IMAGE_PATH = "data/docs-web/contracheque/contracheque.jpg"  # assumes you're running from the project root
-# IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
-
+#IMAGE_PATH = "data/docs-web/contracheque/contracheque.jpg"  # assumes you're running from the project root
+#IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/cnh/cnh_exemplo.jpg"
 
 def send_new_analysis(img_name: str,
                       img_ext: str,
@@ -60,6 +60,13 @@ def main():
         image_bytes = f.read()
 
     # create a document data
+    document_data = {
+        "type": "CPF",
+        "form_data": {
+                "Nome Completo": "MIQUEIAS JONATAS DE LIRA SILVA",
+                "CPF": "09835218404",
+        }
+    }
     # document_data = {
     #     "type": "certidao de nascimento",
     #     "form_data": {
@@ -69,16 +76,17 @@ def main():
     #             "Data de Emissao": "28/02/2011",
     #     }
     # }
-    document_data = {
-        "type": "Contracheque",
-        "form_data": {
-                "Nome Completo": "FABRIZIO OLIVEIRA",
-                "CNPJ": "608.834.132-72",
-                "Razão Social": "globaltec",
-                "Mês da Competência": "10",
-                "Ano da Competência": "12",
-       }
-    }
+    #
+    # document_data = {
+    #     "type": "Contracheque",
+    #     "form_data": {
+    #             "Nome Completo": "FABRIZIO OLIVEIRA",
+    #             "CNPJ": "608.834.132-72",
+    #             "Razão Social": "globaltec",
+    #             "Mês da Competência": "10",
+    #             "Ano da Competência": "12",
+    #    }
+    # }
 
     # send a request
     request_uuid = send_new_analysis(img_path, img_ext, image_bytes, document_data)

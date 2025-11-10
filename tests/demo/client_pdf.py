@@ -10,7 +10,8 @@ URL = "http://127.0.0.1:8000"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 # IMAGE_PATH = "data/docs-web/cnh2.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "data/docs-web/cnh/cnh3.jpg"  # assumes you're running from the project root
+#IMAGE_PATH = "data/docs-web/cnh/cnh3.jpg"  # assumes you're running from the project root
+IMAGE_PATH = "data/docs-web/cnh/CNH-e.pdf"  # assumes you're running from the project root
 
 
 def send_new_analysis(img_name: str,
@@ -53,59 +54,16 @@ def get_analysis_result(request_uuid: str):
 
 
 
-def abrir_arquivo(path):
-    """
-    Tenta abrir um arquivo como imagem ou PDF e o envia para a função de processamento
-    apropriada.
-
-    Args:
-        caminho_arquivo (str): O caminho para o arquivo a ser processado.
-    """
-    if not os.path.exists(path):
-        print(f"Erro: O arquivo '{path}' não foi encontrado.")
-        return
-
-    extensao = path.split('.')[-1].lower()
-
-    if extensao in ['jpg', 'jpeg', 'png', 'gif', 'bmp']:
-        print(f"Detectado arquivo de imagem: {path}")
-        try:
-        # Abre a imagem usando Pillow
-            with Image.open(path) as img:
-                print(f"Imagem aberta com sucesso. Formato: {img.format}, Tamanho: {img.size}")
-                # Coloque aqui o código que você deseja executar com a imagem
-                # Por exemplo, exibir a imagem
-                return img
-                # Ou obter os dados da imagem (pixels)
-                # dados_pixels = list(img.getdata())
-                # print(f"Primeiros 10 pixels: {dados_pixels[:10]}")
-        except Exception as e:
-            print(f"Ocorreu um erro ao processar a imagem: {e}")
-
-    elif extensao == 'pdf':
-        print(f"Detectado arquivo PDF: {path}")
-        try:
-        # Abre o documento PDF com PyMuPDF
-            documento = fitz.open(path)
-            print(f"PDF aberto com sucesso. Número de páginas: {len(documento)}")
-            return documento
-        except Exception as e:
-            print(f"Ocorreu um erro ao processar o PDF: {e}")
-    
-    else:
-        print(f"Erro: O formato do arquivo '{extensao}' não é suportado.")
-
 def main():
     # read a sample image
     img_path = os.path.basename(IMAGE_PATH)
     _, img_ext = os.path.splitext(img_path)
     img_ext = img_ext.lstrip('.')  # remove the '.' in the extension
-    # with open(IMAGE_PATH, "rb") as f:
-    #     image_bytes = f.read()
-    image_bytes = abrir_arquivo(img_path)
-    # create a document data
+    with open(IMAGE_PATH, "rb") as f:
+        image_bytes = f.read()
+
     document_data = {
-        "type": "rg",
+        "type": "RG",
         "form_data": {
                 "Nome Completo": "ANA PAULA DE MATOS MOTA",
                 "Data de Nascimento": "13/09/1977",

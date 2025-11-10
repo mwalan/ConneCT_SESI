@@ -95,16 +95,16 @@ def rg_validator(fields, document_data, _fields_to_check, _nome_do_campo):
     result = fields_check(fields, document_data, _fields_to_check, _nome_do_campo, 'RG')
 
     return result
-        
+
 # ---------------------DOCUMENTO DE CARTEIRA DE TRABALHO--------------------------------
-        
+
 
 def CTPS_validator(fields, document_data, _fields_to_check, _nome_do_campo):
 
     result = fields_check(fields, document_data, _fields_to_check, _nome_do_campo, 'CTPS')
 
     return result
-        
+
 # ---------------------CARTEIRA DE VACINA--------------------------------
 
 def vacina_validator(fields, document_data, _fields_to_check, _nome_do_campo):
@@ -112,24 +112,24 @@ def vacina_validator(fields, document_data, _fields_to_check, _nome_do_campo):
     result = fields_check(fields, document_data, _fields_to_check, _nome_do_campo, 'CarteiraDeVacina')
 
     return result
-        
+
 # ---------------------DOCUMENTO PARA COMPROVANTE DE RESIDêNCIA--------------------------------
-        
+
 def comprovante_validator(fields, document_data, _fields_to_check, _nome_do_campo):
-    
+
 
     result = fields_check(fields, document_data, _fields_to_check, _nome_do_campo, 'ComprovanteDeResidencia')
 
     return result
-        
+
 # ---------------------DOCUMENTO DE CONTRACHEQUE--------------------------------
-        
+
 def contracheque_validator(fields, document_data, _fields_to_check, _nome_do_campo):
 
     result = fields_check(fields, document_data, _fields_to_check, _nome_do_campo, 'Contracheque')
 
     return result
-        
+
 
 # ---------------------FUNÇÕES DE VALIDAÇÃO--------------------------------
 
@@ -213,21 +213,23 @@ def normalize_recursively(data):
     else:
         # Para outros tipos de dados (int, float, bool, etc.), retorna o valor original.
         return data
-    
+
 # ---------------------EXTRATOR--------------------------------
 
-def extract_fields(img, fields: List[str], contraints: List[str]):
-  #set da criatividade da IA para 0
+def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]):
+    #set da criatividade da IA para 0
     generation_config = {
         "temperature": 0
     }
+
+    img = genai.upload_file(img, mime_type=mime_type)
 
     model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
     prompt = f"""
         Extraia os seguintes campos da imagem e os retorne como um json.
-        Uso o nome do campo como a chave no json, seguindo o formato passado na lista. 
-        Se uma informação não estiver claramente visível, não existir ou estiver ilegível, use "N/A" para o valor correspondente. 
+        Uso o nome do campo como a chave no json, seguindo o formato passado na lista.
+        Se uma informação não estiver claramente visível, não existir ou estiver ilegível, use "N/A" para o valor correspondente.
         Fields: {fields}
         Se o doc não obedecer a lista de restrições abaixo, responda 'Documento Invalido'.
         {contraints}

@@ -59,7 +59,7 @@ _constraints_to_follow = {
 
 _nome_do_campo = {
     "nome": {
-        "form": "Nome Completo", 
+        "form": "Nome Completo",
         "gemini": "nome",
     },
     "CPF": {
@@ -67,11 +67,11 @@ _nome_do_campo = {
         "gemini": "CPF",
     },
     "orgao_emissor": {
-        "form": "Orgâo Emissor", 
+        "form": "Orgâo Emissor",
         "gemini": "orgao_emissor",
     },
     "UF": {
-        "form": "UF", 
+        "form": "UF",
         "gemini": "UF",
     },
     "RG": {
@@ -79,31 +79,31 @@ _nome_do_campo = {
         "gemini": "RG"
     },
     "CNPJ": {
-        "form": "CNPJ", 
+        "form": "CNPJ",
         "gemini": "CNPJ",
     },
     "razao_social": {
-        "form": "Razão Social", 
+        "form": "Razão Social",
         "gemini": "razao_social",
     },
     "mes_competencia": {
-        "form": "Mês da Competência", 
+        "form": "Mês da Competência",
         "gemini": "mes_competencia",
     },
     "ano_competencia": {
-        "form": "Ano da Competência", 
+        "form": "Ano da Competência",
         "gemini": "ano_competencia",
     },
     "nome_pai": {
-        "form": "Nome do Pai", 
+        "form": "Nome do Pai",
         "gemini": "nome_pai",
     },
     "nome_mae": {
-        "form": "Nome da Mãe", 
+        "form": "Nome da Mãe",
         "gemini": "nome_mae",
     },
     "municipio": {
-        "form": "Município", 
+        "form": "Município",
         "gemini": "municipio",
     },
     "data_nascimento" :{
@@ -127,11 +127,11 @@ _nome_do_campo = {
         "gemini": "numero_endereço",
     },
     "bairro_endereço": {
-        "form": "Bairro do Endereço", 
+        "form": "Bairro do Endereço",
         "gemini": "bairro_endereço",
     },
     "cidade_endereço": {
-        "form": "Cidade do Endereço", 
+        "form": "Cidade do Endereço",
         "gemini": "cidade_endereço",
     },
     "cep_endereço":{
@@ -145,23 +145,23 @@ class Validator:
     """Class to abstract the function being used for document validation"""
 
     @staticmethod
-    def validate(image, document_data):
+    def validate(file, mime_type, document_data):
         """Realiza a validacao de um documento"""
 
         doc_type = document_data['type']
 
         if doc_type not in _validators:
             return {"error": f"validator for document type '{doc_type}' not implemented."}
-        
-        fields = extract_fields(image, _fields_to_check[doc_type],_constraints_to_follow[doc_type])
+
+        fields = extract_fields(file, mime_type, _fields_to_check[doc_type], _constraints_to_follow[doc_type])
 
         fn = _validators[doc_type]  # cnh_validator
 
-        result = fn(fields, document_data, _fields_to_check, _nome_do_campo)   
+        result = fn(fields, document_data, _fields_to_check, _nome_do_campo)
 
         print(result)
 
         return result
-        
-        
+
+
 
