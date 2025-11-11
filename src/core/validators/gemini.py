@@ -222,7 +222,11 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
         "temperature": 0
     }
 
-    img = genai.upload_file(img, mime_type=mime_type)
+    if 'pdf' in mime_type:
+        img = genai.upload_file(img, mime_type=mime_type)
+    else:
+        img = Image.open(img)
+    print("Image type:", type(img))
 
     model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 
