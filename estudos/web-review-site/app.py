@@ -9,7 +9,7 @@ OCR_FILE = Path("ocr_results.json")
 ANNOT_FILE = Path("annotations.json")
 
 # ---- LOAD DATA ----
-images = sorted(DATA_DIR.glob("*.jpg"))
+images = sorted(DATA_DIR.glob("*.*"))
 ocr_data = json.load(open(OCR_FILE))
 
 # ---- SESSION STATE ----

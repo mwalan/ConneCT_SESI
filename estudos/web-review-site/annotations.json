@@ -16,5 +16,14 @@
     },
     "illegible": true,
     "invalid_format": false
+  },
+  "images\\imagem1.jpeg": {
+    "fields": {
+      "name": false,
+      "address": true,
+      "date": false
+    },
+    "illegible": false,
+    "invalid_format": true
   }
 }
