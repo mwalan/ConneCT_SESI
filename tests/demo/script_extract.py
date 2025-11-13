@@ -1,5 +1,7 @@
 import pickle
 import mimetypes
+from PIL import Image
+from io import BytesIO
 from src.core.validators.gemini import extract_fields
 
 def main():
@@ -19,7 +21,7 @@ def main():
         with open(path, 'rb') as f:
             img_bytes = f.read()
      # extrai campos
-        extraido = extract_fields(img_bytes, mime_type,["nome","CPF" ],[])
+        extraido = extract_fields(BytesIO(img_bytes), mime_type,["nome","CPF" ],[])
      # adiciona dados extraidos na listsa 
         result.append({'path': path, 'dados': extraido})
 

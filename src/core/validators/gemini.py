@@ -239,8 +239,6 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
         {contraints}
     """
 
-    print(prompt)
-
     response = model.generate_content([img, prompt])
 
     if response.text.strip() == "Documento Invalido":
