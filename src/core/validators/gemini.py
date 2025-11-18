@@ -4,6 +4,7 @@ import io
 import unicodedata
 import re
 
+import fitz  # PyMuPDF
 from PIL import Image
 from typing import List
 import google.generativeai as genai
@@ -216,6 +217,40 @@ def normalize_recursively(data):
 
 # ---------------------EXTRATOR--------------------------------
 
+
+def pdf2img(img_bytes):
+    # Transforma o pdf em uma imagem concatenando as páginas.
+    # Essa solucao eh um quebra galho porque as APIs dos sistemas
+    # de IA generativa estao falhando com documentos PDFs que contem
+    # imagens e textos. TODO: Investigar porque essa solucao nao eh
+    # escalavel para documentos longos.
+    pdf = fitz.open(stream=io.BytesIO(img_bytes))
+    page_images = []
+
+    for page in pdf:
+        # Render page to an image at 300 DPI
+        pix = page.get_pixmap(dpi=300)
+        # Convert to a PIL image
+        page_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        page_images.append(page_img)
+
+    if not page_images:
+        raise Exception("PDF file has no pages or content to process.")
+
+    # Combine all page images into a single vertical image
+    total_height = sum(img.height for img in page_images)
+    max_width = max(img.width for img in page_images)
+
+    img = Image.new("RGB", (max_width, total_height))
+
+    y_offset = 0
+    for page_img in page_images:
+        img.paste(page_img, (0, y_offset))
+        y_offset += page_img.height
+
+    return img
+
+
 def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]):
     #set da criatividade da IA para 0
     generation_config = {
@@ -223,10 +258,10 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
     }
 
     if 'pdf' in mime_type:
-        img = genai.upload_file(img, mime_type=mime_type)
+        # img = genai.upload_file(img, mime_type=mime_type)
+        img = pdf2img(img_bytes)  # TODO: mover para um lugar melhor e encontrar uma solucao melhor para pdfs.
     else:
         img = Image.open(img)
-    print("Image type:", type(img))
 
     model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
 

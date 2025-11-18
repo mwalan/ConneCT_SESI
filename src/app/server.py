@@ -29,7 +29,6 @@ app = FastAPI()
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-
 @app.post("/validate/")
 async def validate(
     document_data: str = Form(...),
