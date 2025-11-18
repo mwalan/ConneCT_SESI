@@ -9,7 +9,7 @@ VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 #IMAGE_PATH = "data/docs-web/contracheque/contracheque.jpg"  # assumes you're running from the project root
 #IMAGE_PATH = "data/docs-web/certidao_nascimento/CertidaoNascimentoExemplo.jpg"  # assumes you're running from the project root
-IMAGE_PATH = "data/docs-web/cnh/cnh_exemplo.jpg"
+IMAGE_PATH = "data/docs-web/cnh/CNH-e.pdf"
 
 def send_new_analysis(img_name: str,
                       img_ext: str,
