@@ -224,7 +224,7 @@ def pdf2img(img_bytes):
     # de IA generativa estao falhando com documentos PDFs que contem
     # imagens e textos. TODO: Investigar porque essa solucao nao eh
     # escalavel para documentos longos.
-    pdf = fitz.open(stream=io.BytesIO(img_bytes))
+    pdf = fitz.open(stream=img_bytes)
     page_images = []
 
     for page in pdf:
@@ -259,7 +259,7 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
 
     if 'pdf' in mime_type:
         # img = genai.upload_file(img, mime_type=mime_type)
-        img = pdf2img(img_bytes)  # TODO: mover para um lugar melhor e encontrar uma solucao melhor para pdfs.
+        img = pdf2img(img)  # TODO: mover para um lugar melhor e encontrar uma solucao melhor para pdfs.
     else:
         img = Image.open(img)
 
