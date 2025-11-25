@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from PIL import Image
 
+# a causa de erro de diretorio eh causada pelo tipo das barras no ocr_result.json
+
 # ---- CONFIG ----
 DATA_DIR = Path("images")
 OCR_FILE = Path("ocr_results.json")
