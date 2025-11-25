@@ -1,5 +1,5 @@
 {
-  "images/imagem2.jpg": {
+  "images\\imagem2.jpg": {
     "fields": {
       "name": true,
       "address": true,
@@ -8,7 +8,7 @@
     "illegible": false,
     "invalid_format": false
   },
-  "images/imagem3.jpg": {
+  "images\\imagem3.jpg": {
     "fields": {
       "name": false,
       "address": true,
@@ -17,7 +17,7 @@
     "illegible": false,
     "invalid_format": false
   },
-  "images/imagem1.jpeg": {
+  "images\\imagem1.jpeg": {
     "fields": {
       "name": true,
       "address": true,

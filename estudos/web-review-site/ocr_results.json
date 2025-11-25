@@ -1,15 +1,15 @@
 {
-  "images/imagem1.jpeg": {
+  "images\\imagem1.jpeg": {
     "name": "John Doe",
     "address": "123 Main St",
     "date": "2024-11-10"
   },
-  "images/imagem2.jpg": {
+  "images\\imagem2.jpg": {
     "name": "Jane Smith",
     "address": "456 Oak Rd",
     "date": "2024-11-11"
   },
-  "images/imagem3.jpg": {
+  "images\\imagem3.jpg": {
     "name": "Ronald Mcdonals",
     "address": "Av da Comida n100",
     "date": "2024-11-12"
