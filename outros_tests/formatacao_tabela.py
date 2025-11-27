@@ -16,8 +16,9 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
     """
     try:
         # Abre o arquivo de entrada para leitura e o de saída para escrita. [5]
-        with open(arquivo_entrada, mode='r', newline='', encoding='utf-8') as f_entrada, \
-             open(arquivo_saida, mode='w', newline='', encoding='utf-8') as f_saida:
+        with open(arquivo_entrada, mode='r', newline='', encoding='latin-1', errors='replace') as f_entrada, \
+        open(arquivo_saida, mode='w', newline='', encoding='latin-1') as f_saida:
+
 
             # Cria objetos de leitor e escritor de CSV, especificando o ponto e vírgula como delimitador. [1]
             leitor_csv = csv.reader(f_entrada, delimiter=';')
@@ -30,8 +31,11 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
             # Itera sobre cada linha do arquivo de entrada.
             for linha in leitor_csv:
                 # Verifica se o valor da primeira coluna ('TipoArquivo') é 'CPF' ou 'RG'. [6, 8]
-                if linha and linha[0] in ('CPF', 'RG'):
-                    # Se a condição for verdadeira, escreve a linha no arquivo de saída.
+                if (
+                    linha and
+                    linha[0].strip().upper() in ('RG') and
+                    linha[1].strip().lower().endswith(('.jpg', '.jpeg', '.jfif', '.png'))
+                ):
                     escritor_csv.writerow(linha)
         
         print(f"Arquivo '{arquivo_saida}' foi criado com sucesso contendo os dados filtrados.")
@@ -51,8 +55,8 @@ def filtrar_csv(arquivo_entrada, arquivo_saida):
 # CPF;C:\docs\mariana.pdf;Mariana Lima;333.444.555-66;Roberto Lima;666.555.444-33;PROC004
 
 # 2. Defina os nomes dos arquivos de entrada e saída.
-arquivo_de_entrada = 'outros_tests/teste.csv'
-arquivo_de_saida = 'dados_filtrados.csv'
+arquivo_de_entrada = '../copia_dicionario_v2.csv'
+arquivo_de_saida = '../dados_filtrados_v2.csv'
 
 # 3. Chame a função para executar a filtragem.
 filtrar_csv(arquivo_de_entrada, arquivo_de_saida)

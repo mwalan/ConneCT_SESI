@@ -1,0 +1,1604 @@
+[
+  {
+    "path": "../rematricula/7f24aa74-938e-4e40-a01a-1d630ec7cff7_Screenshot_20241213_123124_Microsoft 365 (Office).jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "RUSLANIA SILVA SANTOS",
+          "logradouro_endereço": "RUA N SRA DA PENHA",
+          "numero_endereço": "1152",
+          "cep_endereço": "29153-640",
+          "bairro_endereço": "PRESIDENTE MEDICI",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "15/11/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/9e79c754-426e-46f4-804f-66a341a3edc9_IMG_20240906_070410539.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MOISES PEREIRA BALBINO",
+          "logradouro_endereço": "RUA B",
+          "numero_endereço": "9",
+          "cep_endereço": "29140-000",
+          "bairro_endereço": "TUCUM",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "17/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/44b607f5-2c05-439e-a471-7a4d24462d16_Screenshot_2024-09-13-19-18-53-488_com.adobe.reader.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ARNILTON SILVA MEDEIROS",
+          "logradouro_endereço": "R JOSE CELSO CLAUDIO",
+          "numero_endereço": "00995",
+          "cep_endereço": "29090-410",
+          "bairro_endereço": "JD CAMBURI",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/3a538b3d-875b-4afc-9fe4-912075addbc9_17277063563015298209861614957580.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "LUCIELLA PEROVANI FERREIRA",
+          "logradouro_endereço": "RUA DR JOSE PAES BARRETO",
+          "numero_endereço": "42",
+          "cep_endereço": "29300-045",
+          "bairro_endereço": "CENTRO",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "09/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/37651083-de06-4cb1-9efa-c681bb9c9a21_IMG_0870.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALESSANDRA DA SILVA RODRIGUES ZEFERINO",
+          "logradouro_endereço": "RUA JACANA",
+          "numero_endereço": "17",
+          "cep_endereço": "29164-543",
+          "bairro_endereço": "LAGOA DE CARAPEBUS",
+          "cidade_endereço": "SERRA",
+          "data_emissao": "11/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/7d0babf0-b37c-4383-95c1-ffce8e570277_comprovante.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "PAULO CEZAR FERREIRA",
+          "logradouro_endereço": "AV SERGIO CARDOSO",
+          "numero_endereço": "1928",
+          "cep_endereço": "29103-295",
+          "bairro_endereço": "ARACAS",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "22/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b59fbe3d-3701-41ff-8135-afa86c4eea4e_IMG-20241004-WA0030.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "LEIDIANE DEBONI DE BRITO",
+          "logradouro_endereço": "RUA VIANA",
+          "numero_endereço": "53",
+          "cep_endereço": "29140-000",
+          "bairro_endereço": "VISTA LINDA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "09/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/82477847-d78c-406d-ba95-eb66e1c6d1f1_IMG-20241014-WA0193.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "AVANT NET EIRELI",
+          "logradouro_endereço": "Rua Fabiola Neves",
+          "numero_endereço": "32",
+          "cep_endereço": "29152640",
+          "bairro_endereço": "Flexal II",
+          "cidade_endereço": "Cariacica",
+          "data_emissao": "17/02/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/a921a3e2-d5bb-4f91-b7f5-f9948be2b6dc_172851231430655170315013643934.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "NELMAR LENCHUK",
+          "logradouro_endereço": "AV HENRIQUE GABURRO",
+          "numero_endereço": "S/N",
+          "cep_endereço": "29905-070",
+          "bairro_endereço": "SAO JOSE",
+          "cidade_endereço": "LINHARES",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/da07621e-01b0-49bb-8b11-9a6f8f409aa1_Screenshot_20240904_105712_Samsung Notes.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "EDP ES DISTRIB DE ENERGIA SA",
+          "logradouro_endereço": "RUA FLORENTINO FALLER 80 ENSEADA DO SUA VITORIA",
+          "numero_endereço": "N/A",
+          "cep_endereço": "29050-310",
+          "bairro_endereço": "N/A",
+          "cidade_endereço": "N/A",
+          "data_emissao": "20/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/784b9ed8-6416-49ea-b752-2cb7358b1bd1_17253039755522470059423409832872.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "GESSE REIS VENTURA",
+          "logradouro_endereço": "RUA PARIS 2",
+          "numero_endereço": "N/A",
+          "cep_endereço": "29135-000",
+          "bairro_endereço": "MARCILIO DE NORONHA",
+          "cidade_endereço": "VIANA",
+          "data_emissao": "20/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/72f04907-f540-4869-ab74-8c16f2a754d0_17283826221163090728280833024572.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "IZAIAS DO ROSARIO EFIGENIO",
+          "logradouro_endereço": "RUA PRES VARGAS",
+          "numero_endereço": "924",
+          "cep_endereço": "29155-450",
+          "bairro_endereço": "PORTO NOVO",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "18/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/8addcbe7-9194-433b-b761-016d9e5fd573_17296880103157615305536530812738.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "VERA LUCIA RODRIGUES",
+          "logradouro_endereço": "RUA C 59",
+          "numero_endereço": "BTZERO",
+          "cep_endereço": "29152-869",
+          "bairro_endereço": "APARECIDA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "02/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d82ae958-b621-4e85-9a83-3a43a6b7717b_WhatsApp Image 2024-09-14 at 15.20.29.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ERIC PEIXOTO XIMENES SANTOS",
+          "logradouro_endereço": "ESC JULIO ALVES PEREIRA",
+          "numero_endereço": "35",
+          "cep_endereço": "29046-075",
+          "bairro_endereço": "GURIGICA",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "06/06/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f430d81e-5efe-4dd0-9bd2-1338b9eb83b1_b3fecef7-a3fb-464b-9ea7-359bd413450f.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARLENE RAMOS CARNEIRO",
+          "logradouro_endereço": "RUA PEDRO GONCAL",
+          "numero_endereço": "297",
+          "cep_endereço": "29111-601",
+          "bairro_endereço": "COBILANDIA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "19/11/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/eeb2877a-2839-4061-945c-617f965cca77_img27082024_004.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "WANDERSON CARCHENO SOUZA",
+          "logradouro_endereço": "AV OCTAVIO BORIN S/N",
+          "numero_endereço": "BL H AP 104",
+          "cep_endereço": "29111-205",
+          "bairro_endereço": "COBILANDIA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "17/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/7204e663-fae7-4484-9848-9ae84a364bb2_17254942563616284386658645737980.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ERIKA GOMES RIBEIRO",
+          "logradouro_endereço": "RUA VINTE E CINCO DE DEZEMBRO",
+          "numero_endereço": "S/N",
+          "cep_endereço": "29140-000",
+          "bairro_endereço": "RETIRO SAUDOSO",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "01/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/8a271cc7-cc1e-4106-b4b9-baf5eb02acbc_comprovante de residencia.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "CLEITON FERREIRA COELHO",
+          "logradouro_endereço": "RUA MTE VALENTIM",
+          "numero_endereço": "265",
+          "cep_endereço": "29167-569",
+          "bairro_endereço": "NOVO PORTO CANOA",
+          "cidade_endereço": "NOVO PORTO CANOA",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/2de7f758-a10d-4e19-abfe-cd976829e5fe_Image (6).jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Adla Freitas Figueiredo Lodi",
+          "logradouro_endereço": "Av. Caboclo Bernardo",
+          "numero_endereço": "326",
+          "cep_endereço": "29.901-380",
+          "bairro_endereço": "N/A",
+          "cidade_endereço": "Linhares",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d8269cd4-8eb0-4ad3-af36-d74cd58080e6_IMG_20241007_224204.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALEXANDRE CORREIA DA SILVA",
+          "logradouro_endereço": "RUA AMERICA",
+          "numero_endereço": "130",
+          "cep_endereço": "29143-003",
+          "bairro_endereço": "CAMPO BELO",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/6500341f-e7cf-4b20-9295-4018994cafa4_17279550615466719100876370354524.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "PATRICIA DE CASTRO",
+          "logradouro_endereço": "RUA EDISON BARROS",
+          "numero_endereço": "03",
+          "cep_endereço": "29700-851",
+          "bairro_endereço": "BELA VISTA",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "14/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/0257e416-8b26-4d1a-99d2-496e910db1bc_WhatsApp Image 2024-09-04 at 19.59.54.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARCOS ANTONIO RODRIGUES",
+          "logradouro_endereço": "RUA NOVA VERONA",
+          "numero_endereço": "31",
+          "cep_endereço": "29113-050",
+          "bairro_endereço": "SANTA CLARA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b238096a-1f6b-439c-9019-41f8a57f8993_IMG-20241014-WA0154.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ADRIANO DE ALMEIDA BENTO",
+          "logradouro_endereço": "RUA DEOCLECIO COBBI",
+          "numero_endereço": "096",
+          "cep_endereço": "29325-000",
+          "bairro_endereço": "ITAOCA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "17/10/2023"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/16cace9e-57ed-4be1-a748-9b8d5dc6b029_17258957722311294795863375570317.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "JOVACI RODRIGUES BISPO",
+          "logradouro_endereço": "RUA LAGOA AZUL",
+          "numero_endereço": "48",
+          "cep_endereço": "29156-300",
+          "bairro_endereço": "PROLAR",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "04/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/943e4cdb-7afe-493d-93c2-3b04e8313aa5_Comprovante Residencia.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARUZAN PEREIRA CAMPOS",
+          "logradouro_endereço": "RUA GETULIO MIRANDA",
+          "numero_endereço": "32",
+          "cep_endereço": "29046-680",
+          "bairro_endereço": "STA MARTHA",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "23/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/08176ab8-7163-4c89-98d7-d974e7d8b692_17260042265011267659571125237079.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "AMANDA DE ARAUJO LIMA",
+          "logradouro_endereço": "RUA PROVIDENCIA",
+          "numero_endereço": "174",
+          "cep_endereço": "29164-429",
+          "bairro_endereço": "PRAIA DE CARAPEBUS",
+          "cidade_endereço": "SERRA",
+          "data_emissao": "16/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/2f8507da-98a8-4cb7-9966-ccdd955fb3d6_IMG_20240904_090623112.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ARLENY RODRIGUES NASCIMENTO BITTENCOURT",
+          "logradouro_endereço": "AVN SERGIO CARDOSO",
+          "numero_endereço": "1425",
+          "cep_endereço": "29140-025",
+          "bairro_endereço": "NOVO MEXICO",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/55bcb18d-808a-4e4e-a18f-9bf81dd2c284_IMG-20240909-WA0134.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ADRIANA VOLP TEIXEIRA",
+          "logradouro_endereço": "R LIRIO",
+          "numero_endereço": "77",
+          "cep_endereço": "29701-719",
+          "bairro_endereço": "JARDIM PLANALTO",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "09/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/9f6d4540-5de5-4e2d-a4d9-ab1d5e95e771_17364224030768006686275550237448.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Renato Gonçalves Santos",
+          "logradouro_endereço": "Adania da Costa machodo toledo",
+          "numero_endereço": "N/A",
+          "cep_endereço": "N/A",
+          "bairro_endereço": "Grande, Coriscica",
+          "cidade_endereço": "Campina",
+          "data_emissao": "10 de Janeiro de 20245"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1d1f9a66-eb44-486a-943a-eae812be17ec_IMG_3429.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ADILSON LUIZ DE BORTOLI",
+          "logradouro_endereço": "RUA JACARANDA, S/N QD 15 LT 12",
+          "numero_endereço": "N/A",
+          "cep_endereço": "29167-133",
+          "bairro_endereço": "COLINA LARANJEIRAS",
+          "cidade_endereço": "SERRA",
+          "data_emissao": "07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/32f06a58-83ce-4163-8310-6fd2409af64b_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "REGIANE BELOTE",
+          "logradouro_endereço": "RUA ACACIO DUTRA DE OLIVEIRA",
+          "numero_endereço": "126",
+          "cep_endereço": "29301-320",
+          "bairro_endereço": "VILA RICA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "19/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/47e50150-f49e-4870-bdc8-cdbdfeac4d6f_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "REGIANE BELOTE",
+          "logradouro_endereço": "RUA ACACIO DUTRA DE OLIVEIRA",
+          "numero_endereço": "126",
+          "cep_endereço": "29301-320",
+          "bairro_endereço": "VILA RICA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "19/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/5a405d15-174d-4bf7-861b-0f28b33fd17d_17270444486966131050718478202869.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ARIANA DOS SANTOS FERREIRA",
+          "logradouro_endereço": "AV MARTIN AFONSO DE SOUZA",
+          "numero_endereço": "640",
+          "cep_endereço": "29903-032",
+          "bairro_endereço": "INTERLAGOS",
+          "cidade_endereço": "LINHARES",
+          "data_emissao": "AGO/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/c27ec883-e08e-486f-89d1-6d5bffb35af2_IMG_1662.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "VERONICA ROCHA DE SOUSA",
+          "logradouro_endereço": "AV CEL JOSE MARTINS DE FIGUEIREDO",
+          "numero_endereço": "1345",
+          "cep_endereço": "29043-060",
+          "bairro_endereço": "MARUIPE",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "19/10/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/eb7ad128-c1b0-492c-a972-0a281472ece7_20241014_213337.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARCOS ANTONIO ROCHA",
+          "logradouro_endereço": "RUA JUVENAL RODRIGUES DOS SANTOS",
+          "numero_endereço": "10",
+          "cep_endereço": "N/A",
+          "bairro_endereço": "AGOSTINHO SIMONATO",
+          "cidade_endereço": "CACHOEIRO D",
+          "data_emissao": "19/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/2989d548-7f11-42f0-9994-b658c666f516_IMG_8811.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "PRISCILA GONCALVES ALBRIGO SOUZA",
+          "logradouro_endereço": "RUA NEGRO COSME",
+          "numero_endereço": "1",
+          "cep_endereço": "29310-000",
+          "bairro_endereço": "MARBRASA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIR",
+          "data_emissao": "17/01/2025"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/00f7e0cc-3cd2-4cc0-8221-2f49d0413277_WhatsApp Image 2024-09-16 at 08.24.34 (2).jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "RAIANY AMORIM CAUS",
+          "logradouro_endereço": "RUA NOVA",
+          "numero_endereço": "78",
+          "cep_endereço": "29114-280",
+          "bairro_endereço": "SAO TORQUATO",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "24/04/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/a8f8ce6b-2e77-4d0b-8c67-881e4c514fbe_17266013149128794516099480553508.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "CARLOS EDUARDO TEIXEIRA DE SOUZA",
+          "logradouro_endereço": "RUA JOSE VIVACQUA",
+          "numero_endereço": "395",
+          "cep_endereço": "29072-285",
+          "bairro_endereço": "JABOUR",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "21/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1ccd6bc0-b33a-4ac7-bc2b-b55aa78c5cf3_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "REGIANE BELOTE",
+          "logradouro_endereço": "RUA ACACIO DUTRA DE OLIVEIRA",
+          "numero_endereço": "126",
+          "cep_endereço": "29301-320",
+          "bairro_endereço": "VILA RICA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "19/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1efdf375-aa0a-4a5a-8ddc-0a5398d6c1ec_WhatsApp Image 2024-09-13 at 14.08.55 (1).jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MILA BOLOGNINI DA SILVA",
+          "logradouro_endereço": "R GUSTAVO BORGES DE FARIA",
+          "numero_endereço": "137",
+          "cep_endereço": "29317-050",
+          "bairro_endereço": "PARQUE DAS LARA",
+          "cidade_endereço": "CACHOEIRO DE IT",
+          "data_emissao": "01/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/0ccb1a19-85c6-4a10-9b12-32e4b0954563_IMG_20240925_205042.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "EDVALDO JOSE MASSARIOL",
+          "logradouro_endereço": "R. ORESTES BONGIOVANI",
+          "numero_endereço": "0066",
+          "cep_endereço": "29703-110",
+          "bairro_endereço": "SAO SILVANO",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "14/08/24"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d7c01fcf-aa71-4988-a460-92977c6b6fe1_b6eaccb9-8bf3-403a-893a-af0accd61083.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARIA DE FATIMA TEXEIRA COLOMBINI",
+          "logradouro_endereço": "AV JORGE SIMAO N. O",
+          "numero_endereço": "576",
+          "cep_endereço": "29313-367",
+          "bairro_endereço": "CORAMARA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "25/08/2023"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/5954c642-7046-4acb-a2e1-464c1e865bf5_Screenshot_20240913_184843_OneDrive.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "PRISCILA CORADINI ZAMPROGNO",
+          "logradouro_endereço": "RUA FREDERICO BOTAN",
+          "numero_endereço": "412",
+          "cep_endereço": "29704-410",
+          "bairro_endereço": "HONORIO FRAGA",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "29/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/e5894a7d-d06b-493d-b78f-a99fe65d90cf_comprovante residencia.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MICHELLI COSTALONGA LEMOS",
+          "logradouro_endereço": "RUA LEBLON",
+          "numero_endereço": "1",
+          "cep_endereço": "29166-854",
+          "bairro_endereço": "MORADA DE LARANJEIRAS",
+          "cidade_endereço": "SERRA",
+          "data_emissao": "13/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/303b9d03-2c52-448a-968c-bf7258668f38_17262677288423734440250472693164.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALINE SECCHIN DA CRUZ",
+          "logradouro_endereço": "AV CONCEICAO DA BARRA",
+          "numero_endereço": "1756",
+          "cep_endereço": "29901",
+          "bairro_endereço": "SHELL",
+          "cidade_endereço": "LINHARES",
+          "data_emissao": "01/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/60120058-0f61-4151-9c54-09c75b23a9dd_17247203681463422191280920318025.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "WANDERSON CARDOSO SUNDERHUS",
+          "logradouro_endereço": "RUA ARINAS",
+          "numero_endereço": "38",
+          "cep_endereço": "29169-440",
+          "bairro_endereço": "ELDORADO",
+          "cidade_endereço": "SERRA",
+          "data_emissao": "19/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/6190f049-e59e-489f-bf4e-7312d8970b4a_Resi.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALESSANDRA GONCALVES DE ALMEIDA",
+          "logradouro_endereço": "AV MAL MASCARENHAS DE MORAES",
+          "numero_endereço": "99",
+          "cep_endereço": "29010-330",
+          "bairro_endereço": "CENTRO",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "13/01/2025"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/9efe576c-adc4-4e81-b20c-ac52e06d8763_comprovante de residencia.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Alessandra de Castro Henriques",
+          "logradouro_endereço": "Rua Josina Silveira",
+          "numero_endereço": "1055",
+          "cep_endereço": "29.906-055",
+          "bairro_endereço": "Fonte Grande",
+          "cidade_endereço": "Linhares",
+          "data_emissao": "01/10/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f3bce751-4414-4219-bdd8-f270367d72ea_Screenshot_20240912_073938_Adobe Acrobat.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "MARCELA DE OLIVEIRA SEVERINO",
+          "logradouro_endereço": "R DOMINGOS DE PAULA RAMOS",
+          "numero_endereço": "20",
+          "cep_endereço": "29155-350",
+          "bairro_endereço": "PTO NOVO",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "29/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d777980d-83b7-49d8-b905-03fbb9e3bdd7_RESIDENCIA.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Clovis de Melo Andrade",
+          "logradouro_endereço": "Rua Carlos D. de Andrade",
+          "numero_endereço": "485",
+          "cep_endereço": "29.906-795",
+          "bairro_endereço": "Recanto dos Lagos",
+          "cidade_endereço": "Linhares",
+          "data_emissao": "14/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/22773ddd-eb8b-4b3a-a0d5-e846f14b68c3_WhatsApp Image 2024-09-02 at 21.46.25.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Carlos Augusto A. Ribeiro",
+          "logradouro_endereço": "Av. Pres. Cafe Filho",
+          "numero_endereço": "738",
+          "cep_endereço": "29.902-400",
+          "bairro_endereço": "B.n.h.",
+          "cidade_endereço": "Linhares",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/2e02b2ed-3885-4874-82a9-2fd7c8c84fcb_17272704154368846081073075670821.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "EDUARDO NUNES RIBEIRO",
+          "logradouro_endereço": "RUA MANOEL SALUSTIANO DE SOUZA",
+          "numero_endereço": "216",
+          "cep_endereço": "29046-610",
+          "bairro_endereço": "SANTA MARTHA",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "20/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b6547261-734e-41a8-a9b1-16ae436c29cf_IMG_0916.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALFREDO FIALHO MENDES",
+          "logradouro_endereço": "RUA TREZE DE MAIO",
+          "numero_endereço": "320",
+          "cep_endereço": "29141-630",
+          "bairro_endereço": "BELA AURORA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "26/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/3ddf44dc-d33e-4cc2-8cd0-028fb9a98408_17289461369057088037579110464582.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALESSANDRO GONCALVES LEITE",
+          "logradouro_endereço": "RUA GUADALAJARA",
+          "numero_endereço": "32",
+          "cep_endereço": "29153-050",
+          "bairro_endereço": "PORTO DE SANTANA",
+          "cidade_endereço": "PORTO DE SANTANA / CARIACICA",
+          "data_emissao": "17/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f61760f8-2cff-465c-a425-c690f1afcb41_17262461339618243928271644531307.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ELANE GUIMARAES VIDAL",
+          "logradouro_endereço": "RUA DIOSCORO CARNEIRO FILHO",
+          "numero_endereço": "2",
+          "cep_endereço": "29043-048",
+          "bairro_endereço": "MARUIPE",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "23/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/2a638a2b-9cd5-452c-b06a-186370689344_35B328EC-607D-4D0F-B7C9-26E4FC23C93F.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "STANLEY GUILHERME JACOBSEN",
+          "logradouro_endereço": "AV. SAINT ETIENNE",
+          "numero_endereço": "0329",
+          "cep_endereço": "29765-737",
+          "bairro_endereço": "SANTA HELENA",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "21/08/24"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/29974762-84ae-4713-b066-e841d17250fa_IMG_1211.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "KARINA LUGATO LEITE",
+          "logradouro_endereço": "RUA JOAO SEVERINO DA SILVA 2",
+          "numero_endereço": "N/A",
+          "cep_endereço": "29311-750",
+          "bairro_endereço": "AGOSTINHO SIMONATO",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "28/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/cb17d5ba-39df-4bcd-8d4c-edb85ed2064e_IMG-20241014-WA0053.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "VIVIAN SOARES MACHADO SANCHES",
+          "logradouro_endereço": "RUA FORTUNATO DE ABREU GAGNO",
+          "numero_endereço": "600",
+          "cep_endereço": "29090-200",
+          "bairro_endereço": "JARDIM CAMBURI",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "08/09/2023"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/150568ee-9f57-45bc-a1a5-00f463ccc282_WhatsApp Image 2024-10-03 at 21.45.58.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ANDREIA DOS ANJOS PEREIRA DE JESUS",
+          "logradouro_endereço": "RUA LASTENIO CALMON",
+          "numero_endereço": "92",
+          "cep_endereço": "N/A",
+          "bairro_endereço": "N/A",
+          "cidade_endereço": "LINHARES",
+          "data_emissao": "21/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b8314e5b-e3cb-4b28-bd35-1fd48f730a8f_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Martinez Babisk Martinelli",
+          "logradouro_endereço": "Rua Joao Bonicenha,",
+          "numero_endereço": "N/A",
+          "cep_endereço": "29.905-110",
+          "bairro_endereço": "Sao Jose",
+          "cidade_endereço": "Linhares",
+          "data_emissao": "28/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/73c5d5b2-89bf-4642-bbe6-389f275c82a0_comp. residencia 08.24 .jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "RENATA DIAS MATTOS BREGONCI",
+          "logradouro_endereço": "RUA OLYMPIO R PASSOS",
+          "numero_endereço": "432",
+          "cep_endereço": "29070-358",
+          "bairro_endereço": "MARIA ORTIZ",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/becaa119-a387-4cdd-af46-e43e4d669a0e_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "JUSSARA RANGEL RABELLO BERGAMINI",
+          "logradouro_endereço": "RUA MAJOR OSWALDO CANDIDO NUNES",
+          "numero_endereço": "60 CASA 03",
+          "cep_endereço": "29048-140",
+          "bairro_endereço": "JOANA D ARC",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/74068a81-7e99-4627-a847-e6d399d71aa7_IMG_8333.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "DYEGO TRASPADINI DOS SANTOS",
+          "logradouro_endereço": "AVENIDA CAPIXABA",
+          "numero_endereço": "n°301",
+          "cep_endereço": "29.102-855",
+          "bairro_endereço": "ITAPARICA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "01/10/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/fd95d64a-37a0-4ad8-84ca-dddc05801e5d_EF148047-6ECE-4629-9B3D-D184155FB1B9.png",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Elisangela Do Nascimento",
+          "logradouro_endereço": "Rua Santa Catarina",
+          "numero_endereço": "37",
+          "cep_endereço": "29147-900",
+          "bairro_endereço": "Rio Branco",
+          "cidade_endereço": "Cariacica/ES",
+          "data_emissao": "26/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b740ea5e-c1b5-4e4d-9609-b006df09b8d9_IMG_1072.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "LORENA GOES NUNES",
+          "logradouro_endereço": "RUA HENRIQUE ROSETTI",
+          "numero_endereço": "9",
+          "cep_endereço": "29151-505",
+          "bairro_endereço": "ITAQUARI",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "15/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/9f78d11a-72df-464c-a4b4-8fdb666557e7_image.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "LUANA DE OLIVEIRA SILVA SILVERIO",
+          "logradouro_endereço": "RUA PROF. AZENATH DE MORAES N. O",
+          "numero_endereço": "SEQ:2101",
+          "cep_endereço": "29315-817",
+          "bairro_endereço": "RUI PINTO BANDEIRA",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "29/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/337d04d8-d26d-48e1-b246-b21c83791d3b_IMG-20240905-WA0074.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "NILSON ANTONIO DE ANDRADE",
+          "logradouro_endereço": "RUA NS DA PENHA",
+          "numero_endereço": "88",
+          "cep_endereço": "29147-510",
+          "bairro_endereço": "SANTA CECILIA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "22/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/a97baffe-7ee0-47b4-a071-84c095c58bf7_IMG_3440.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "GUILHERME PA GARBELOTTO",
+          "logradouro_endereço": "RUA VALIDORIO GIRO",
+          "numero_endereço": "95",
+          "cep_endereço": "29314-680",
+          "bairro_endereço": "SAO GERALDO",
+          "cidade_endereço": "CACHOEIRO DE ITAPEMIRIM",
+          "data_emissao": "21/11/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/6804a6ba-901d-4f24-a78e-4669d09f6613_original-BD55B558-33E6-4DC2-B8DB-29AC340E1872.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "Telefônica Brasil S.A.",
+          "logradouro_endereço": "Av ANISIO FERNANDES COELHO-325-ED BLENDA-BL A",
+          "numero_endereço": "325",
+          "cep_endereço": "29060-670",
+          "bairro_endereço": "JARDIM DA PENHA",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "19/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/bb566f75-9e0a-4051-b850-4146fec316be_Comprovante_Residencia.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "SUPERGASBRAS",
+          "logradouro_endereço": "R INES TARGINO PUPPIM QUADRA D2",
+          "numero_endereço": "Nº SIN, BL B, APTO 0304",
+          "cep_endereço": "29101-692",
+          "bairro_endereço": "ITAPUA - VILA VELHA/ES",
+          "cidade_endereço": "N/A",
+          "data_emissao": "14/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b82f6a43-e958-4217-8b28-eae47107752c_Screenshot_20241007_181926_CamScanner.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "CLAUDIO FERNANDO CESAR DE BRITO",
+          "logradouro_endereço": "RUA NOSSA SRA DOS NAVEGANTES",
+          "numero_endereço": "0",
+          "cep_endereço": "29100000",
+          "bairro_endereço": "PONTA DA FRUTA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "N/A"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/6dababfb-fdad-43af-b7ee-b8ce4638f1ce_1727362051670704225821777599720.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "AMANDA SILVEIRA CAETANO",
+          "logradouro_endereço": "RUA RAUL LUIZ DE SOUZA",
+          "numero_endereço": "16",
+          "cep_endereço": "29312-512",
+          "bairro_endereço": "ALTO MONTE CRISTO",
+          "cidade_endereço": "CACHOEIRO DE",
+          "data_emissao": "21/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d7f46438-a89e-44a2-ad02-42358a2bd444_IMG_2854.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "DAVI NOGUEIRA FARIA",
+          "logradouro_endereço": "RUA MUQUI",
+          "numero_endereço": "74",
+          "cep_endereço": "N/A",
+          "bairro_endereço": "N/A",
+          "cidade_endereço": "N/A",
+          "data_emissao": "14/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/52ba049a-7191-4850-afe3-edda35169464_residencia.jfif",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "TAINARA SILVA VIEIRA",
+          "logradouro_endereço": "RUA 40",
+          "numero_endereço": "9",
+          "cep_endereço": "29100-000",
+          "bairro_endereço": "JABAETE",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "09/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f7cd5926-7695-46aa-b374-25825a58bf75_Screenshot_20240919_134606_Samsung Notes.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "JESSICA GONCALVES VITORINO",
+          "logradouro_endereço": "RUA ALICE VITÓRIA DO NASCIMENTO",
+          "numero_endereço": "70",
+          "cep_endereço": "29048-495",
+          "bairro_endereço": "SÃO CRISTÓVÃO",
+          "cidade_endereço": "VITÓRIA",
+          "data_emissao": "27/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f540574f-1aa8-4a66-ad64-96b5a360f4e1_COMPROVANTE.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "BRUNO GOMES ALBERTO",
+          "logradouro_endereço": "R MAL HERMES",
+          "numero_endereço": "00037 AE CASA-SOBRADO",
+          "cep_endereço": "29043-019",
+          "bairro_endereço": "MARUIPE",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "05/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/5164b19c-11f5-4d8e-9d94-246871a57a9b_comprovante de residencia Wallace 2024.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "WALLACE SOARES DE SOUZA",
+          "logradouro_endereço": "RUA LAMBARI",
+          "numero_endereço": "185 CS",
+          "cep_endereço": "35051320",
+          "bairro_endereço": "NOVA VILA BRETAS",
+          "cidade_endereço": "GOVERNADOR VALADARES",
+          "data_emissao": "23/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/d8a32e84-2a8f-4cda-b29b-b8d8cd9e3057_Screenshot_2024-09-03-14-29-16-087_com.google.android.apps.docs.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ADRIANO JOSE ROSA",
+          "logradouro_endereço": "RUA DAS MANGUEIRAS",
+          "numero_endereço": "507",
+          "cep_endereço": "29148-610",
+          "bairro_endereço": "VILA INDEPENDENCIA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "29/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/a393e203-449a-4444-99c7-a8fd8d10e8ee_IMG_9019.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALINI CORREIA DA SILVA SABARA",
+          "logradouro_endereço": "RUA",
+          "numero_endereço": "15 DE NOVEMBRO 66",
+          "cep_endereço": "29153-110",
+          "bairro_endereço": "PORTO DE SANTANA",
+          "cidade_endereço": "CARIACICA",
+          "data_emissao": "09/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/36ca2164-b206-4d13-8872-26db587939c2_Screenshot_20240909_142050_WhatsApp.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "VANESKA DAMACENO CARES",
+          "logradouro_endereço": "RUA MARIA JOSE RIBEIRO",
+          "numero_endereço": "62",
+          "cep_endereço": "29032-395",
+          "bairro_endereço": "NOVA PALESTINA",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "10/08/2023"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/22571e5f-0245-455d-b3f5-5592596723a5_Residencia Casa.jfif",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "DAYELLY DOS REIS CARVALHO DE SOUZA",
+          "logradouro_endereço": "AV CRISTO REI",
+          "numero_endereço": "86",
+          "cep_endereço": "29927-000",
+          "bairro_endereço": "CENTRO",
+          "cidade_endereço": "SOORETAMA",
+          "data_emissao": "09/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/3be0254c-76cf-4834-8a07-792a0b340446_IMG_4480.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "CONDOMÍNIO RESIDENCIAL VILA ROMANA",
+          "logradouro_endereço": "Rua Cândido das Neves",
+          "numero_endereço": "N. 41",
+          "cep_endereço": "29106-700",
+          "bairro_endereço": "Ilha dos Ayres",
+          "cidade_endereço": "VILA VELHA/ES",
+          "data_emissao": "26/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/ae0168c7-360c-4247-9e60-584614e758a0_img27082024_004.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "WANDERSON CARCHENO SOUZA",
+          "logradouro_endereço": "AV OCTAVIO BORIN S/N",
+          "numero_endereço": "BL H AP 104",
+          "cep_endereço": "29111-205",
+          "bairro_endereço": "COBILANDIA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "17/07/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1502eaf6-84f2-47d5-a1bd-29535eaf586f_17256569840762547495907379721802.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "RUI DE SOUZA FONTOURA",
+          "logradouro_endereço": "AV JONES DOS SANTOS NEVES",
+          "numero_endereço": "941 AP",
+          "cep_endereço": "29301-662",
+          "bairro_endereço": "ELZO FONTOURA",
+          "cidade_endereço": "ITAPEMIRIM",
+          "data_emissao": "07/06/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1d3d1e3a-2071-4a15-8150-f8d743158cb0_17250187948027248305473349484325.jpg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ADELURZE MATIELLO TONONI JO",
+          "logradouro_endereço": "LD. CRISTO REI",
+          "numero_endereço": "0113",
+          "cep_endereço": "29701-400",
+          "bairro_endereço": "PERPETUO SOCORRO",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "13/08/24"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/f68f9b26-7f1c-4361-b18e-8dca2e039384_comprovante de residencia - Aline Bastos Silva.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "YANUSA FRANCISCO BASTOS",
+          "logradouro_endereço": "RUA MONS RAIMUNDO P. BARROS",
+          "numero_endereço": "S/N",
+          "cep_endereço": "29047-030",
+          "bairro_endereço": "BONFIM",
+          "cidade_endereço": "VITORIA",
+          "data_emissao": "23/09/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/95160373-182f-4635-883c-bacdbe7ae2f2_Comprovante  Residencia.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "FELIPE HOFFMANN KIEPPER",
+          "logradouro_endereço": "RUA MONTE CARLO",
+          "numero_endereço": "100",
+          "cep_endereço": "29100-000",
+          "bairro_endereço": "COBILANDIA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "23/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/1def5302-7972-40cc-9200-e7357b474d8d_WhatsApp Image 2024-09-24 at 09.31.22.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "ALEXANDER NAZARIO NASCIMENTO",
+          "logradouro_endereço": "AV OCTAVIO BORIN S/N",
+          "numero_endereço": "BL I AP 404",
+          "cep_endereço": "29111-205",
+          "bairro_endereço": "COBILANDIA",
+          "cidade_endereço": "VILA VELHA",
+          "data_emissao": "19/08/2024"
+        }
+      }
+    }
+  },
+  {
+    "path": "../rematricula/b79d019c-87b2-42de-b28a-1b2d62939ef3_comp residencia.jpeg",
+    "dados": {
+      "result": "valid",
+      "details": {
+        "status": "json extraido com sucesso",
+        "dados": {
+          "nome": "FATIMA GENEBRIM APOLINARIO ZACHE",
+          "logradouro_endereço": "R ALCINO TEIXEIRA",
+          "numero_endereço": "233",
+          "cep_endereço": "29703-125",
+          "bairro_endereço": "SAO SILVANO",
+          "cidade_endereço": "COLATINA",
+          "data_emissao": "08/08/2024"
+        }
+      }
+    }
+  }
+]

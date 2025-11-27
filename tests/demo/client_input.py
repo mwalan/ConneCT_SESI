@@ -12,7 +12,7 @@ import requests
 import csv
 
 # --- Configurações da API ---
-URL = "http://127.0.0.1:8000"
+URL = "http://127.0.0.1:8080"
 VALIDATION_ENDPOINT = URL + "/validate/"
 RESULT_ENDPOINT = URL + "/result/"
 REQUEST_TIMEOUT = 10 # Timeout em segundos para as requisições
@@ -76,7 +76,7 @@ def main(csv_input_path: str):
                 tipo_arquivo = linha[mapa_colunas['TipoArquivo']].strip().upper()
 
                 # Pula a linha se não for do tipo desejado
-                if tipo_arquivo not in ('CPF', 'RG'):
+                if tipo_arquivo not in ('CPF'):
                     continue
                 
                 total_processados += 1

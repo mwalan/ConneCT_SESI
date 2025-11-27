@@ -1,0 +1,912 @@
+{
+  "../rematricula/0e78b048-2d92-490b-8bbc-9019109e1c3a_17257376874435085063092216430414.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2dcd669a-b0b4-496e-bb5f-738089255bc2_17254941416024427317152498761502.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/f1b2e62c-4721-4f19-9211-aab7e79b89ff_Desempenho de notas do aluno.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/b2bfa1d9-c653-4bef-bd9c-3f85d67ed3aa_WhatsApp Image 2024-09-12 at 15.13.03.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/979e52e9-fe21-404e-80ae-2c2cb71725f5_WhatsApp Image 2024-11-27 at 12.57.20 (1).jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": false,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f100b607-3b5c-4007-b02d-1d2a5b11a0b5_IMG_0587.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": false,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/64d89326-3960-496a-9bdf-bfe091fff8ef_Print portal.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/d14e71af-9434-4bd1-8387-42feee972b8d_Historico Escolar.jfif": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/d714d494-4711-481a-a06a-04dc657c3dfe_40577D7E-6648-4A57-AB3D-3C21C4E070DB.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/5b44ec2e-9739-4634-8e1a-ac8091d0ee7b_PHOTO-2024-10-24-08-52-40.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e1d1d44a-4bb4-4290-b441-c88b7f442917_IMG_5191.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d8be54df-6ef2-4c3f-99eb-153e32ddec0c_WIN_20240910_14_33_09_Pro.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/c41f85ec-3b31-4417-9fc9-35f1a08ece64_Screenshot_20241010_205243_Drive.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": true,
+    "invalid_format": false
+  },
+  "../rematricula/2ffeedad-efb0-47f4-a06b-169866e70605_IMG-20240905-WA0018.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6d8d1b3e-72e6-4ec0-a084-4001ff9de01c_IMG-20241003-WA0042.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3d702827-f7ba-45b0-8927-1256cb4e496b_20241204_202932.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false,
+      "naturalidade": false,
+      "filiacao": false,
+      "matricula": false,
+      "sexo": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/848a362e-eba8-48ad-92d6-4a2459bf980f_20241002_112840.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/e83fbe9e-831a-4220-b2c1-b13d1123f181_CamScanner 08-01-2025 13.56.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1ed51dd9-30c6-41a1-b67c-bceda2702aa5_historico .png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/b0d5e1ed-172f-452c-a665-3a651a1ac53c_WhatsApp Image 2024-10-03 at 23.40.18.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/100c9963-f67d-4a0e-aafb-f7fd6a416fc7_1000174506.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/cadffe3e-9a46-468b-8d0d-0d560cb9fe3a_IMG_5039.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b821b5c9-3f2c-43ab-ae00-4c27946f2bf1_Screenshot_20240826_225850_Chrome.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/c390d055-fae8-43fc-b4d1-311c357b4823_a8f8eb2a-c510-488e-ad02-c1cdeb539216.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9b58020e-8647-446c-a716-f96a1fe4c03b_WhatsApp Image 2024-09-14 at 17.46.07.jpeg": {
+    "fields": {
+      "nome": false,
+      "cpf": false,
+      "rg": false,
+      "data_expedicao": false,
+      "data_nascimento": false,
+      "filiacao": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/888e70e1-44ae-47d8-a845-79c37e4b9df8_WhatsApp Image 2024-11-27 at 20.28.47.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7aade025-e01b-4e44-af0a-c61f6f1e5ed5_IMG_7458.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/5f186532-b10e-4efe-bd58-ddc3eb960446_WhatsApp Image 2025-01-23 at 09.49.46.jpeg": {
+    "fields": {
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/7d35eb54-d018-4e9b-bbd6-46ccd6653563_172632558710085153469292208352.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/568f5a14-5fcf-493b-b241-48db83d50d3e_IMG_3700.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ce8c3d16-f9b3-4662-b836-aab088986f1d_ID VERSO.jpg": {
+    "fields": {
+      "CPF": false,
+      "RG": false,
+      "Data de expedi\u00e7\u00e3o": false,
+      "Nome completo": false,
+      "Data de nascimento": false,
+      "Nome da m\u00e3e": false,
+      "Nome do pai": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/e78a9aa7-82d4-45bf-bfa0-e40051b1b295_WhatsApp Image 2024-12-04 at 12.33.19.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/026a2bd4-8dbc-4d01-896d-e851d7334426_Screenshot_20241023-202152.png": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5fd88b41-3e45-463b-8265-58de5c0c28a8_7.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/06f52cdd-7d11-4235-a630-3fbf388bb69c_20240905_105354.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/19310180-66fd-4af2-86b9-e0495f57e2df_RG FRE.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/3fe04001-e338-4931-a5af-b17feed35dd8_3b508fc9-fd12-44fb-b006-ea4afa86853a.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b6f11d7c-bbcc-492d-9e5b-c48ea9399e68_Captura de tela_13-12-2024_163955_portal.findes.org.br.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e196adc2-c6c5-4adb-ae5c-80b3bd4ea209_IMG_5735.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/632cd2ab-a7c1-4900-b1a1-1882445f0ce4_IMG-20240905-WA0002.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/7cccc480-64ef-4beb-8c50-a622aa024fb6_IMG_6202.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/436fb915-d293-4f92-b745-0f5b7ff1f24c_IMG_5918.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/e455d1a6-6387-4f4a-a289-65aea1734297_print.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/e790deea-f530-4e6d-82f0-5c0c6725b3a7_HISTORICO ESCOLAR.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/5c169504-d924-455f-9a63-4bf4956f5699_Tecnologia - BRANCO.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": true,
+    "invalid_format": true
+  },
+  "../rematricula/23520188-a6ea-4f52-97de-a7072af0fc20_WhatsApp Image 2024-09-14 at 20.17.41.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/8622132b-cda3-48c7-ab91-0e82d5341226_identidade arthur.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false,
+      "naturalidade": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/60ebd306-894d-458a-80ad-d301abd762ca_17286741304634712217791239212.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/56349446-b4d7-452d-ba95-cebf6d5ba49e_historico asafe.PNG": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/cda7a4bb-f8e2-468a-a783-134fdb6a96b3_IMG_1700.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b43a8e1d-99b2-435f-8367-5239cdaf0268_beatriz historico escolar.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/81fa2a0f-59c8-4efb-b7f9-78d098766f87_317E0D9D-8A37-4F54-84E3-274C98E76AD9.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/5278777b-aeb3-407d-8538-aff7f23d97ac_imagem.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/292e52e5-86e6-4efa-8993-4306c26d87a6_Captura de tela 2024-09-14 235804.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/ab92c26e-39c7-4b1f-9f7b-99e9585b7937_f08977dc-6e58-4f1f-a21e-57cd3ec4743b.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ec83019f-d18d-48f9-9bd7-7af9dc252f67_17260114868673162760017347464457.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/770bd67c-8668-48df-ae19-617cbac1a837_1728653632812..jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/50475fda-cd53-4e33-810e-fcbe28af30a7_17279618384512427504202677818052.jpg": {
+    "fields": {
+      "nome": false,
+      "loc_nasc": false,
+      "est_nasc": false,
+      "data_nasc": false,
+      "filiacao": false,
+      "doc_n": false,
+      "fls": false,
+      "liv": false,
+      "cart": false,
+      "exp_em": false,
+      "doc_ident": false,
+      "estado": false,
+      "data_emissao": false,
+      "assinatura": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/78d4538d-5168-42df-b289-23875df5aa94_17277224416063690350478744650200.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/3650e1ab-5c2c-43dc-8ae6-064c80c05659_756c88e9-84f6-46e5-a0c8-0421b5fefa34.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/117c876f-ba77-4606-add9-c7c8efdf117f_17290310891203634120418947173042.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/0c6976f9-3035-4915-a42f-ced72fec7676_IMG_8489.jpeg": {
+    "fields": {
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false,
+      "nome_escola": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/67182bb4-fc5a-42c1-90e5-244a19ef51e2_WhatsApp Image 2024-11-01 at 18.20.18.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/3461c1af-a9ba-4b89-a881-207dae749caf_image.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/02f825f8-5a79-4a14-8cd5-2282aff219fa_IMG-20240831-WA0004.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/22f2f698-b745-4e10-90fd-24ed8a9957fb_vacina sesi.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/04b0af9e-5e56-4f99-8854-feabd62135f6_IMG_6211.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": true,
+    "invalid_format": true
+  },
+  "../rematricula/3ed106ff-ee48-4ae4-9a1e-55b5978f510e_IMG_4074.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/cd80d500-b5d4-4cfe-a12a-aca24feb860f_IMG_1868.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/cae925ba-3e85-4f6a-ad18-7472286e3277_IMG-20241014-WA0020.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ff2f3929-9c26-481f-a27c-35063b6209ee_IMG_3004.png": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/f7bb5aa3-4a5d-4cc9-a87c-9f4e25589063_20241106_151834.jpg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": false,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/016c992c-7150-42b7-8a4f-d284644f04bc_8C617B15-99C0-454C-AFB3-E2AA0BCCD529.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/6924c35d-120f-48de-974a-0f8d3bdfc930_WhatsApp Image 2024-09-13 at 17.07.04.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/d309827d-03c6-4eb2-bd17-519a6224eec3_1000070930.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/877b1e2f-9081-42c0-8802-a6f5db41cf7a_17249364346622016610227270269569.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/a6cecea6-155a-48ed-871f-0afa2dbf8dbd_Screenshot_2024-06-28-07-01-06-372_com.android.chrome.jpg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../matricula/d46f95a3-6beb-4c1c-adc7-0fce624f2bad_WhatsApp Image 2024-12-12 at 14.00.48.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/6399a90f-5b8e-4f37-b38b-4eba6dbea3e7_WhatsApp Image 2024-10-16 at 20.17.50.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/29b386cb-c938-4ed9-9bbf-ede280b278c6_historico escolar.jpeg": {
+    "fields": {
+      "nome_escola": true,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/21d212fb-09e8-4807-ab59-e8fbe73b8a0b_WhatsApp Image 2025-01-31 at 15.13.40.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": true,
+      "ano_letivo": true,
+      "series_cursadas": true,
+      "situacao(aprov/reprov)": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ceab98f9-f10b-4de1-916a-b475fcdc3861_5d08e314-d2c5-47e0-b9e1-45b383ee9537.jpeg": {
+    "fields": {
+      "nome_escola": false,
+      "nome": false,
+      "ano_letivo": false,
+      "series_cursadas": false,
+      "situacao(aprov/reprov)": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  }
+}

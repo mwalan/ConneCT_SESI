@@ -1,32 +1,38 @@
 
-import os
 import sys
-import json
-import shutil
-import aiofiles
-from uuid import uuid4
-from datetime import date
+sys.path.append("C:/Users/Windows/Desktop/workspace/ConneCT_SESI")
 
-from fastapi import FastAPI, UploadFile, File, Form
-from fastapi.responses import JSONResponse
+
+import fitz  # PyMuPDF
 import uvicorn
+from fastapi.responses import JSONResponse
+from fastapi import FastAPI, UploadFile, File, Form
+from datetime import date
+from uuid import uuid4
+import aiofiles
+import shutil
+import json
+import os
+from src.core.queue import huey_add_validation_task, huey_get_result
+from io import BytesIO
+import mimetypes
+
+
 
 # add the project root to PYTHONPATH
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+sys.path.append(os.path.abspath(os.path.join(
+    os.path.dirname(__file__), '..', '..')))
 
-from src.core.queue import huey_add_validation_task, huey_get_result
 
 app = FastAPI()
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-
 @app.post("/validate/")
 async def validate(
     document_data: str = Form(...),
     image: UploadFile = File(...),
-
 ):
     """Add a new document in the analysis queue .
 
@@ -71,15 +77,17 @@ async def validate(
     except OSError:  # FileExistsError and PermissionError are subclasses of OSError
         return {"error": "Failed when storing the request data."}
 
-    # Async save image
-    file_path = os.path.join(request_dir, image.filename)
-    async with aiofiles.open(file_path, "wb") as out_file:
-        image_content = await image.read()
-        await out_file.write(image_content)
+    # le os bytes que compoe o arquivo
+    file_bytes = await image.read()
+    file_obj = BytesIO(file_bytes)
+    file_obj.name = image.filename
+
+    # descobre o tipo do arquivo (pdf, png, etc.)
+    mime = mimetypes.guess_type(image.filename)
+    mime_type = mime[0] or "application/octet-stream"
 
     # Add job to queue
-    # ValidationQueue.add(request_uuid, image_content, document_data)
-    task_info = huey_add_validation_task(image_content, document_data)
+    task_info = huey_add_validation_task(file_obj, mime_type, document_data)
 
     # answer with the request id
     return JSONResponse({

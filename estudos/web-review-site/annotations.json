@@ -1,0 +1,29 @@
+{
+  "images\\imagem2.jpg": {
+    "fields": {
+      "name": true,
+      "address": true,
+      "date": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "images\\imagem3.jpg": {
+    "fields": {
+      "name": false,
+      "address": true,
+      "date": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "images\\imagem1.jpeg": {
+    "fields": {
+      "name": true,
+      "address": true,
+      "date": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  }
+}

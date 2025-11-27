@@ -185,3 +185,8 @@ cython_debug/
 .pypirc
 dicionario_copia_replace.csv
 dicionario_modificado.csv
+data/docs-web/teste-pdf/3.pdf
+data/docs-web/teste-pdf/1.pdf
+data/docs-web/teste-pdf/2.pdf
+data/tabela-descontos/DESCONTOS - 18.02.25 - ASSOCIADOS e CONVENIADOS (1).xlsx
+/venv_sesi

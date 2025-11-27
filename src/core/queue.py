@@ -1,6 +1,12 @@
 
+import io
+
 from huey.api import Result
 from huey import RedisHuey
+
+from PIL import Image
+import fitz  # PyMuPDF
+# import pymupdf
 
 from src.core.validator import Validator
 
@@ -9,8 +15,8 @@ huey_conn = RedisHuey("ValidatorQueue", url="redis://localhost")
 
 
 @huey_conn.task()
-def huey_add_validation_task(image_content, document_data):
-    result = Validator.validate(image_content, document_data)
+def huey_add_validation_task(file, mime_type, document_data):
+    result = Validator.validate(file, mime_type, document_data)
     result['status'] = 'done'
     return result
 

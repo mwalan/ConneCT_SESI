@@ -1,8 +1,8 @@
 import pandas as pd
 
 # Defina o nome do seu arquivo de entrada e do novo arquivo de saída.
-arquivo_entrada = 'dicionario_copia_replace.csv'
-arquivo_saida = 'dicionario_modificado.csv'
+arquivo_entrada = '../dados_filtrados_100.csv'
+arquivo_saida = '../dados_filtrados_100ok.csv'
 
 try:
     # --- ALTERAÇÃO PRINCIPAL AQUI ---
