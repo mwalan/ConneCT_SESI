@@ -1,0 +1,666 @@
+{
+  "../rematricula/6f6ff489-bd1f-4ffc-b650-c1f9b47d308e_IMG-20241213-WA0023.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": true,
+    "invalid_format": true
+  },
+  "../rematricula/9fe7f637-415c-4737-8c1d-fe2676bba17b_IMG_20240906_070233245.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ef58adbc-5ad9-4eae-a269-95eac81bb402_IMG_20241014_170743.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a60b1729-08a5-4369-a332-7838ca27c4fe_17262657086492261662289344378698.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/5c2f6453-2fc3-4d52-8048-0d3213b7f53d_17289192608486789772650037376123.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a4a0cac4-e241-40ae-a79c-541d5bb990e4_17277063039458965349527833989512.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/80e0215e-91f1-4d1c-938c-cbedf4e7d826_WhatsApp Image 2024-09-10 at 10.52.32.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5d1cf03c-d4c3-4c10-81ce-31f1e9b2b62d_CARTAO VACINA ADRIAN - FRENTE.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d048bdb9-229e-4122-a68a-ad7b86decef9_7D1EE4B2-7BEE-4EFC-AAFB-947A274C050D.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": true,
+    "invalid_format": false
+  },
+  "../rematricula/33133be9-58b9-45d7-bddd-a6c53cfc05bd_vacina_1.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/42f88c68-6690-4f59-845e-4f2247e95195_IMG-20241004-WA0028.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/54f0ae8b-e0c4-4f10-bb3c-b73010a65e9f_IMG-20241014-WA0113.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9f3e60d3-e942-4ced-bd42-736b876fe7a5_17285117109673768885668347863871.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5d3530b5-b078-4fe0-9824-966c9a9b11db_17254599082262638832115336331999.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a2a2d6a9-dd9f-4d79-b278-ef4f69f755a5_17253040595054943677825875308171.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/399aa75f-caed-4b86-9673-f031e8956b30_PHOTO-2024-09-08-12-06-42.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f7192598-a000-47a6-b6dd-2f676e0eaa0b_VACINA 1.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/18eeb0bb-3373-4117-832a-65eb83036706_17262376474801008022874292194166.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/bda530dd-d2ff-41e6-800d-d29c1f90c525_1725736314138366793198246566440.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/39090e6d-5f6c-4fec-9030-c5cf4b2eb584_17283825586474472955791919646506.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ad52428c-b337-4547-a20d-95189be60bf4_17296878660546557233872877206854.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/548bea9d-fea7-4918-b670-01bebef925d2_WhatsApp Image 2024-09-14 at 15.20.28 (1).jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1fb9f53a-5009-4a6a-b76c-6342b52461a6_image.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ed3fa64c-fe1d-49be-8f5c-a30c79f834b8_img27082024_005.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/c82ee8c2-128f-4f82-81a8-1913d934a374_17263597544836884905899783125510.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/efb924ef-a283-4433-8f32-8cadb5e17a69_17254934937923442670599971049247.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5c2b8ba1-3805-4446-9fda-ebf700bdef9d_IMG_20240910_090329334.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/746ebcfb-e766-4df1-baa8-d3c2a86b2184_Image.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b3fb0104-d9c6-4cc4-96c7-fdf9c5cf3a80_WhatsApp Image 2024-09-12 at 15.13.24.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/20417c6d-894b-43bf-8c36-54bdd01ffd7b_IMG_20241007_223859.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/15f29329-4fe9-476b-b2c3-fb9ad3929b2d_17279549421611919083400383398741.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/45a4df12-8f14-452a-be4b-9c7bab3789ae_WhatsApp Image 2024-09-04 at 19.55.25.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/da8f8224-6fb2-492b-bad6-42ced44a0df6_IMG-20241014-WA0149.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/44c62a7f-e193-4a06-afd5-682ff9418831_17328899574858590245219953006849.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2ae1bc7e-6af6-4d8a-aea4-83e848e2cdf2_17258956355775578566074750522971.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d4913f75-43b5-461c-afbe-26a0eb4e90c1_17260039625397198163045595143942.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": true,
+    "invalid_format": false
+  },
+  "../rematricula/2277bc9e-5564-40b8-b03e-ce3251249ab5_20211109_194518.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3e99fd83-8618-459d-a449-aa514d70fc45_Screenshot_20240912_125338_Adobe Acrobat.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7162adb4-76ec-4fd9-9898-5fe0cb91c9ef_17364223493713811830571136234816.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/eb0de9dd-bfb1-459f-a967-4238e2c42d46_IMG_3430.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e45baf79-f3d6-43fd-bedb-2dbc157a7038_20241029_162320.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/8a9a24e3-680a-4054-a4e2-bc62c5f39a01_Capa Vacina Alessandro.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3c7c40ed-0f17-4188-bec2-815c0b876e0c_image.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/4ae5df81-27cc-4019-a988-388c2411dc87_image.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/701434b8-d4f2-4b24-af92-097afbdabef5_WhatsApp Image 2024-09-11 at 08.05.49.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7a1fdffb-2603-403b-a8c7-2a3239228649_17270446097152406229909373444471.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/76047f8b-fa81-477e-88c3-a4e9dca4d7ab_7A15950C-3209-4662-B324-143209F86D13.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/954fe8df-9472-4344-976c-7984a0737b23_20241014_213733.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/03c7be60-86a1-450d-a14a-f7c956e88509_........jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3d28a65b-c510-4f3a-983a-ec56233b55cd_IMG_8807.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/94c2fcc9-c8a3-4064-9482-18ebdc843b74_WhatsApp Image 2024-09-16 at 08.25.07.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e5574427-e276-4d5a-b8b1-07d0fa2dc33a_image.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/6e20fb7e-73ad-4588-8536-8e622341c4dd_17266012170734929613735660840189.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f67dfa6f-400d-41f7-b8eb-2b5968e0a34c_image.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6ad6e5a9-e688-4e25-a29d-d2ce79429887_WhatsApp Image 2024-09-13 at 13.07.04.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6fee2e36-4f5c-45cb-aea0-f25f8fc9a0b3_IMG_20240925_204932.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/257da1c3-5718-4005-b74a-63f69daba028_Capa.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/91ad71ca-a575-4ebe-bb7f-014ca57f040f_49ff311b-d7f5-4f8f-a5cf-c25388070903.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d4881d09-741e-4e14-87fc-8233556bcf53_CARTAO VACINA 1.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a3fe785b-1e26-4da4-aeaa-8daced99d958_17262676696675911087988087490560.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/4efe2762-d378-4925-8ce6-7ac8adaabde7_17247202654242455116828766684112.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7cadfa45-8eec-46fe-a26e-b5fa3d719926_Capa.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/30dba2fa-a733-4fd7-a5c3-40b4b7963690_WhatsApp Image 2024-09-13 at 16.21.42.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e45cee33-f71d-4251-bff2-6e2c43580e28_Frente cartao de vacina.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/c2df053b-120a-4154-ab1e-9b1dc76ca924_17254794351316813427513746291144.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/4fc10f62-ace3-4e7e-a43d-a92f603917fb_17261374705707252616093034019348.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d4ffcfbd-beca-462b-b5b0-9c4b4ab272a9_Capa.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d49a03cb-e797-45e7-ba93-ed0f3b82bd82_WhatsApp Image 2024-09-11 at 10.49.15.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/672ca0a7-470f-450d-bcc9-ee1c8d01eaf4_WhatsApp Image 2024-08-28 at 21.53.47.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a7201617-b2dc-47ef-a2b2-e799541ff879_CAPA CARTAO VACINA.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7fd9d5e7-a4df-478a-9392-ba5751c8becf_WhatsApp Image 2024-09-02 at 21.40.17.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6b5dd27d-5b53-43d8-b7b5-7529f56007a3_20240925_101015.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ed329104-270e-44fb-93b0-82cdbdc76633_IMG_2492.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3ee9e6a9-788d-422a-af6d-402a720abcd4_image.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": true,
+    "invalid_format": false
+  },
+  "../rematricula/4f0a9e0d-87cf-4fca-bb24-c9b0d04a9d28_WhatsApp Image 2024-09-13 at 15.01.43.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/bda26217-5a1d-4a79-b1d5-d27f79e735ca_WhatsApp Image 2024-09-14 at 18.08.28.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/0de944d9-6779-464b-9350-ae26ee846de8_17289459444096747458777260847052.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f112a2ca-fdb4-4cf2-a62f-503a4bb797af_17262460640815622570895079274651.jpg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/68b0b1bd-b013-472e-adee-ca00e4a972d5_7A09BB26-885F-4911-B19A-542BC002430E.jpeg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../matricula/5fff574e-82ff-4ede-a9f7-a16a64e2700c_CART VACINA ALICE1.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/65c43bb5-7def-4c20-9a36-61273be35a4c_WhatsApp Image 2024-09-13 at 14.10.13.jpeg": {
+    "fields": {
+      "nome": true,
+      "data_nascimento": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/07d31702-afeb-4b5b-b19b-b8adc7d09a57_Image (3).jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/10208842-2340-47b0-b2b5-288ce9ac887e_image.jpg": {
+    "fields": {
+      "nome": false,
+      "data_nascimento": false
+    },
+    "illegible": false,
+    "invalid_format": true
+  }
+}

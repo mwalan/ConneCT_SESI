@@ -1,0 +1,1159 @@
+{
+  "../rematricula/7f24aa74-938e-4e40-a01a-1d630ec7cff7_Screenshot_20241213_123124_Microsoft 365 (Office).jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9e79c754-426e-46f4-804f-66a341a3edc9_IMG_20240906_070410539.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/44b607f5-2c05-439e-a471-7a4d24462d16_Screenshot_2024-09-13-19-18-53-488_com.adobe.reader.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3a538b3d-875b-4afc-9fe4-912075addbc9_17277063563015298209861614957580.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/37651083-de06-4cb1-9efa-c681bb9c9a21_IMG_0870.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7d0babf0-b37c-4383-95c1-ffce8e570277_comprovante.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b59fbe3d-3701-41ff-8135-afa86c4eea4e_IMG-20241004-WA0030.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/82477847-d78c-406d-ba95-eb66e1c6d1f1_IMG-20241014-WA0193.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a921a3e2-d5bb-4f91-b7f5-f9948be2b6dc_172851231430655170315013643934.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/da07621e-01b0-49bb-8b11-9a6f8f409aa1_Screenshot_20240904_105712_Samsung Notes.jpg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": false,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": false,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": false,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/784b9ed8-6416-49ea-b752-2cb7358b1bd1_17253039755522470059423409832872.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/72f04907-f540-4869-ab74-8c16f2a754d0_17283826221163090728280833024572.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/8addcbe7-9194-433b-b761-016d9e5fd573_17296880103157615305536530812738.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d82ae958-b621-4e85-9a83-3a43a6b7717b_WhatsApp Image 2024-09-14 at 15.20.29.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f430d81e-5efe-4dd0-9bd2-1338b9eb83b1_b3fecef7-a3fb-464b-9ea7-359bd413450f.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/eeb2877a-2839-4061-945c-617f965cca77_img27082024_004.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/7204e663-fae7-4484-9848-9ae84a364bb2_17254942563616284386658645737980.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/8a271cc7-cc1e-4106-b4b9-baf5eb02acbc_comprovante de residencia.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": false,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2de7f758-a10d-4e19-abfe-cd976829e5fe_Image (6).jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d8269cd4-8eb0-4ad3-af36-d74cd58080e6_IMG_20241007_224204.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6500341f-e7cf-4b20-9295-4018994cafa4_17279550615466719100876370354524.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": true
+  },
+  "../rematricula/0257e416-8b26-4d1a-99d2-496e910db1bc_WhatsApp Image 2024-09-04 at 19.59.54.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b238096a-1f6b-439c-9019-41f8a57f8993_IMG-20241014-WA0154.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/16cace9e-57ed-4be1-a748-9b8d5dc6b029_17258957722311294795863375570317.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/943e4cdb-7afe-493d-93c2-3b04e8313aa5_Comprovante Residencia.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/08176ab8-7163-4c89-98d7-d974e7d8b692_17260042265011267659571125237079.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2f8507da-98a8-4cb7-9966-ccdd955fb3d6_IMG_20240904_090623112.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/55bcb18d-808a-4e4e-a18f-9bf81dd2c284_IMG-20240909-WA0134.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9f6d4540-5de5-4e2d-a4d9-ab1d5e95e771_17364224030768006686275550237448.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": false,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1d1f9a66-eb44-486a-943a-eae812be17ec_IMG_3429.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": false,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/32f06a58-83ce-4163-8310-6fd2409af64b_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/47e50150-f49e-4870-bdc8-cdbdfeac4d6f_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5a405d15-174d-4bf7-861b-0f28b33fd17d_17270444486966131050718478202869.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/c27ec883-e08e-486f-89d1-6d5bffb35af2_IMG_1662.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/eb7ad128-c1b0-492c-a972-0a281472ece7_20241014_213337.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": false,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2989d548-7f11-42f0-9994-b658c666f516_IMG_8811.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/00f7e0cc-3cd2-4cc0-8221-2f49d0413277_WhatsApp Image 2024-09-16 at 08.24.34 (2).jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a8f8ce6b-2e77-4d0b-8c67-881e4c514fbe_17266013149128794516099480553508.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1ccd6bc0-b33a-4ac7-bc2b-b55aa78c5cf3_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1efdf375-aa0a-4a5a-8ddc-0a5398d6c1ec_WhatsApp Image 2024-09-13 at 14.08.55 (1).jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/0ccb1a19-85c6-4a10-9b12-32e4b0954563_IMG_20240925_205042.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d7c01fcf-aa71-4988-a460-92977c6b6fe1_b6eaccb9-8bf3-403a-893a-af0accd61083.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5954c642-7046-4acb-a2e1-464c1e865bf5_Screenshot_20240913_184843_OneDrive.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/e5894a7d-d06b-493d-b78f-a99fe65d90cf_comprovante residencia.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/303b9d03-2c52-448a-968c-bf7258668f38_17262677288423734440250472693164.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": false,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/60120058-0f61-4151-9c54-09c75b23a9dd_17247203681463422191280920318025.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6190f049-e59e-489f-bf4e-7312d8970b4a_Resi.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9efe576c-adc4-4e81-b20c-ac52e06d8763_comprovante de residencia.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f3bce751-4414-4219-bdd8-f270367d72ea_Screenshot_20240912_073938_Adobe Acrobat.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d777980d-83b7-49d8-b905-03fbb9e3bdd7_RESIDENCIA.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/22773ddd-eb8b-4b3a-a0d5-e846f14b68c3_WhatsApp Image 2024-09-02 at 21.46.25.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2e02b2ed-3885-4874-82a9-2fd7c8c84fcb_17272704154368846081073075670821.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b6547261-734e-41a8-a9b1-16ae436c29cf_IMG_0916.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3ddf44dc-d33e-4cc2-8cd0-028fb9a98408_17289461369057088037579110464582.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f61760f8-2cff-465c-a425-c690f1afcb41_17262461339618243928271644531307.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/2a638a2b-9cd5-452c-b06a-186370689344_35B328EC-607D-4D0F-B7C9-26E4FC23C93F.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/29974762-84ae-4713-b066-e841d17250fa_IMG_1211.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": false,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/cb17d5ba-39df-4bcd-8d4c-edb85ed2064e_IMG-20241014-WA0053.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/150568ee-9f57-45bc-a1a5-00f463ccc282_WhatsApp Image 2024-10-03 at 21.45.58.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": false,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b8314e5b-e3cb-4b28-bd35-1fd48f730a8f_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/73c5d5b2-89bf-4642-bbe6-389f275c82a0_comp. residencia 08.24 .jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/becaa119-a387-4cdd-af46-e43e4d669a0e_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/74068a81-7e99-4627-a847-e6d399d71aa7_IMG_8333.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/fd95d64a-37a0-4ad8-84ca-dddc05801e5d_EF148047-6ECE-4629-9B3D-D184155FB1B9.png": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b740ea5e-c1b5-4e4d-9609-b006df09b8d9_IMG_1072.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/9f78d11a-72df-464c-a4b4-8fdb666557e7_image.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": false,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/337d04d8-d26d-48e1-b246-b21c83791d3b_IMG-20240905-WA0074.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a97baffe-7ee0-47b4-a071-84c095c58bf7_IMG_3440.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6804a6ba-901d-4f24-a78e-4669d09f6613_original-BD55B558-33E6-4DC2-B8DB-29AC340E1872.jpeg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/bb566f75-9e0a-4051-b850-4146fec316be_Comprovante_Residencia.jpeg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b82f6a43-e958-4217-8b28-eae47107752c_Screenshot_20241007_181926_CamScanner.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": false
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/6dababfb-fdad-43af-b7ee-b8ce4638f1ce_1727362051670704225821777599720.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d7f46438-a89e-44a2-ad02-42358a2bd444_IMG_2854.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": false,
+      "bairro_endere\u00e7o": false,
+      "cidade_endere\u00e7o": false,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/52ba049a-7191-4850-afe3-edda35169464_residencia.jfif": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f7cd5926-7695-46aa-b374-25825a58bf75_Screenshot_20240919_134606_Samsung Notes.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f540574f-1aa8-4a66-ad64-96b5a360f4e1_COMPROVANTE.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/5164b19c-11f5-4d8e-9d94-246871a57a9b_comprovante de residencia Wallace 2024.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/d8a32e84-2a8f-4cda-b29b-b8d8cd9e3057_Screenshot_2024-09-03-14-29-16-087_com.google.android.apps.docs.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/a393e203-449a-4444-99c7-a8fd8d10e8ee_IMG_9019.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": false,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/36ca2164-b206-4d13-8872-26db587939c2_Screenshot_20240909_142050_WhatsApp.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/22571e5f-0245-455d-b3f5-5592596723a5_Residencia Casa.jfif": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/3be0254c-76cf-4834-8a07-792a0b340446_IMG_4480.jpeg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/ae0168c7-360c-4247-9e60-584614e758a0_img27082024_004.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1502eaf6-84f2-47d5-a1bd-29535eaf586f_17256569840762547495907379721802.jpg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1d3d1e3a-2071-4a15-8150-f8d743158cb0_17250187948027248305473349484325.jpg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/f68f9b26-7f1c-4361-b18e-8dca2e039384_comprovante de residencia - Aline Bastos Silva.jpeg": {
+    "fields": {
+      "nome": false,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/95160373-182f-4635-883c-bacdbe7ae2f2_Comprovante  Residencia.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/1def5302-7972-40cc-9200-e7357b474d8d_WhatsApp Image 2024-09-24 at 09.31.22.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": false,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  },
+  "../rematricula/b79d019c-87b2-42de-b28a-1b2d62939ef3_comp residencia.jpeg": {
+    "fields": {
+      "nome": true,
+      "logradouro_endere\u00e7o": true,
+      "numero_endere\u00e7o": true,
+      "cep_endere\u00e7o": true,
+      "bairro_endere\u00e7o": true,
+      "cidade_endere\u00e7o": true,
+      "data_emissao": true
+    },
+    "illegible": false,
+    "invalid_format": false
+  }
+}

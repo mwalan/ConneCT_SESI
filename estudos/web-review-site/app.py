@@ -6,13 +6,14 @@ from PIL import Image
 # a causa de erro de diretorio eh causada pelo tipo das barras no ocr_result.json
 
 # ---- CONFIG ----
-DATA_DIR = Path("images")
-OCR_FILE = Path("ocr_results.json")
-ANNOT_FILE = Path("annotations.json")
+DATA_DIR = Path("../rematricula")
+OCR_FILE = Path("extracoes-historico.json")
+ANNOT_FILE = Path("resultshistorico.json")
 
 # ---- LOAD DATA ----
-images = sorted(DATA_DIR.glob("*.*"))
 ocr_data = json.load(open(OCR_FILE))
+ocr_data = {x['path']:x['dados']['details']['dados'] for x in ocr_data}
+images = list(ocr_data.keys())
 
 # ---- SESSION STATE ----
 if "index" not in st.session_state:
@@ -79,7 +80,7 @@ left_col, right_col = st.columns([1.2, 1.3])  # adjust ratio as needed
 with left_col:
     st.image(
         img,
-        caption=f"{images[st.session_state.index].name} "
+        caption=f"{images[st.session_state.index]} "
                 f"({st.session_state.index+1}/{len(images)})",
         use_container_width=True  # ✅ updated to new parameter
     )
