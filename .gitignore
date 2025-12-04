@@ -190,3 +190,5 @@ data/docs-web/teste-pdf/1.pdf
 data/docs-web/teste-pdf/2.pdf
 data/tabela-descontos/DESCONTOS - 18.02.25 - ASSOCIADOS e CONVENIADOS (1).xlsx
 /venv_sesi
+src/app/DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx
+src/app/Empresas Cindes.csv

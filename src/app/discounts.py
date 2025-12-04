@@ -6,6 +6,8 @@ from io import BytesIO
 # A exceção padrão do Gemini/Google Cloud. Se der erro de importação aqui,
 # certifique-se de ter o pacote google-api-core instalado.
 from google.api_core.exceptions import ResourceExhausted
+from src.app.cnpj import VerificadorEmpresas
+import src.app.cnpj2 as cnpj2
 
 from src.core.validators.gemini import extract_fields
 
@@ -58,14 +60,6 @@ def get_organization_info_with_gen_ai(path):
   return None
 
 
-def verifica_associado(cnpj):
-  ...
-
-
-def verifica_cindes(nome):
-  ...
-
-
 def main():
   path = 'bla.png'
 
@@ -75,11 +69,29 @@ def main():
     cnpj = result['cnpj']
     nome = result['nome fantasia']
 
-    eh_associado = verifica_associado(cnpj)
-    eh_cindes = verifica_cindes(nome)
+    option = True
+
+    ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
+    ARQUIVO_CINDES = 'Empresas Cindes.csv'
+    
+    if option:
+
+      sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES)
+
+      eh_cindes = sistema.verificar_cindes(nome)
+      eh_associado = sistema.verificar_associado_sindicato(cnpj)
+      eh_arrecadacao_direta = sistema.verificar_arrecadacao_direta(cnpj)
+    else:
+       eh_cindes = cnpj2.verificar_se_esta_no_cindes(nome, ARQUIVO_CINDES)
+       eh_associado = cnpj2.verificar_se_eh_associado(cnpj, ARQUIVO_DESCONTOS)
+       eh_arrecadacao_direta = cnpj2.verificar_se_eh_arrecadacao_direta(cnpj, ARQUIVO_DESCONTOS)
+
+    
 
     print('eh_associado:', eh_associado)
     print('eh_cindes:', eh_cindes)
+    print('eh_arrecadacao_direta:', eh_arrecadacao_direta)
+
 
 
 if __name__ == "__main__":
