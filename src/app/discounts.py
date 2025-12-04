@@ -69,7 +69,8 @@ def main():
     cnpj = result['cnpj']
     nome = result['nome fantasia']
 
-    option = True
+    option = True #True = armazena os dados das planilhas em memoria False = precisa carregar
+    # a planilha toda vez que chamar a funcao
 
     ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
     ARQUIVO_CINDES = 'Empresas Cindes.csv'
