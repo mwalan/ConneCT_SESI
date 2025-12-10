@@ -8,6 +8,7 @@ from io import BytesIO
 from google.api_core.exceptions import ResourceExhausted
 from cnpj import VerificadorEmpresas
 import cnpj2 as cnpj2
+import cnae as cnae
 
 #from src.core.validators.gemini import extract_fields
 
@@ -111,24 +112,79 @@ def main():
       if i is not None:
         cnpj = i['cnpj']
         nome = i['razao_social']
-
+        data = cnae.consulta_cnpj(cnpj)
+        if data:
+            cnae_principal = data.get("cnae_principal")
+            cnaes_secundarios = data.get("cnaes_secundarios", [])
+            is_cnae_industrial = cnae.verificar_cnae_industrial(cnae_principal)
+            is_cnae_industrial_secundarios = [cnae.verificar_cnae_industrial(cnae) for cnae in cnaes_secundarios]
+            if is_cnae_industrial:
+                eh_associado = sistema.verificar_associado_sindicato(cnpj)
+            elif any(is_cnae_industrial_secundarios):
+                eh_associado = sistema.verificar_associado_sindicato(cnpj)
+            
+            if eh_associado:
+                desconto = '20%'
+            else:
+                desconto = '10%'
+        else:
+            eh_associado = sistema.verificar_associado_sindicato(cnpj)
+            if eh_associado:
+                desconto = '10%'
+            else:
+                desconto = '0%'
+        
         eh_cindes = sistema.verificar_cindes(nome)
-        eh_associado = sistema.verificar_associado_sindicato(cnpj)
-        eh_arrecadacao_direta = sistema.verificar_arrecadacao_direta(cnpj)
+        if eh_cindes:
+            desconto = '20%'
 
-        print('eh_associado:', eh_associado)
-        print('eh_cindes:', eh_cindes)
-        print('eh_arrecadacao_direta:', eh_arrecadacao_direta)
+        print('DESCONTO = ' + desconto)
+
+        #eh_arrecadacao_direta = sistema.verificar_arrecadacao_direta(cnpj)
+
+        
     else:
-      eh_cindes = cnpj2.verificar_se_esta_no_cindes(nome, ARQUIVO_CINDES)
-      eh_associado = cnpj2.verificar_se_eh_associado(cnpj, ARQUIVO_DESCONTOS)
-      eh_arrecadacao_direta = cnpj2.verificar_se_eh_arrecadacao_direta(cnpj, ARQUIVO_DESCONTOS)
+        result = processar_txt_limpo('cnpj.txt')
+        for i in result:
+            if i is not None:
+                cnpj = i['cnpj']
+                nome = i['razao_social']
+                data = cnae.consulta_cnpj(cnpj)
+                if data:
+                    cnae_principal = data.get("cnae_principal")
+                    cnaes_secundarios = data.get("cnaes_secundarios", [])
+                    is_cnae_industrial = cnae.verificar_cnae_industrial(cnae_principal)
+                    is_cnae_industrial_secundarios = [cnae.verificar_cnae_industrial(cnae) for cnae in cnaes_secundarios]
+                    if is_cnae_industrial:
+                        eh_associado = sistema.verificar_associado_sindicato(cnpj)
+                    elif any(is_cnae_industrial_secundarios):
+                        eh_associado = sistema.verificar_associado_sindicato(cnpj)
+                    
+                    if eh_associado:
+                        desconto = '20%'
+                    else:
+                        desconto = '10%'
+                else:
+                    eh_associado = sistema.verificar_associado_sindicato(cnpj)
+                    if eh_associado:
+                        desconto = '10%'
+                    else:
+                        desconto = '0%'
+                
+                eh_cindes = sistema.verificar_cindes(nome)
+                if eh_cindes:
+                    desconto = '20%'
+
+                print('DESCONTO = ' + desconto)
+    #   eh_cindes = cnpj2.verificar_se_esta_no_cindes(nome, ARQUIVO_CINDES)
+    #   eh_associado = cnpj2.verificar_se_eh_associado(cnpj, ARQUIVO_DESCONTOS)
+    #   eh_arrecadacao_direta = cnpj2.verificar_se_eh_arrecadacao_direta(cnpj, ARQUIVO_DESCONTOS)
 
       
 
-      print('eh_associado:', eh_associado)
-      print('eh_cindes:', eh_cindes)
-      print('eh_arrecadacao_direta:', eh_arrecadacao_direta)
+    #   print('eh_associado:', eh_associado)
+    #   print('eh_cindes:', eh_cindes)
+    #   print('eh_arrecadacao_direta:', eh_arrecadacao_direta)
 
 
 
