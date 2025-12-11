@@ -1,0 +1,42 @@
+RAZÃO SOCIAL                             | CNPJ               | DESCONTO   | MOTIVO
+----------------------------------------------------------------------------------------------------
+LATINA ELETRO METALURGICA IND. E COM. LTDA | 01.094.918/0001-00 | 10%        | Indústria (Não Associada)
+MODEC - MATRIZ                           | 05.217.376/0001-76 | 10%        | Indústria (Não Associada)
+PADARIA E CONFEITARIA AMENDOEIRAS LTDA   | 09.290.910/0001-20 | 20%        | Indústria Associada ao Sindicato
+IND DE MASSAS ALIMENTICIAS VILLONI LTDA  | 27.014.034/0001-91 | 20%        | Indústria (Não Associada) + Parceiro CINDES
+Chocolates Garoto S A                    | 28.053.619/0001-83 | 10%        | Indústria (Não Associada)
+REFRAMAX ENGENHARIA LTDA - FILIAL SERRA/ES | 07.147.444/0003-65 | 10%        | Indústria (Não Associada)
+CHURRASQUEIRAS ROTOLAR LTDA -EPP         | 05.036.061/0001-22 | 10%        | Indústria (Não Associada)
+IMETAME METALMECANICA LTDA               | 31.790.710/0022-10 | 10%        | Indústria (Não Associada)
+ArcelorMittal PECÉM S.A                  | N/A                | 0%         | Sem critérios atendidos
+IPÊ ENGENHARIA LTDA                      | 35.966.704/0001-06 | 10%        | Indústria (Não Associada)
+INFRA SERVICE UNIPESSOAL LTDA            | 51.244.773         | 0%         | Sem critérios atendidos
+PADARIA E CONFEITARIA AMENDOEIRAS LTDA ME | 09.290.910/0001-20 | 20%        | Indústria Associada ao Sindicato
+VALE S.A.                                | 33.592.510         | 0%         | Sem critérios atendidos
+MCA AUDITORIA E GERENCIAMENTO LTDA       | 05.451.102         | 0%         | Sem critérios atendidos
+LYON ENGENHARIA COMERCIAL LTDA           | 06.153.782         | 0%         | Sem critérios atendidos
+ESTACAO DO SABOR ALIMENTOS LTDA          | 32.888.253         | 0%         | Sem critérios atendidos
+BOM GOSTO ALIMENTACAO LTDA               | 20.076.967/0001-64 | 10%        | Indústria (Não Associada)
+CRS BORTOLINI CONTABILIDADE              | 25.036.667         | 0%         | Sem critérios atendidos
+SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL | 03.810.810         | 0%         | Sem critérios atendidos
+EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS | 34.028.316         | 0%         | Sem critérios atendidos
+PLAMONT-PLANEJAMENTO MONTAGEM E ENGENHARIA LTDA | 03.176.142/0002-83 | 10%        | Indústria (Não Associada)
+PLAMONT-PLANEJAMENTO MONTAGEM E ENGENHARIA LTDA | 03.176.142         | 0%         | Sem critérios atendidos
+MAJA E BRIZON LTDA                       | 06.341.975/0001-60 | 10%        | Indústria (Não Associada)
+MAJA BRIZON LTDA                         | N/A                | 0%         | Sem critérios atendidos
+LAVRITA ENGENHARIA CONSULTORIA E EQ INDUSTRIAIS LTDA | 46.954.004/0001-00 | 10%        | Indústria (Não Associada)
+CHOCOLATES GAROTO LTDA.                  | 28.053.619/0001-83 | 10%        | Indústria (Não Associada)
+ALEXSANDRO DE SOUZA GOMES 08119602773    | 15.060.044/0001-84 | 10%        | Indústria (Não Associada)
+AYLTON DETTMANN JUNIOR 07602270711       | 18.428.908/0001-66 | 10%        | Indústria (Não Associada)
+51.450.289 BRUNA SERJO SOUSA             | 51.450.289/0001-81 | 10%        | Indústria (Não Associada)
+TERRITORIO MARMORES, GRANITOS LTDA       | 37.014.612/0001-43 | 10%        | Indústria (Não Associada)
+VENTOWAG TECNOLOGIA LTDA                 | 07524478000160     | 10%        | Indústria (Não Associada)
+VIX COUROS COMERCIO DE ARTEFATOS DE COURO LTDA | 20.189.151/0001-47 | 10%        | Indústria (Não Associada)
+FORJARIA WB LTDA                         | 14.546.119/0001-79 | 10%        | Indústria (Não Associada)
+J. M. J. INDUSTRIA E COMERCIO DE CAL LTDA | 27480680000144     | 20%        | Indústria Associada ao Sindicato
+SUELLEN B DOS SANTOS PRESTACAO DE SERVICOS | 33.307.152/0001-90 | 10%        | Indústria (Não Associada)
+0671 ZACHE PRE MOLDADOS LTDA             | 24.899.646/0001-10 | 20%        | Indústria Associada ao Sindicato
+MAZIZ ASSESSORIA E CONS EMP EIRELI       | 30.048.737/0001-45 | 10%        | Indústria (Não Associada)
+ITAMEC MECANICA INDUSTRIAL LTDA          | 33.684.678/0001-90 | 10%        | Indústria (Não Associada)
+GUIGRAN MARMORES E GRANITOS LTDA         | 36537001000117     | 10%        | Indústria (Não Associada)
+GUIGRAN MARMORES E GRANITOS LTDA         | 36537001000117     | 10%        | Indústria (Não Associada)

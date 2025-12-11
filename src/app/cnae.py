@@ -1,4 +1,5 @@
 import requests
+import re
 
 def consulta_cnpj(cnpj: str):
   """
