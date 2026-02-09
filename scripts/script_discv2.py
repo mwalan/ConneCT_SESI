@@ -99,7 +99,7 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
     # Se for CINDES, garante 20%.
     if sistema.verificar_cindes(nome):
         desconto = '20%'
-        if motivo == 'Sem critérios atendidos':
+        if motivo == 'CNPJ Inválido' or motivo == 'Não tem CNAE primario Industria, Não Associado e Não Optante pelo Simples Nac.':
             motivo = 'Parceiro CINDES'
         else:
             motivo += ' + CINDES'
@@ -113,7 +113,7 @@ def main():
     # Arquivo de entrada (lista de CNPJs)
     ARQUIVO_ENTRADA = 'src/app/cnpj.txt'
     # Arquivo de saída (relatório)
-    ARQUIVO_SAIDA = 'relatorio_descontos_completo.txt' 
+    ARQUIVO_SAIDA = 'relatorio_descontos_completo_v3.txt' 
     
     print("Carregando bases de dados (Excel/CSV)...")
     try:
