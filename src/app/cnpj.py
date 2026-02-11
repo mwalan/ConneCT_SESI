@@ -4,13 +4,16 @@ import re
 import unicodedata
 
 class VerificadorEmpresas:
-    def __init__(self, caminho_excel_descontos, caminho_csv_cindes):
+    # 1. Alterado: Adicionado parâmetro caminho_csv_sindifer
+    def __init__(self, caminho_excel_descontos, caminho_csv_cindes, caminho_csv_sindifer):
         self.arrecadacao_direta_roots = set() 
         self.associados_cnpjs = set()         
         self.cindes_nomes = set()             
         
         self._carregar_planilha_descontos(caminho_excel_descontos)
         self._carregar_planilha_cindes(caminho_csv_cindes)
+        # 2. Chamada para carregar a nova tabela
+        self._carregar_planilha_sindifer(caminho_csv_sindifer)
 
     def _limpar_cnpj(self, cnpj):
         if not cnpj: return ""
@@ -54,12 +57,7 @@ class VerificadorEmpresas:
     def _carregar_planilha_cindes(self, caminho):
         print(f"Carregando planilha CINDES: {caminho}...")
         
-        # Lista de tentativas de codificação (Encoding)
-        # 1. utf-8-sig: Padrão moderno mundial
-        # 2. latin-1: Padrão do Excel no Windows Brasil (Resolve seu erro)
-        # 3. cp1252: Variação do Windows
         encodings = ['utf-8-sig', 'latin-1', 'cp1252']
-        
         sucesso = False
 
         for encoding in encodings:
@@ -67,7 +65,6 @@ class VerificadorEmpresas:
                 with open(caminho, mode='r', encoding=encoding) as f:
                     reader = csv.DictReader(f, delimiter=';')
                     
-                    # Forçamos a leitura aqui para garantir que o encoding funciona
                     rows = list(reader) 
                     
                     if not rows:
@@ -75,7 +72,6 @@ class VerificadorEmpresas:
                         continue
 
                     for row in rows:
-                        # Tenta encontrar a coluna correta do nome
                         nome = row.get('EMPRESA - RAZÃO SOCIAL') or row.get('Empresa') or row.get('Nome')
                         
                         if nome:
@@ -83,10 +79,10 @@ class VerificadorEmpresas:
                     
                     print(f" -> Sucesso lendo CINDES com codificação: {encoding}")
                     sucesso = True
-                    break # Se funcionou, para o loop
+                    break 
             
             except UnicodeDecodeError:
-                continue # Tenta o próximo da lista
+                continue 
             except FileNotFoundError:
                 print(f"ERRO CRÍTICO: Arquivo '{caminho}' não encontrado.")
                 return
@@ -97,12 +93,54 @@ class VerificadorEmpresas:
         if not sucesso:
             print("FALHA: Não foi possível ler o arquivo CINDES com nenhum formato conhecido.")
 
+    # 3. Novo método para carregar SINDIFER
+    def _carregar_planilha_sindifer(self, caminho):
+        print(f"Carregando planilha SINDIFER: {caminho}...")
+        
+        encodings = ['utf-8-sig', 'latin-1', 'cp1252']
+        sucesso = False
+
+        for encoding in encodings:
+            try:
+                with open(caminho, mode='r', encoding=encoding) as f:
+                    # O arquivo sindifer usa vírgula como separador, baseado no cabeçalho 'empresa,cnpj'
+                    reader = csv.DictReader(f, delimiter=',')
+                    
+                    rows = list(reader)
+                    
+                    if not rows:
+                        continue
+
+                    count = 0
+                    for row in rows:
+                        # Busca a coluna 'cnpj' (minúsculo conforme seu snippet)
+                        cnpj_raw = row.get('cnpj') or row.get('CNPJ')
+                        
+                        if cnpj_raw:
+                            cnpj_limpo = self._limpar_cnpj(cnpj_raw)
+                            if len(cnpj_limpo) >= 14:
+                                # Adiciona ao MESMO conjunto dos associados
+                                self.associados_cnpjs.add(cnpj_limpo)
+                                count += 1
+                    
+                    print(f" -> Sucesso lendo SINDIFER com {encoding}. {count} CNPJs adicionados.")
+                    sucesso = True
+                    break 
+            
+            except Exception:
+                continue
+
+        if not sucesso:
+            print("FALHA: Não foi possível ler o arquivo SINDIFER.")
+
     def verificar_arrecadacao_direta(self, cnpj):
         cnpj_limpo = self._limpar_cnpj(cnpj)
         raiz_cnpj = cnpj_limpo[:8]
         return raiz_cnpj in self.arrecadacao_direta_roots
 
     def verificar_associado_sindicato(self, cnpj):
+        # Como adicionamos os CNPJs do Sindifer no self.associados_cnpjs,
+        # esta verificação agora contempla as duas tabelas automaticamente.
         cnpj_limpo = self._limpar_cnpj(cnpj)
         return cnpj_limpo in self.associados_cnpjs
 
@@ -111,12 +149,9 @@ class VerificadorEmpresas:
         
         nome_buscado = self._normalizar_nome(nome_empresa)
         
-        # 1. Tentativa Exata
         if nome_buscado in self.cindes_nomes:
             return True
             
-        # 2. Tentativa Parcial (Contém)
-        # Útil se na planilha estiver "ACTION LTDA" e você buscar só "ACTION"
         for nome_cindes in self.cindes_nomes:
             if nome_buscado in nome_cindes: 
                 return True
@@ -129,25 +164,16 @@ class VerificadorEmpresas:
 
 ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
 ARQUIVO_CINDES = 'Empresas Cindes.csv'
+ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx - Sheet1.csv' # Nome do novo arquivo
 
-
-sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES)
-
+# Instancia passando os 3 arquivos
+sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
 
 # --- TESTES ---
 
-# Teste 1: Action (Deve dar SIM agora no Cindes)
-# nome_teste = "ACTION - ASSOCIAÇÃO CAPIXABA DE TECNOLOGIA"
-# res_cindes = sistema.verificar_cindes(nome_teste)   
-# print(f"Empresa: {nome_teste}")
-# print(f" -> Está no CINDES? {'SIM' if res_cindes else 'NÃO'}")
-# print("-" * 30)
+# Teste Sindifer (Exemplo do snippet: TOP SERVICE - 00.973.749/0001-15)
+cnpj_teste_sindifer = "00.973.749/0001-15"
+res_sindifer = sistema.verificar_associado_sindicato(cnpj_teste_sindifer)
 
-# # Teste 2: CNPJ da Planilha (Deve dar Arrecadação ou Sindicato)
-# cnpj_teste = "28.410.348/0001-76"
-# res_arr = sistema.verificar_arrecadacao_direta(cnpj_teste)
-# res_soc = sistema.verificar_associado_sindicato(cnpj_teste)
-
-# print(f"CNPJ: {cnpj_teste}")
-# print(f" -> Arrecadação Direta? {'SIM' if res_arr else 'NÃO'}")
-# print(f" -> Associado Sindicato? {'SIM' if res_soc else 'NÃO'}")
+print(f"CNPJ Sindifer: {cnpj_teste_sindifer}")
+print(f" -> Associado Sindicato (Inclui Sindifer)? {'SIM' if res_sindifer else 'NÃO'}")
