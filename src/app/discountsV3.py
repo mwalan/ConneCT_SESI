@@ -114,7 +114,7 @@ def main():
     
     ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
     ARQUIVO_CINDES = 'Empresas Cindes.csv'
-    ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx - Sheet1.csv'
+    ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
 
     print(f"--- VERIFICADOR INDIVIDUAL (Apenas Primário) ---")
     print(f"Arquivo alvo: {ARQUIVO_ALVO}")
@@ -123,12 +123,13 @@ def main():
     sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
     
     print("Extraindo dados com IA...")
-    #dados = get_organization_info_with_gen_ai(ARQUIVO_ALVO)
-    dados = {
-        'cpnj': '00.973.749/0001-15',   # CNPJ da TOP SERVICE (exemplo do Sindifer)
-        'razão social': 'TOP SERVICE',
-        'nome fantasia': 'TOP SERVICE'
-    }
+    dados = get_organization_info_with_gen_ai(ARQUIVO_ALVO)
+
+    #dados = {
+    #    'cpnj': '07.147.444/0003-65',   # CNPJ da TOP SERVICE (exemplo do Sindifer)
+    #    'razão social': 'REFRAMAX ENGENHARIA LTDA - FILIAL SERRA/ES',
+    #    'nome fantasia': 'REFRAMAX ENGENHARIA LTDA - FILIAL SERRA/ES'
+    #}
 
     if dados and dados.get('cpnj'):
         cnpj = dados.get('cpnj')

@@ -96,42 +96,32 @@ class VerificadorEmpresas:
     # 3. Novo método para carregar SINDIFER
     def _carregar_planilha_sindifer(self, caminho):
         print(f"Carregando planilha SINDIFER: {caminho}...")
+        try:
+        # Carrega o arquivo Excel original (.xlsx)
+            wb = openpyxl.load_workbook(caminho, data_only=True)
+            sheet = wb.active 
         
-        encodings = ['utf-8-sig', 'latin-1', 'cp1252']
-        sucesso = False
-
-        for encoding in encodings:
-            try:
-                with open(caminho, mode='r', encoding=encoding) as f:
-                    # O arquivo sindifer usa vírgula como separador, baseado no cabeçalho 'empresa,cnpj'
-                    reader = csv.DictReader(f, delimiter=',')
-                    
-                    rows = list(reader)
-                    
-                    if not rows:
-                        continue
-
-                    count = 0
-                    for row in rows:
-                        # Busca a coluna 'cnpj' (minúsculo conforme seu snippet)
-                        cnpj_raw = row.get('cnpj') or row.get('CNPJ')
-                        
-                        if cnpj_raw:
-                            cnpj_limpo = self._limpar_cnpj(cnpj_raw)
-                            if len(cnpj_limpo) >= 14:
-                                # Adiciona ao MESMO conjunto dos associados
-                                self.associados_cnpjs.add(cnpj_limpo)
-                                count += 1
-                    
-                    print(f" -> Sucesso lendo SINDIFER com {encoding}. {count} CNPJs adicionados.")
-                    sucesso = True
-                    break 
+            count = 0
+        
+        # min_row=2 porque a linha 1 é o cabeçalho (empresa, cnpj)
+            for row in sheet.iter_rows(min_row=2, values_only=True):
+            # O CNPJ está na coluna B (índice 1 da tupla 'row')
+                cnpj_raw = row[1]
             
-            except Exception:
-                continue
-
-        if not sucesso:
-            print("FALHA: Não foi possível ler o arquivo SINDIFER.")
+                if cnpj_raw:
+                # Converte para string por segurança antes de limpar
+                    cnpj_limpo = self._limpar_cnpj(str(cnpj_raw))
+                    if len(cnpj_limpo) >= 14:
+                        self.associados_cnpjs.add(cnpj_limpo)
+                        count += 1
+                    
+            print(f" -> Sucesso lendo SINDIFER (Excel). {count} CNPJs adicionados.")
+        
+        except FileNotFoundError:
+            print(f"FALHA: Arquivo SINDIFER '{caminho}' não encontrado.")
+        except Exception as e:
+        # Agora qualquer erro será impresso de forma clara na tela
+            print(f"FALHA ao ler o arquivo SINDIFER: {e}")
 
     def verificar_arrecadacao_direta(self, cnpj):
         cnpj_limpo = self._limpar_cnpj(cnpj)
@@ -164,7 +154,7 @@ class VerificadorEmpresas:
 
 ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
 ARQUIVO_CINDES = 'Empresas Cindes.csv'
-ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx - Sheet1.csv' # Nome do novo arquivo
+ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
 
 # Instancia passando os 3 arquivos
 sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)

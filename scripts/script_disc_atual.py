@@ -110,14 +110,15 @@ def main():
     # Arquivos de configuração e dados
     ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
     ARQUIVO_CINDES = 'Empresas Cindes.csv'
+    ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
     # Arquivo de entrada (lista de CNPJs)
     ARQUIVO_ENTRADA = 'src/app/cnpj.txt'
     # Arquivo de saída (relatório)
-    ARQUIVO_SAIDA = 'relatorio_descontos_completo_v3.txt' 
+    ARQUIVO_SAIDA = 'relatorio_descontos_completo_v3_sindifer.txt' 
     
     print("Carregando bases de dados (Excel/CSV)...")
     try:
-        sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES)
+        sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER )
     except Exception as e:
         print(f"Erro crítico ao carregar bases de dados: {e}")
         return
