@@ -198,6 +198,30 @@ class VerificadorEmpresas:
         except Exception as e:
             print(f"ERRO ao ler aba Convenios: {e}")
 
+    def obter_porcentagem_convenio(self, nome_busca):
+        """
+        Busca uma empresa na lista de convênios pelo nome e retorna o desconto/benefício.
+        Faz uma busca flexível (parte do nome).
+        """
+        if not nome_busca:
+            return "Nome inválido."
+
+        # Normaliza o que o usuário digitou (Tira acento, põe maiúsculo)
+        termo_buscado = self._normalizar_nome(nome_busca)
+        
+        # Percorre o dicionário de convênios
+        for nome_empresa_original, info_desconto in self.convenios_dict.items():
+            
+            # Normaliza o nome que está no dicionário para comparar
+            nome_empresa_norm = self._normalizar_nome(nome_empresa_original)
+            
+            # Verifica se o termo buscado está contido no nome da empresa (ou vice-versa)
+            # Ex: Buscou "Outback" e achou "OUTBACK STEAKHOUSE" -> Verdadeiro
+            if termo_buscado in nome_empresa_norm or nome_empresa_norm in termo_buscado:
+                return info_desconto
+
+        return "Empresa não encontrada nos convênios."
+
 # ==========================================
 # EXECUÇÃO
 # ==========================================
@@ -210,9 +234,9 @@ ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
 sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
 
 # Teste visual
-print("\n--- Dicionário de Convênios (Primeiros 5 itens) ---")
-count = 0
-for k, v in sistema.convenios_dict.items():
-    print(f"Empresa: {k} | Desconto/Info: {v}")
-    count += 1
-    if count >= 33: break
+print("\n--- Teste de Busca de Convênio ---")
+nome_para_testar = "AJUDES"  # Tente um nome que você sabe que existe
+resultado = sistema.obter_porcentagem_convenio(nome_para_testar)
+
+print(f"Busca: {nome_para_testar}")
+print(f"Resultado: {resultado}")
