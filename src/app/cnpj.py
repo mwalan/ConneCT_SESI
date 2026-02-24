@@ -8,11 +8,18 @@ class VerificadorEmpresas:
     def __init__(self, caminho_excel_descontos, caminho_csv_cindes, caminho_csv_sindifer):
         self.arrecadacao_direta_roots = set() 
         self.associados_cnpjs = set()         
-        self.cindes_nomes = set()             
+        self.cindes_nomes = set()
         
+        # NOVO: Dicionário para armazenar dados da aba Convênios
+        self.convenios_dict = {}             
+        
+        # Carrega a aba de Associados (existente)
         self._carregar_planilha_descontos(caminho_excel_descontos)
+        
+        # NOVO: Carrega especificamente a aba de Convênios
+        self._carregar_aba_convenios_especifica(caminho_excel_descontos)
+        
         self._carregar_planilha_cindes(caminho_csv_cindes)
-        # 2. Chamada para carregar a nova tabela
         self._carregar_planilha_sindifer(caminho_csv_sindifer)
 
     def _limpar_cnpj(self, cnpj):
@@ -147,6 +154,49 @@ class VerificadorEmpresas:
                 return True
                 
         return False
+    
+
+    def _carregar_aba_convenios_especifica(self, caminho):
+        print(f"Carregando aba específica de CONVENIOS: {caminho}...")
+        try:
+            wb = openpyxl.load_workbook(caminho, data_only=True)
+            
+            sheet_convenios = None
+            
+            # Procura a aba pelo nome (flexível para acentos)
+            for sheet in wb.worksheets:
+                if "CONVENIO" in sheet.title.upper() or "CONVÊNIO" in sheet.title.upper():
+                    sheet_convenios = sheet
+                    break
+            
+            if not sheet_convenios:
+                print("AVISO: Aba 'CONVENIOS' não encontrada no arquivo Excel.")
+                return
+
+            print(f" -> Aba encontrada: {sheet_convenios.title}")
+
+            # Itera sobre as linhas (ajuste min_row conforme necessário, mantive 7 do original)
+            for row in sheet_convenios.iter_rows(min_row=7, values_only=True):
+                # Verificação de segurança: a linha precisa ter pelo menos 4 colunas
+                if not row or len(row) < 4:
+                    continue
+
+                # Coluna 1 é o índice 0
+                chave = row[0] 
+                # Coluna 4 é o índice 3
+                valor = row[3] 
+
+                if chave:
+                    # Limpeza básica (opcional, remove espaços extras)
+                    chave_limpa = str(chave).strip()
+                    
+                    # Armazena no novo dicionário
+                    self.convenios_dict[chave_limpa] = valor
+
+            print(f" -> {len(self.convenios_dict)} registros carregados em 'convenios_dict'.")
+
+        except Exception as e:
+            print(f"ERRO ao ler aba Convenios: {e}")
 
 # ==========================================
 # EXECUÇÃO
@@ -159,11 +209,10 @@ ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
 # Instancia passando os 3 arquivos
 sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
 
-# --- TESTES ---
-
-# Teste Sindifer (Exemplo do snippet: TOP SERVICE - 00.973.749/0001-15)
-cnpj_teste_sindifer = "00.973.749/0001-15"
-res_sindifer = sistema.verificar_associado_sindicato(cnpj_teste_sindifer)
-
-print(f"CNPJ Sindifer: {cnpj_teste_sindifer}")
-print(f" -> Associado Sindicato (Inclui Sindifer)? {'SIM' if res_sindifer else 'NÃO'}")
+# Teste visual
+print("\n--- Dicionário de Convênios (Primeiros 5 itens) ---")
+count = 0
+for k, v in sistema.convenios_dict.items():
+    print(f"Empresa: {k} | Desconto/Info: {v}")
+    count += 1
+    if count >= 33: break
