@@ -104,6 +104,11 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
     if sistema.verificar_cindes(nome):
         desconto = '20%'
         motivo = 'Parceiro CINDES'
+
+    if sistema.obter_porcentagem_convenio(nome) > desconto:
+        desconto = sistema.obter_porcentagem_convenio(nome)
+        motivo = 'Convênio'
+        
         
     return desconto, motivo
                 
