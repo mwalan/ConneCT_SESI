@@ -82,3 +82,4 @@ def validator_opensource(image, document_data, _fields_to_check, _nome_do_campo)
                 "result": valido,
                 "details": campos_para_buscar
             }
+

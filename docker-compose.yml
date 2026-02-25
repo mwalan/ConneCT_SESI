@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7
+    container_name: connect-redis
+    ports:
+      - "6380:6379"
+
+  api:
+    build: .
+    container_name: connect-api
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+    command: python -m uvicorn src.app.server:app --host 0.0.0.0 --port 8000
+
+  worker:
+    build: .
+    container_name: connect-worker
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+    command: python -m huey.bin.huey_consumer src.core.queue.huey_conn -w 4

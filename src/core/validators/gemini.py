@@ -7,67 +7,13 @@ import re
 import fitz  # PyMuPDF
 from PIL import Image
 from typing import List
-import google.generativeai as genai
+
+from google import genai
 
 
-genai.configure(api_key="AIzaSyAQmcfT-WRo28KVGRQDu_YzmRBQkPBK8JE")
-
-# ----------------------is_readable-----------------------------------------------
+client = genai.Client(api_key="AIzaSyAQmcfT-WRo28KVGRQDu_YzmRBQkPBK8JE")
 
 
-def is_readable(img):
-    # Define a criatividade da IA para 0
-    generation_config = {
-        "temperature": 0
-    }
-
-    # Define o modelo Gemini-2.0-flash-lite
-    model = genai.GenerativeModel(
-        model_name='gemini-2.0-flash-lite', generation_config=generation_config)
-
-    prompt = """
-    1 - Analise a imagem anexada, que contém um documento.
-
-    2 - Sua tarefa é determinar a legibilidade do texto presente na imagem.
-
-    3 - Avalie os seguintes critérios:
-        Foco: O texto está nítido ou borrado?
-        Iluminação: A imagem está bem iluminada? Existem sombras que obscurecem partes do texto? Há reflexos (brilho) de flash?
-        Contraste: O contraste entre o texto e o fundo é suficiente? O texto é legível ou se mistura com o fundo?
-        Angulação: A imagem foi tirada de um ângulo que distorce o texto e o torna ilegível?
-        Qualidade da imagem: A resolução é alta o suficiente para ler o texto? Existem artefatos de compressão ou ruído?
-        Integridade do documento: O documento está completamente visível na imagem? Faltam bordas ou partes do texto?
-
-    A sua resposta deve ser:
-    legivel
-    ou
-    ilegivel
-
-    """
-
-    print("Enviando requisição para a API Gemini...")
-    # print("entrada: ",model.count_tokens([prompt, img]))
-    # print("texto: ", model.count_tokens(prompt))
-    # print("imagem: ",model.count_tokens(img))
-    response = model.generate_content([img, prompt])
-    # print(response.text)
-    # print("saida: ",model.count_tokens(response.text))
-
-    if response.text.strip() == "legivel":
-        return {
-            "result": "valid",
-            "details": {
-                "status": "legivel"
-            }
-        }
-
-    else:
-        return {
-            "result": "invalid",
-            "details": {
-                "status": "ilegivel"
-            }
-        }
 
 
 # -------------------------CERTIDAO DE NASCIMENTO------------------------------------
@@ -263,8 +209,6 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
     else:
         img = Image.open(img)
 
-    model = genai.GenerativeModel(model_name='gemini-2.0-flash-lite', generation_config = generation_config)
-
     prompt = f"""
         Extraia os seguintes campos da imagem e os retorne como um json.
         Uso o nome do campo como a chave no json, seguindo o formato passado na lista.
@@ -274,7 +218,13 @@ def extract_fields(img, mime_type: str, fields: List[str], contraints: List[str]
         {contraints}
     """
 
-    response = model.generate_content([img, prompt])
+    response = client.models.generate_content(
+
+    model='gemini-2.0-flash',
+    contents=[prompt, img]
+
+    )
+
 
     if response.text.strip() == "Documento Invalido":
         return {"result": "invalid", "details": "Documento não legível ou inválido."}

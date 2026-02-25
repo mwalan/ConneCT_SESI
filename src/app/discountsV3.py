@@ -66,26 +66,25 @@ def get_organization_info_with_gen_ai(path):
 def calcular_desconto_e_motivo(cnpj, nome, sistema):
     data = cnae.consulta_cnpj(cnpj)
     
-    desconto = '0%'
+    desconto = 0.0
     motivo = 'Sem critérios atendidos'
     
     if data:
         cnae_principal = data.get("cnae_principal")
-        # Corrigimos o bug da tupla usando ", _" para ignorar a mensagem de texto
         is_cnae_industrial, _ = cnae.verificar_cnae_industrial(cnae_principal)
 
         if is_cnae_industrial:
             eh_associado = sistema.verificar_associado_sindicato(cnpj)
             if eh_associado:
-                desconto = '20%'
+                desconto = 0.20
                 motivo = 'Indústria (CNAE Principal) Associada'
             else:
-                desconto = '10%'
+                desconto = 0.10
                 motivo = 'Indústria (CNAE Principal)'
         else: 
             eh_associado = sistema.verificar_associado_sindicato(cnpj)
             if eh_associado:
-                desconto = '10%'
+                desconto = 0.10
                 motivo = 'Associado (CNAE Principal) Associada'
             else:
                 simples_nacional = data.get("opcao_simples")
@@ -93,29 +92,36 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
                     cnae_sec = data.get("cnaes_secundarios", [])
                     is_cnae_sec_industria = False
                     for c in cnae_sec:
-                        verify = cnae.verificar_cnae_industrial(c)
+                        verify, _ = cnae.verificar_cnae_industrial(c)
                         if verify:
                             is_cnae_sec_industria = True
                             break
-                        if is_cnae_sec_industria:
-                            desconto = '10%'
-                            motivo = 'CNAE Secundario de industria'
+                    
+                    if is_cnae_sec_industria:
+                        desconto = 0.10
+                        motivo = 'CNAE Secundario de industria'
 
     if sistema.verificar_cindes(nome):
-        desconto = '20%'
-        motivo = 'Parceiro CINDES'
+        # Verifica se o desconto do CINDES (20%) é maior que o atual
+        if 0.20 > desconto:
+            desconto = 0.20
+            motivo = 'Parceiro CINDES'
 
-    if sistema.obter_porcentagem_convenio(nome) > desconto:
-        desconto = sistema.obter_porcentagem_convenio(nome)
+
+    porcentagem_convenio = sistema.obter_porcentagem_convenio(nome)
+    if porcentagem_convenio > desconto:
+        desconto = porcentagem_convenio
         motivo = 'Convênio'
         
+
+    desconto_str = f"{int(desconto * 100)}%"
         
-    return desconto, motivo
+    return desconto_str, motivo
                 
 
 def main():
     # --- DEFINA O ARQUIVO ÚNICO AQUI ---
-    ARQUIVO_ALVO = 'teste.jpg'
+    ARQUIVO_ALVO = 'policia.jpeg'
     
     ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
     ARQUIVO_CINDES = 'Empresas Cindes.csv'
@@ -131,9 +137,9 @@ def main():
     dados = get_organization_info_with_gen_ai(ARQUIVO_ALVO)
 
     #dados = {
-    #    'cpnj': '07.147.444/0003-65',   # CNPJ da TOP SERVICE (exemplo do Sindifer)
-    #    'razão social': 'REFRAMAX ENGENHARIA LTDA - FILIAL SERRA/ES',
-    #    'nome fantasia': 'REFRAMAX ENGENHARIA LTDA - FILIAL SERRA/ES'
+    #    'cpnj': '123',   # CNPJ da TOP SERVICE (exemplo do Sindifer)
+    #    'razão social': 'Policia Militar - ES',
+    #    'nome fantasia': 'Policia Militar - ES'
     #}
 
     if dados and dados.get('cpnj'):

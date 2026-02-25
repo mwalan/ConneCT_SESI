@@ -1,6 +1,6 @@
 
 import io
-
+import os
 from huey.api import Result
 from huey import RedisHuey
 
@@ -10,8 +10,9 @@ import fitz  # PyMuPDF
 
 from src.core.validator import Validator
 
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 
-huey_conn = RedisHuey("ValidatorQueue", url="redis://localhost")
+huey_conn = RedisHuey("ValidatorQueue", url=f"redis://{REDIS_HOST}:6379/0")
 
 
 @huey_conn.task()

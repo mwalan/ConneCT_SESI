@@ -6,7 +6,6 @@ from src.core.validators.gemini import CTPS_validator
 from src.core.validators.gemini import vacina_validator
 from src.core.validators.gemini import comprovante_validator
 from src.core.validators.gemini import contracheque_validator
-from src.core.validators.gemini import is_readable
 from src.core.validators.gemini import extract_fields
 from src.core.validators.opensource import validator_opensource
 

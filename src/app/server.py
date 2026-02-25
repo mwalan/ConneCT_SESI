@@ -1,8 +1,5 @@
 
 import sys
-sys.path.append("C:/Users/Windows/Desktop/workspace/ConneCT_SESI")
-
-
 import fitz  # PyMuPDF
 import uvicorn
 from fastapi.responses import JSONResponse
@@ -145,4 +142,4 @@ async def result(
 
 
 if __name__ == "__main__":
-    uvicorn.run("server:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("src.app.server:app", host="0.0.0.0", port=8000)

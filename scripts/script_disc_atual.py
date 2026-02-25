@@ -103,6 +103,11 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
             motivo = 'Parceiro CINDES'
         else:
             motivo += ' + CINDES'
+
+    if sistema.obter_porcentagem_convenio(nome) > desconto:
+        desconto = sistema.obter_porcentagem_convenio(nome)
+        motivo = 'Convênio'
+    
         
     return desconto, motivo
 
@@ -114,7 +119,7 @@ def main():
     # Arquivo de entrada (lista de CNPJs)
     ARQUIVO_ENTRADA = 'src/app/cnpj.txt'
     # Arquivo de saída (relatório)
-    ARQUIVO_SAIDA = 'relatorio_descontos_completo_v3_sindifer.txt' 
+    ARQUIVO_SAIDA = 'relatorio_descontos_completo_v3_convenios.txt' 
     
     print("Carregando bases de dados (Excel/CSV)...")
     try:
