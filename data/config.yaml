@@ -1,0 +1,8 @@
+llm: gemini     # gemini or chatgpt
+gemini:
+  api_key: "<ADICIONE SUA CHAVE AQUI>"
+  model: "gemini-2.5-flash"
+  temperature: 0.0
+chatgpt:
+  api_key: "<ADICIONE SUA CHAVE AQUI>"
+  model: "gpt-5-mini"
