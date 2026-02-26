@@ -1,30 +1,30 @@
-
+import json
+import mimetypes
+import os
+import shutil
 import sys
+from datetime import date
+from io import BytesIO
+from uuid import uuid4
+
+import aiofiles
 import fitz  # PyMuPDF
 import uvicorn
+from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import JSONResponse
-from fastapi import FastAPI, UploadFile, File, Form
-from datetime import date
-from uuid import uuid4
-import aiofiles
-import shutil
-import json
-import os
+
+from src.core.config import Config
 from src.core.queue import huey_add_validation_task, huey_get_result
-from io import BytesIO
-import mimetypes
-
-
 
 # add the project root to PYTHONPATH
-sys.path.append(os.path.abspath(os.path.join(
-    os.path.dirname(__file__), '..', '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 
 app = FastAPI()
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
+
 
 @app.post("/validate/")
 async def validate(
@@ -84,18 +84,15 @@ async def validate(
     mime_type = mime[0] or "application/octet-stream"
 
     # Add job to queue
-    task_info = huey_add_validation_task(file_obj, mime_type, document_data)
+    config = Config.load("data/config.yaml")
+    task_info = huey_add_validation_task(config, file_obj, mime_type, document_data)
 
     # answer with the request id
-    return JSONResponse({
-        "uuid": task_info.id
-    })
+    return JSONResponse({"uuid": task_info.id})
 
 
 @app.post("/result/")
-async def result(
-    json_data: str = Form(...)
-):
+async def result(json_data: str = Form(...)):
     """Check if the job is done and returns the result if it is.
 
     Inputs:
@@ -129,7 +126,7 @@ async def result(
     # Parse JSON string into dict
     try:
         data_dict = json.loads(json_data)
-        request_uuid = data_dict['uuid']
+        request_uuid = data_dict["uuid"]
     except (json.JSONDecodeError, KeyError):
         return {"error": "Invalid JSON"}
 
