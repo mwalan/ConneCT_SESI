@@ -1,18 +1,24 @@
-import pickle
 import mimetypes
+import pickle
 import time
 from io import BytesIO
-from google.api_core.exceptions import ResourceExhausted
-from cnpj import VerificadorEmpresas
-import cnpj2 as cnpj2
+
 import cnae as cnae
+import cnpj2 as cnpj2
 import urllib3
+from cnpj import VerificadorEmpresas
+from google.api_core.exceptions import ResourceExhausted
 
 # Import da validação
+from src.core.config import Config
+from src.core.image_data_extraction import image_data_extractor
+from src.core.llm.factory import LLMFactory
+from src.core.llm.types import LLMProvider
 from src.core.validators.gemini import extract_fields
 
 # Silencia o aviso de conexão insegura
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
 
 def get_organization_info_with_gen_ai(path):
     img_bytes = None
@@ -20,7 +26,7 @@ def get_organization_info_with_gen_ai(path):
     # 1. Tenta ler o arquivo (unificado para evitar abrir duas vezes)
     try:
 
-        with open(path, 'rb') as f:
+        with open(path, "rb") as f:
             img_bytes = f.read()
     except FileNotFoundError:
         print(f"Arquivo não encontrado (pulando): {path}")
@@ -36,14 +42,24 @@ def get_organization_info_with_gen_ai(path):
     extraido = None
     max_retries = 10
 
+    config = Config.load("data/config.yaml")
+    llm: LLMProvider = LLMFactory.build(config["llm"], config)
+
     for attempt in range(max_retries):
         try:
             # Tenta extrair
-            extraido = extract_fields(
+            extraido = image_data_extractor(
+                llm,
                 BytesIO(img_bytes),
                 mime_type,
-                ["nome_pessoa", "razão social", 'cpnj', 'nome fantasia', 'eh_dono(sim ou não)'],
-                []
+                [
+                    "nome_pessoa",
+                    "razão social",
+                    "cpnj",
+                    "nome fantasia",
+                    "eh_dono(sim ou não)",
+                ],
+                [],
             )
             # Se der certo, sai do loop de retry imediatamente
             return extraido
@@ -51,7 +67,9 @@ def get_organization_info_with_gen_ai(path):
         except ResourceExhausted:
             # Se for a última tentativa, não faz sleep, apenas deixa falhar/logar
             if attempt < max_retries - 1:
-                print(f"Quota excedida (429) em {path}. Tentativa {attempt + 1}/{max_retries}. Aguardando 1s...")
+                print(
+                    f"Quota excedida (429) em {path}. Tentativa {attempt + 1}/{max_retries}. Aguardando 1s..."
+                )
                 time.sleep(1)
             else:
                 return None
@@ -65,10 +83,10 @@ def get_organization_info_with_gen_ai(path):
 
 def calcular_desconto_e_motivo(cnpj, nome, sistema):
     data = cnae.consulta_cnpj(cnpj)
-    
+
     desconto = 0.0
-    motivo = 'Sem critérios atendidos'
-    
+    motivo = "Sem critérios atendidos"
+
     if data:
         cnae_principal = data.get("cnae_principal")
         is_cnae_industrial, _ = cnae.verificar_cnae_industrial(cnae_principal)
@@ -77,15 +95,15 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
             eh_associado = sistema.verificar_associado_sindicato(cnpj)
             if eh_associado:
                 desconto = 0.20
-                motivo = 'Indústria (CNAE Principal) Associada'
+                motivo = "Indústria (CNAE Principal) Associada"
             else:
                 desconto = 0.10
-                motivo = 'Indústria (CNAE Principal)'
-        else: 
+                motivo = "Indústria (CNAE Principal)"
+        else:
             eh_associado = sistema.verificar_associado_sindicato(cnpj)
             if eh_associado:
                 desconto = 0.10
-                motivo = 'Associado (CNAE Principal) Associada'
+                motivo = "Associado (CNAE Principal) Associada"
             else:
                 simples_nacional = data.get("opcao_simples")
                 if simples_nacional:
@@ -96,68 +114,70 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
                         if verify:
                             is_cnae_sec_industria = True
                             break
-                    
+
                     if is_cnae_sec_industria:
                         desconto = 0.10
-                        motivo = 'CNAE Secundario de industria'
+                        motivo = "CNAE Secundario de industria"
 
     if sistema.verificar_cindes(nome):
         # Verifica se o desconto do CINDES (20%) é maior que o atual
         if 0.20 > desconto:
             desconto = 0.20
-            motivo = 'Parceiro CINDES'
-
+            motivo = "Parceiro CINDES"
 
     porcentagem_convenio = sistema.obter_porcentagem_convenio(nome)
     if porcentagem_convenio > desconto:
         desconto = porcentagem_convenio
-        motivo = 'Convênio'
-        
+        motivo = "Convênio"
 
     desconto_str = f"{int(desconto * 100)}%"
-        
+
     return desconto_str, motivo
-                
+
 
 def main():
     # --- DEFINA O ARQUIVO ÚNICO AQUI ---
-    ARQUIVO_ALVO = 'policia.jpeg'
-    
-    ARQUIVO_DESCONTOS = 'data/associados_conveniados/DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
-    ARQUIVO_CINDES = 'data/cindes/Empresas Cindes.csv'
-    ARQUIVO_SINDIFER = 'data/sindifer/empresas_sindifer.xlsx'
+    ARQUIVO_ALVO = "policia.jpeg"
+
+    ARQUIVO_DESCONTOS = (
+        "data/associados_conveniados/DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx"
+    )
+    ARQUIVO_CINDES = "data/cindes/Empresas Cindes.csv"
+    ARQUIVO_SINDIFER = "data/sindifer/empresas_sindifer.xlsx"
 
     print(f"--- VERIFICADOR INDIVIDUAL (Apenas Primário) ---")
     print(f"Arquivo alvo: {ARQUIVO_ALVO}")
-    
+
     print("Carregando bases de dados...")
     sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
-    
+
     print("Extraindo dados com IA...")
     dados = get_organization_info_with_gen_ai(ARQUIVO_ALVO)
 
-    #dados = {
+    # dados = {
     #    'cpnj': '123',   # CNPJ da TOP SERVICE (exemplo do Sindifer)
     #    'razão social': 'Policia Militar - ES',
     #    'nome fantasia': 'Policia Militar - ES'
-    #}
+    # }
 
-    if dados and dados.get('cpnj'):
-        cnpj = dados.get('cpnj')
-        nome = dados.get('razão social', 'Não identificado')
-        
-        
+    if dados and dados.get("cpnj"):
+        cnpj = dados.get("cpnj")
+        nome = dados.get("razão social", "Não identificado")
+
         print(f"\n[DADOS EXTRAÍDOS]")
         print(f"Razão Social: {nome}")
         print(f"CNPJ: {cnpj}")
-        
+
         print("\n[ANÁLISE DE BENEFÍCIOS - APENAS CNAE PRIMÁRIO]")
         desconto, motivo = calcular_desconto_e_motivo(cnpj, nome, sistema)
-        
+
         print(f"DESCONTO APLICÁVEL: {desconto}")
         print(f"MOTIVO: {motivo}")
     else:
-        print("\n[ERRO] Não foi possível processar o arquivo. Verifique se o caminho está correto ou se a IA conseguiu ler o CNPJ.")
+        print(
+            "\n[ERRO] Não foi possível processar o arquivo. Verifique se o caminho está correto ou se a IA conseguiu ler o CNPJ."
+        )
+
 
 if __name__ == "__main__":
     main()
