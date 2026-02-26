@@ -220,23 +220,23 @@ class VerificadorEmpresas:
             if termo_buscado in nome_empresa_norm or nome_empresa_norm in termo_buscado:
                 return info_desconto
 
-        return "Empresa não encontrada nos convênios."
+        return 0.0
 
 # ==========================================
 # EXECUÇÃO
 # ==========================================
 
-ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
-ARQUIVO_CINDES = 'Empresas Cindes.csv'
-ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
+#ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
+#ARQUIVO_CINDES = 'Empresas Cindes.csv'
+#ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
 
 # Instancia passando os 3 arquivos
-sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
+#sistema = VerificadorEmpresas(ARQUIVO_DESCONTOS, ARQUIVO_CINDES, ARQUIVO_SINDIFER)
 
 # Teste visual
-print("\n--- Teste de Busca de Convênio ---")
-nome_para_testar = "AJUDES"  # Tente um nome que você sabe que existe
-resultado = sistema.obter_porcentagem_convenio(nome_para_testar)
+#print("\n--- Teste de Busca de Convênio ---")
+#nome_para_testar = "AJUDES"  # Tente um nome que você sabe que existe
+#resultado = sistema.obter_porcentagem_convenio(nome_para_testar)
 
-print(f"Busca: {nome_para_testar}")
-print(f"Resultado: {resultado}")
+#print(f"Busca: {nome_para_testar}")
+#print(f"Resultado: {resultado}")

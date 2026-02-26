@@ -18,7 +18,7 @@ def consulta_cnpj(cnpj: str):
       print("Erro na requisição:", response.status_code)
       return None
 
-  print(response.content)
+  #print(response.content)
   data = response.json()
 
   return data

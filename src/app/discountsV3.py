@@ -14,7 +14,6 @@ from src.core.config import Config
 from src.core.image_data_extraction import image_data_extractor
 from src.core.llm.factory import LLMFactory
 from src.core.llm.types import LLMProvider
-from src.core.validators.gemini import extract_fields
 
 # Silencia o aviso de conexão insegura
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -54,7 +53,7 @@ def get_organization_info_with_gen_ai(path):
                 mime_type,
                 [
                     "nome_pessoa",
-                    "razão social",
+                    "empresa para que trabalha",
                     "cpnj",
                     "nome fantasia",
                     "eh_dono(sim ou não)",
@@ -82,10 +81,16 @@ def get_organization_info_with_gen_ai(path):
 
 
 def calcular_desconto_e_motivo(cnpj, nome, sistema):
-    data = cnae.consulta_cnpj(cnpj)
+    
 
     desconto = 0.0
     motivo = "Sem critérios atendidos"
+    data = None
+
+    # Só faz a requisição na API se existir um CNPJ e ele for diferente de "N/A"
+    if cnpj and str(cnpj).upper() != "N/A" and str(cnpj).strip() != "":
+        
+        data = cnae.consulta_cnpj(cnpj)
 
     if data:
         cnae_principal = data.get("cnae_principal")
@@ -137,7 +142,7 @@ def calcular_desconto_e_motivo(cnpj, nome, sistema):
 
 def main():
     # --- DEFINA O ARQUIVO ÚNICO AQUI ---
-    ARQUIVO_ALVO = "policia.jpeg"
+    ARQUIVO_ALVO = "adertes.jpeg"
 
     ARQUIVO_DESCONTOS = (
         "data/associados_conveniados/DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx"
@@ -160,23 +165,31 @@ def main():
     #    'nome fantasia': 'Policia Militar - ES'
     # }
 
-    if dados and dados.get("cpnj"):
-        cnpj = dados.get("cpnj")
-        nome = dados.get("razão social", "Não identificado")
+    if dados and dados.get("result") == "valid":
+        
+        # Acessa o dicionário interno que realmente contém os campos da IA
+        info_extraida = dados.get("details", {}).get("dados", {})
+        
+        if info_extraida.get("empresa para que trabalha"):
+            
+            # Agora pegamos o cnpj e o nome do lugar certo
+            cnpj = info_extraida.get("cpnj")
+            nome = info_extraida.get("empresa para que trabalha", "Não identificado")
 
-        print(f"\n[DADOS EXTRAÍDOS]")
-        print(f"Razão Social: {nome}")
-        print(f"CNPJ: {cnpj}")
+            print(f"\n[DADOS EXTRAÍDOS]")
+            print(f"Razão Social: {nome}")
+            print(f"CNPJ: {cnpj}")
 
-        print("\n[ANÁLISE DE BENEFÍCIOS - APENAS CNAE PRIMÁRIO]")
-        desconto, motivo = calcular_desconto_e_motivo(cnpj, nome, sistema)
+            print("\n[ANÁLISE DE BENEFÍCIOS")
+            desconto, motivo = calcular_desconto_e_motivo(cnpj, nome, sistema)
 
-        print(f"DESCONTO APLICÁVEL: {desconto}")
-        print(f"MOTIVO: {motivo}")
+            print(f"DESCONTO APLICÁVEL: {desconto}")
+            print(f"MOTIVO: {motivo}")
+        else:
+            print("\n[ERRO] O campo 'empresa para que trabalha' não foi encontrado no JSON retornado.")
+            
     else:
-        print(
-            "\n[ERRO] Não foi possível processar o arquivo. Verifique se o caminho está correto ou se a IA conseguiu ler o CNPJ."
-        )
+        print("\n[ERRO] Não foi possível processar o arquivo. Verifique se o caminho está correto ou se a IA conseguiu extrair os dados.")
 
 
 if __name__ == "__main__":
