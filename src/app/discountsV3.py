@@ -123,9 +123,9 @@ def main():
     # --- DEFINA O ARQUIVO ÚNICO AQUI ---
     ARQUIVO_ALVO = 'policia.jpeg'
     
-    ARQUIVO_DESCONTOS = 'DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
-    ARQUIVO_CINDES = 'Empresas Cindes.csv'
-    ARQUIVO_SINDIFER = 'empresas_sindifer.xlsx'
+    ARQUIVO_DESCONTOS = 'data/associados_conveniados/DESCONTOS_ASSOCIADOS_E_CONVENIADOS.xlsx' 
+    ARQUIVO_CINDES = 'data/cindes/Empresas Cindes.csv'
+    ARQUIVO_SINDIFER = 'data/sindifer/empresas_sindifer.xlsx'
 
     print(f"--- VERIFICADOR INDIVIDUAL (Apenas Primário) ---")
     print(f"Arquivo alvo: {ARQUIVO_ALVO}")
