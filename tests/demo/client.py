@@ -61,7 +61,7 @@ def main():
 
     # create a document data
     document_data = {
-        "type": "CPF",
+        "type": "RG",
         "form_data": {
                 "Nome Completo": "MIQUEIAS JONATAS DE LIRA SILVA",
                 "CPF": "09835218404",

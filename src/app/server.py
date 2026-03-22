@@ -14,7 +14,7 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import JSONResponse
 
 from src.core.config import Config
-from src.core.queue import huey_add_validation_task, huey_get_result
+from src.core.queue import huey_add_validation_task, huey_get_result, task_calculate_discount
 
 # add the project root to PYTHONPATH
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
@@ -136,6 +136,20 @@ async def result(json_data: str = Form(...)):
 
     # Return the result
     return JSONResponse(response)
+
+
+@app.post("/discount/")
+async def request_discount(image: UploadFile = File(...)):
+    """Recebe uma imagem de crachá/doc e calcula o desconto elegível"""
+    file_bytes = await image.read()
+    mime_type = image.content_type or "image/jpeg"
+    
+    config = Config.load("data/config.yaml")
+    
+    # Envia para o worker processar
+    task = task_calculate_discount(config, file_bytes, mime_type)
+    
+    return JSONResponse({"uuid": task.id})
 
 
 if __name__ == "__main__":

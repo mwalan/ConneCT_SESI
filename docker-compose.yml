@@ -16,6 +16,7 @@ services:
       - "8000:8000"
     environment:
       - REDIS_HOST=redis
+      - PYTHONPATH=/app
     command: python -m uvicorn src.app.server:app --host 0.0.0.0 --port 8000
 
   worker:
@@ -25,4 +26,5 @@ services:
       - redis
     environment:
       - REDIS_HOST=redis
+      - PYTHONPATH=/app
     command: python -m huey.bin.huey_consumer src.core.queue.huey_conn -w 4

@@ -1,6 +1,6 @@
 llm: gemini     # gemini or chatgpt
 gemini:
-  api_key: "<ADICIONE SUA CHAVE AQUI>"
+  api_key: "AIzaSyAQmcfT-WRo28KVGRQDu_YzmRBQkPBK8JE"
   model: "gemini-2.5-flash"
   temperature: 0.0
 chatgpt:

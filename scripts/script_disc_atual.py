@@ -2,9 +2,9 @@ import time
 from io import BytesIO
 # A exceção padrão do Gemini/Google Cloud.
 from google.api_core.exceptions import ResourceExhausted
-from src.app.cnpj import VerificadorEmpresas
-import src.app.cnpj2 as cnpj2
-import src.app.cnae as cnae
+from src.core.discounts.cnpj import VerificadorEmpresas
+import src.core.discounts.cnpj2 as cnpj2
+import src.core.discounts.cnae as cnae
 import urllib3
 
 # Silencia o aviso de conexão insegura (HTTPS)

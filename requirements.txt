@@ -7,5 +7,10 @@ pymupdf
 aiofiles
 python-multipart
 google-genai
+google-api-core
+openai
 python-doctr
 python-Levenshtein
+pyyaml
+requests
+openpyxl
